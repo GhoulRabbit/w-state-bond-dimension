@@ -32,25 +32,31 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The translation-invariant bond dimension\\ of the \(W\) state\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 26 December 2026
+\vspace{3pt}Version 2.0, 26 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
 The largest number of sites on which two complex \(D\times D\) matrices
 can represent the \(W\) state by a translation-invariant periodic matrix
 product is exactly \(D(D-1)+1\) for every \(D\ge2\).
-For all lengths we prove \(d(n)\sim\sqrt n\), also with nonnegative
-matrices. This improves the bound \(n<36D^3\) proved in the TNLean project
-and sharpens the all-length upper bound
-\(9\lfloor\sqrt n\rfloor\) of \textup{ryanhumesg}
-to \(\sqrt n+n^{1/4+o(1)}\).
-For a singular vacuum matrix we restrict the input of each word to
-the eventual image of that matrix. In the remaining case we vary
-the vacuum matrix in a pencil and force strict growth inside a
-commutator space at every length. The same
-argument gives square-root growth for Dicke states and more general
-weight states at every fixed positive weight.
-We also prove \(d(8)=d(9)=4\), correcting two tabulated values.
+As the length runs through all integers, the minimum dimension is asymptotic to
+\(\sqrt n\), both over \(\C\) and over the nonnegative reals.
+The length bound improves \(n<36D^3\) from the TNLean project,
+and the leading constant improves the all-length bound
+\(9\lfloor\sqrt n\rfloor\) of \textup{ryanhumesg}.
+For all sufficiently large \(n\) we determine the nonnegative
+minimum \(d_+(n)\) exactly by a finite search over periods.
+Zero-one matrices attain it. The excess
+\((d_+(n)-\sqrt n)/n^{1/4}\) has a nondegenerate limiting law
+with convergence of every positive moment. We determine three
+terms of its logarithmic upper tail.
+The lower bound uses strict growth in a commutator space.
+For nonnegative matrices we reduce an arbitrary closed walk
+with a single marked edge to two cycle lengths.
+We also obtain a sharp isolation bound for marked blocks,
+bounds for Dicke states and \(d(8)=d(9)=4\).
+The principal dimension bounds and the exact arithmetic
+criterion are verified in Lean.
 
 \section{Exact periodic representations}\label{sec:intro}
 
@@ -119,6 +125,40 @@ matrices are required to be nonnegative. As \(n\) tends to infinity,
 The lower bound holds for every \(n\ge2\).
 \end{theorem}
 
+Two representations of the same length can look quite different.
+In the nonnegative case, however, all sufficiently large lengths
+admit a common description at the minimum. One cycle contains
+the excitation and a second cycle carries the extra turns. If
+the two lengths are \(b,p\), at most \(b-1\) extra turns are
+possible, since \(b\) turns of length \(p\) can be exchanged
+for \(p\) copies of the marked cycle. The difficult direction
+is to recover such a pair from a walk whose cycle decomposition
+may have many different lengths. We prove in
+Theorem~\ref{thm:coin} that for all sufficiently large \(n\)
+\[
+ d_+(n)=
+ \min_{\substack{n=b+qp,\ \gcd(b,p)=1\\
+                  p\ge2,\ b\ge1,\ 0\le q<b}}\max(p,b)
+\]
+with the minimum taken over integers. This equality concerns
+entrywise nonnegative matrices. Complex entries permit cancellation.
+
+The first-order term hides a fluctuation on a smaller scale.
+For example, among lengths up to \(N\) the proportion with
+\(d_+(n)\le\sqrt n+z n^{1/4}\) tends to \(cz^2\) for
+\(0\le z\le1\), with \(c\) given by \eqref{eq:limit-c}.
+At large \(z\) the complementary limiting proportion is
+\[
+ \exp\!\left(-(e^{-\gamma}+o(1))\frac{z^2}{\log z}\right),
+\]
+where \(\gamma\) is Euler's constant. The order of limits here
+is first \(N\to\infty\), then \(z\to\infty\).
+Theorems~\ref{thm:limit} and~\ref{thm:moments} give the full
+law and the mean correction. In contrast, at infinitely many
+lengths the excess is at least a constant times
+\(n^{1/4}\sqrt{\log n/\log\log\log n}\)
+by Theorem~\ref{thm:gap}.
+
 \begin{theorem}\label{thm:small}
 The exact values for the lengths in \cite[Table~2]{KSB} are
 \[
@@ -145,14 +185,25 @@ excitations control a trace with just one.
 
 We solve both problems in Section~\ref{sec:lower}. We restrict
 only the input of a word to the eventual image of \(A\), keeping
-its full output. The stabilized space then gives an algebra on
-that image. A trace lemma for this algebra removes the last
-extra excitation. This already gives the sharp length bound for
+its full output. A two-sided shift on the resulting space
+produces a projection. Inserting this projection into the trace
+lets us remove the last extra excitation. This already gives the sharp length bound for
 singular vacuum matrices. For an invertible matrix the count appears
 to lose \(D-1\) dimensions. We recover them by proving that consecutive
-spaces grow in the image of a single commutator map.
-Section~\ref{sec:upper} gives a construction
-for all lengths. Section~\ref{sec:weights} treats weight states,
+spaces grow in the image of a single commutator map. The key
+is to find one member of the pencil \(A+tB\) that works at
+every length. Two trace functionals on the space of all words
+force such a choice.
+
+The final commutator count has a precedent in Yu's work on
+the quantum Wielandt index \cite[Section~4]{Yu}.
+That index concerns the span of all words. Here we must control
+the span of words containing a mark, with no primitivity assumption.
+For general marked blocks we give a separate proof using Yu's
+row flag in Section~\ref{sec:flag}.
+Section~\ref{sec:upper} constructs representations at every
+length, Section~\ref{sec:coin} proves the exact criterion, and
+Section~\ref{sec:limit} studies its distribution. Section~\ref{sec:weights} treats weight states,
 and Section~\ref{sec:small} proves Theorem~\ref{thm:small}.
 
 \section{A lower bound from the span of marked words}\label{sec:lower}
@@ -194,127 +245,158 @@ will attain this singular bound.
 
 \subsection{Restriction to the eventual image}
 
-Assume \(r>0\) and put
+Write \(\iota:E\to V\) for the inclusion and put
 \[
- \Sset_j=\{(U|_E)G^{-j}:U\in\W_j\}\ \subseteq\ \Hom(E,V).
+ \Sset_j=\{U\iota G^{-j}:U\in\W_j\}\subseteq\Hom(E,V).
 \]
-Let \(\iota:E\to V\) be the inclusion, and for a letter \(L\)
-define \(T_L(X)=LXG^{-1}\) on \(\Hom(E,V)\).
+Only the input is restricted. The output may retain a component
+in \(F\), so the ambient dimension is \(Dr\).
+For a letter \(L\), put \(T_L(Y)=LYG^{-1}\).
 
 \begin{lemma}\label{lem:stable}
-The spaces \(\Sset_j\) increase with \(j\). They stabilize at an
-index \(s\le Dr\), and their stable value \(\Sset\) satisfies
-\(P\Sset\subseteq\Sset\). Identifying maps into \(E\) with
-endomorphisms of \(E\), the space
+The spaces \(\Sset_j\) increase and stabilize at an index \(s\le Dr\).
+Their stable value \(\Sset\) satisfies
 \[
- J=P\Sset=\Sset\cap\End(E)
+ U\Sset G^{-k}\subseteq\Sset,\qquad U\iota G^{-k}\in\Sset
+ \qquad(U\in\W_k).
 \]
-is a possibly nonunital algebra invariant under
-\(\theta(X)=GXG^{-1}\) and its inverse.
 \end{lemma}
 
 \begin{proof}
-Appending \(A\) on the right preserves a normalized map, so
-\(\Sset_j\subseteq\Sset_{j+1}\). Reading the first letter gives
+Appending \(A\) on the right preserves a normalized map.
+Reading the first letter gives
 \begin{equation}\label{eq:recursion}
  \Sset_{j+1}
- =\sum_{L}T_L(\Sset_j)+
- \operatorname{span}\{T_{B_i}(\iota):1\le i\le b\}.
+ =\sum_L T_L(\Sset_j)+
+   \operatorname{span}\{T_{B_i}(\iota):1\le i\le b\}.
 \end{equation}
-The last summand accounts for the words \(B_i A^j\).
-Thus any equality between consecutive spaces persists. Since
-\(\Sset_0=0\), the dimension of \(\Hom(E,V)\) gives \(s\le Dr\).
-
-On maps into \(E\) the operator \(T_A\) is invertible, while on
-maps into \(F\) it is nilpotent. The projection \(X\mapsto PX\)
-is therefore a polynomial in \(T_A\). Indeed, take a polynomial
-congruent to \(1\) modulo the minimal polynomial of the invertible
-restriction and to \(0\) modulo \(t^\nu\). The two moduli are coprime.
-Equation~\eqref{eq:recursion} makes \(\Sset\) invariant under \(T_A\),
-hence also under the projection. The restriction of \(T_A\) to \(J\)
-is \(\theta\). Its injectivity and finite dimensionality give
-\(\theta(J)=J\).
-
-For \(Y,Z\in J\) take \(U\in\W_s\) such that \(U|_E=YG^s\).
-In particular \(U(E)\subseteq E\). Applying the operators in
-\eqref{eq:recursion} along words of length \(s\) shows that
-\(UZG^{-s}\in\Sset\). This map has image in \(E\) and equals
-\(Y\theta^s(Z)\). Since \(\theta^s(J)=J\), this proves closure
-under multiplication.
+The second summand accounts for words \(B_i A^j\).
+Thus equality of consecutive spaces persists, and the first such
+index is at most \(Dr\). Every \(T_L\) preserves \(\Sset\).
+Composition along a word and linearity prove the first inclusion.
+The second follows from \(\Sset_k\subseteq\Sset\).
 \end{proof}
 
-\subsection{Recovering the trace of a single factor}
+\subsection{A projection from a two-sided shift}
 
-If \(J\) contained the identity of \(E\), one could remove a factor
-\(Y\in J\) from a trace identity valid for all \(Y\) simply by
-substitution. The following lemma gives exactly the part of this
-argument that survives in a nonunital algebra.
+We need to remove a factor \(Y\) from a trace identity valid on
+a space \(J\) that may omit the identity. For the trace of \(X\)
+it suffices to find in \(J\) a projection onto the eventual image
+of \(X\). The following shift produces such a projection.
 
 \begin{lemma}\label{lem:trace}
-Let \(J\subseteq\End(E)\) be a complex subalgebra, and let
-\(H\in\mathrm{GL}(E)\) satisfy \(HJH^{-1}=J\). If \(C\in J\) and
-\(\tr(HCY)=0\) for every \(Y\in J\), then \(\tr(HC)=0\).
+Let \(X,L\in\End(E)\) with \(L\) invertible, and let
+\(J\subseteq\End(E)\) be a linear subspace. Suppose that
+\[
+ XL\in J,\qquad XJL\subseteq J.
+\]
+Then \(J\) contains a projection \(Y\) onto the eventual image
+of \(X\), and \(\tr(XY)=\tr(X)\).
 \end{lemma}
 
 \begin{proof}
-Use the ordinary trace pairing on \(J\), with radical
+Set \(\Phi(Z)=XZL\). Choose \(d\ge1\) large enough that
+\(\im X^d=\im X^{2d}\) and
+\(\Phi^{d-1}(J)=\Phi^{2d}(J)\).
+Since \(\Phi(I)\in J\), there is a \(Z\in J\) such that
 \[
- \N=\{X\in J:\tr(XY)=0\text{ for all }Y\in J\}.
+ \Phi^d(I)=\Phi^{2d}(Z).
 \]
-Cyclicity makes \(\N\) a two-sided ideal. Conjugation by \(H\)
-preserves \(\N\). For \(X\in\N\), every power \(X^j\) with
-\(j\ge 2\) has zero trace. The power sums of the eigenvalues
-of \(X^2\) thus all vanish, so Newton's identities show that
-\(X\) is nilpotent.
-
-We claim that \(\tr(HX)=0\) for all \(X\in\N\). Consider the
-descending chain \(E_i=\N^i E\), starting with \(E_0=E\),
-where products of subspaces mean spans of products. Its eventual
-value \(L\) satisfies \(\N L=L\). If \(L\ne0\), take a minimal
-set \(v_1,\ldots,v_a\) generating \(L\) over the unital algebra
-\(\C I+\N\). Then \(v_a=\sum_{j=1}^a X_j v_j\) for some \(X_j\in\N\).
-Since \(X_a\) is nilpotent, \(I-X_a\) has inverse in \(\C I+\N\).
-This eliminates \(v_a\), a contradiction. Hence \(E_i=0\)
-eventually. As \(H\) preserves every \(E_i\) and \(X\) maps
-\(E_i\) into \(E_{i+1}\), the claim follows.
-
-The ordinary trace functional on \(J\) vanishes on \(\N\), so
-nondegeneracy of the induced pairing on \(J/\N\) provides an
-element \(e\in J\) with \(\tr(Z)=\tr(Ze)\) for every \(Z\in J\).
-Taking \(Z=YC\) gives \(C-Ce\in\N\). We conclude that
-\[
- \tr(HC)=\tr(HCe)=0.\qedhere
-\]
+Put \(Y=\Phi^d(Z)\in J\). Its image lies in \(U=\im X^d\).
+Cancelling \(L^d\) on the right of \(\Phi^d(I)=\Phi^d(Y)\)
+gives \(X^d=X^dY\). Since \(X^d\) acts invertibly on \(U\),
+\(Y\) fixes \(U\) pointwise. This proves the projection assertion.
+The map \((I-Y)X\) vanishes on \(U\) and induces a nilpotent
+map on \(E/U\). Thus \(\tr(X)-\tr(YX)=0\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
-If \(r=0\), the nonzero trace in \eqref{eq:isolated} forces
-\(m<\nu\). Suppose \(r>0\) and let \(s\) be the first stabilization
-index from Lemma~\ref{lem:stable}. We prove the stronger assertion
-\(m<s+\nu\).
+Let \(s\) be the first stabilization index from Lemma~\ref{lem:stable}.
+We prove \(m<s+\nu\). Suppose instead that \(m=s+w\), where
+\(w\ge\nu\). Write \(A^w=\iota R\) with \(R:V\to E\), and put
+\(Q=G^sR\), so \(A^m=\iota Q\). Define
+\[
+ X=QM\iota,\qquad L=G^{-(m+\ell)},\qquad
+ J=\{Y\in\End(E):\iota Y\in\Sset\}.
+\]
+The marked word \(A^mM\) gives both hypotheses of
+Lemma~\ref{lem:trace}, since
+\[
+ \iota XL=A^mM\iota L\in\Sset,\qquad
+ \iota XYL=A^mM(\iota Y)L\in\Sset\quad(Y\in J).
+\]
+Take its projection \(Y\in J\) and write
+\(\iota Y=U\iota G^{-s}\) for some \(U\in\W_s\).
+Then \(\iota YQ=U\iota R=UA^w\in\W_m\). Cyclicity gives
+\[
+ \tr_V(MA^m)=\tr_E(X)=\tr_E(XY)
+             =\tr_V(M\iota YQ)=\tr_V(MUA^w)=0,
+\]
+a contradiction. The conclusion follows from \(s\le Dr\)
+and \(Dr+\nu\le Dr+D-r\le D^2\).
+\end{proof}
 
-Suppose instead that \(m\ge s+\nu\). The compressed word
+\subsection{Two invariant functionals}
+
+For a single diagonal matrix \(P\) with distinct eigenvalues,
+conjugation fixes every diagonal matrix. A family of matrices
+without a common invariant subspace has only scalars in its
+commutant. We need the corresponding assertion for functionals
+on a subspace of matrices. Even if a functional is invariant
+there, an arbitrary extension to the full matrix space need
+not remain invariant. The next lemma avoids extending it.
+
+\begin{lemma}\label{lem:balanced}
+Let \(P_1,\ldots,P_s\in\End(V)\) have no common nonzero proper
+invariant subspace. Let \(M\subseteq\End(V)\) be a linear subspace
+such that \([P_i,M]\subseteq M\) for all \(i\), where
+\([P,Y]=PY-YP\). The space of linear functionals on \(M\)
+vanishing on every \([P_i,M]\) has dimension at most one.
+\end{lemma}
+
+\begin{proof}
+We may assume \(D>0\). Choose an inner product and write
+\(\|P\|^2=\tr(P^*P)\). We first find coordinates in which
+\begin{equation}\label{eq:balance}
+ \sum_i [P_i,P_i^*]=0 .
+\end{equation}
+Minimize \(\sum_i\|Q_i\|^2\) subject to
+\(Q_iS=SP_i\) for every \(i\) and \(\|S\|=1\).
+Taking \(S\) proportional to the identity gives a nonempty
+compact sublevel set. At any feasible point, \(\ker S\)
+is a common invariant subspace and \(S\ne0\), so \(S\) is
+invertible. Thus a minimizing tuple is a simultaneous conjugate
+of the original one. Conjugate \(M\) as well and continue to
+write \(P_i\) for the minimizing tuple.
+
+For any \(H\), conjugate the tuple by \(I+uH\) for real \(u\)
+near zero. The derivative of its squared norm at zero is
 \[
- C=P(M|_E)G^{-\ell}
+ 2\operatorname{Re}\sum_i\tr(P_i^*[H,P_i])
+   =2\operatorname{Re}\tr\left(H\sum_i[P_i,P_i^*]\right).
 \]
-lies in \(J\) because \(M\) is marked and
-\(\Sset_\ell\subseteq\Sset\). For each \(Y\in J\), choose
-\(U\in\W_s\) with \(U|_E=YG^s\). This choice realizes \(Y\)
-without a component in \(F\). The product \(UA^{m-s}\) belongs
-to \(\W_m\), and \(A^{m-s}\) kills \(F\). Thus
-\begin{align*}
- 0
- &=\tr_V(MUA^{m-s})\\
- &=\tr_E\bigl(P(M|_E)YG^m\bigr)\\
- &=\tr_E\bigl(G^{m+\ell}C\theta^\ell(Y)\bigr).
-\end{align*}
-Now \(\theta^\ell(J)=J\), and \(G^{m+\ell}\) normalizes \(J\).
-Lemma~\ref{lem:trace} gives
+The derivative vanishes. Taking \(H\) equal to the adjoint
+of the sum proves \eqref{eq:balance}.
+
+On the Hilbert space \(\End(V)\) put \(L_i(Y)=[P_i,Y]\).
+Then \(L_i^*(Y)=[P_i^*,Y]\), so
 \[
- 0=\tr_E(G^{m+\ell}C)=\tr_V(MA^m),
+ \sum_i[L_i,L_i^*](Y)=\left[\sum_i[P_i,P_i^*],Y\right]=0 .
 \]
-contrary to \eqref{eq:isolated}. Finally \(s\le Dr\) and
-\(Dr+\nu\le Dr+D-r\le D^2\).
+Relative to \(M\oplus M^\perp\), write
+\(L_i=\left(\begin{smallmatrix}U_i&R_i\\0&W_i\end{smallmatrix}\right)\).
+The trace of the first diagonal block of the last identity
+gives \(\sum_i\|R_i\|^2=0\). Hence \(M\) is also invariant
+under all \(L_i^*\). The orthogonal complement in \(M\)
+of \(\sum_i L_i M\) is therefore
+\[
+ M\cap\bigcap_i\ker L_i^*=M\cap\bigcap_i\ker L_i,
+\]
+where the last equality follows from
+\(\sum_i\|L_iY\|^2=\sum_i\|L_i^*Y\|^2\).
+Every common commuting endomorphism is scalar, since any of
+its nonzero eigenspaces is invariant under all \(P_i\).
+The quotient \(M/\sum_i L_iM\) thus has dimension at most one.
 \end{proof}
 
 \subsection{Strict growth in a commutator space}
@@ -326,78 +408,276 @@ Then \(n\le D(D-1)+1\).
 \end{theorem}
 
 \begin{proof}
-Assume \(n>D(D-1)+1\). Replacing \(A\) by \(X_t=A+tB\) preserves
-all the stipulated identities. Every additional term has at least
-two occurrences of \(B\). By \eqref{eq:singular} each \(X_t\) is
-invertible, for every \(t\in\C\).
-
-Let \(\mathcal M_j\) be the span of all words of length \(j\).
-The space \(\W_j\) of marked words and the space \(\mathcal M_j\)
-are independent of the choice of \(t\), since we may pass from
-\(A\) to \(X_t\) and back. For \(1\le j<n\) we have
+Suppose \(n>D(D-1)+1\). By \eqref{eq:singular}, \(A\)
+is invertible. Put \(X_t=A+tB\) and let \(\mathcal M_j\)
+denote the span of all words of length \(j\). For \(1\le j<n\),
 \[
- \mathcal M_j=\W_j\oplus\C A^j.
+ \mathcal M_j=\W_j\oplus\C A^j,\qquad X_t^j-A^j\in\W_j .
 \]
-Indeed, the functional \(Y\mapsto\tr(BA^{n-j-1}Y)\) vanishes
-on \(\W_j\) and takes the value one on \(A^j\).
-
-Let \(\Gamma\) be the group generated by all \(X_t\) on \(V=\C^D\).
-Its action is irreducible. To see this, recall from the proof
-of Theorem~\ref{thm:lower} with \(M=B\) and \(\nu=0\)
-that the stabilization index is strictly greater than \(n-1\).
-Thus \(\dim\W_{n-1}\ge n-1\), and \(\dim\mathcal M_{n-1}\ge n\).
-A common invariant subspace of dimension \(h\) with \(0<h<D\)
-would be invariant under \(A,B\) and all their words. The space
-of matrices preserving it has dimension
+Indeed the trace identities give the following two tests on
+\(\mathcal M_j\):
 \[
- D^2-h(D-h)\le D^2-D+1<n,
+ g(Y)=\tr(BYA^{n-j-1}),\qquad f(Y)=\tr(YA^{n-j}).
 \]
-a contradiction.
+The first vanishes on \(\W_j\) and takes the value one on
+\(A^j\). The second takes the value one on \(BA^{j-1}\in\W_j\).
+In particular the two tests are linearly independent.
 
-We claim that no \(\W_j\), \(1\le j<n\), is invariant under
-conjugation by the whole group \(\Gamma\). Suppose one were.
-Then \(\mathcal M_j\) would also be invariant, with trivial action
-on its one-dimensional quotient by \(\W_j\). Indeed, for each
-generator \(X_t\) the element \(X_t^j\) is fixed by conjugation
-by that generator and represents the class of \(A^j\).
-There is also a nonzero invariant linear functional on \(\W_j\),
-namely
+\emph{Irreducibility of the normalized letters.}
+For \(0\le i\le n-2\), put
 \[
- Y\longmapsto\tr(A^{n-j}Y).
+ P_i=A^iBA^{-1}A^{-i}.
 \]
-It takes the value one on \(BA^{j-1}\). On the whole of \(\W_j\)
-we may replace \(A^{n-j}\) by \(X_t^{n-j}\), which proves invariance
-under each generator.
+These matrices have no common nonzero proper invariant subspace.
+In fact, normalize a word of length \(n-1\) by multiplying on
+the right by \(A^{1-n}\). Its normalized product is the product
+of the \(P_i\) at the marked positions, in increasing order
+with positions numbered from zero. The empty product is \(I\).
 
-By the characteristic-zero tensor product theorem of Chevalley
-\cite[Corollary~22.45]{Milne}, the conjugation representation
-\(\End(V)=V\otimes V^*\) is completely reducible, since both factors
-are irreducible. The two trivial quotients just obtained would
-therefore give two independent invariant endomorphisms. Schur's
-lemma says that only the scalars are invariant. This proves the claim.
+In the proof of Theorem~\ref{thm:lower} with \(M=B\) and
+\(m=n-1\) we obtained \(n-1<s\), since here \(\nu=0\).
+Thus \(\dim\W_{n-1}\ge n-1\) by strict growth of the normalized
+spaces and \(\dim\mathcal M_{n-1}\ge n\).
+If all \(P_i\) preserved an \(h\)-dimensional space with
+\(0<h<D\), so would \(\mathcal M_{n-1}A^{1-n}\).
+But the missing off-diagonal block would leave dimension at most
+\[
+ D^2-h(D-h)\le D^2-D+1<n.
+\]
 
-For each \(j\), the set of \(t\) for which conjugation by \(X_t\)
-preserves \(\W_j\) is a proper algebraic subset of the affine line.
-Indeed, one tests membership of \(X_t Y X_t^{-1}\) in \(\W_j\)
-on a basis and clears the nonvanishing denominator. We may therefore
-fix one \(X=X_t\) avoiding all these sets. Write
+\emph{A failure of invariance at every length.}
+Fix \(1\le j<n\). Suppose conjugation by every invertible
+\(X_t\) preserves \(\W_j\). Each such conjugation preserves
+\(\mathcal M_j\) and both tests on it. To check this, use
+the decomposition \(\mathcal M_j=\W_j\oplus\C X_t^j\).
+The second summand is fixed pointwise. On the first, \(g=0\)
+and
 \[
- T(Y)=XYX^{-1},\qquad L=\im(T-I),\qquad
- \mathcal R_j=\W_jX^{-j}.
+ f(Y)=\tr(YX_t^{n-j})\qquad (Y\in\W_j),
 \]
-Appending and prepending \(X\) give
-\(\mathcal R_j+T\mathcal R_j\subseteq\mathcal R_{j+1}\).
-For every \(1\le j<n\) choose \(Y\in\mathcal R_j\) with
-\(T(Y)\notin\mathcal R_j\). This is possible since right
-multiplication by \(X^{-j}\) commutes with \(T\). Now
+since every additional term contains at least two marks.
+This proves invariance by cyclicity of trace.
+
+The conjugations by \(A\) and its inverse thus preserve
+\(\mathcal M_j,f,g\), as do those by
 \[
- T(Y)-Y\ \in\ (\mathcal R_{j+1}\cap L)
-                 \setminus(\mathcal R_j\cap L).
+ I+tP_i=A^iX_tA^{-1}A^{-i}
 \]
-These \(n-1\) strict increases give \(n-1\le\dim L\).
-The centralizer of \(X\) has dimension at least \(D\), as is seen
-by taking independent polynomials on each Jordan block.
-Consequently \(\dim L\le D^2-D\), a contradiction.
+for all but finitely many \(t\). For \(Y\in\mathcal M_j\),
+the coefficient of \(t\) at zero in
+\((I+tP_i)Y(I+tP_i)^{-1}\) is \([P_i,Y]\).
+It belongs to \(\mathcal M_j\) and is killed by both tests.
+For instance, subtract \(Y\), divide by \(t\) and take the
+limit at zero. Lemma~\ref{lem:balanced} now contradicts the
+independence of the tests.
+
+\emph{One matrix for all lengths.}
+For each \(j\) we have found an invertible \(X_t\) with
+\(X_tY\notin\W_jX_t\) for some \(Y\in\W_j\).
+For this same \(Y\), the condition holds away from finitely
+many parameters. Indeed, append \(X_tY\) to a basis of
+\(\W_j\) multiplied on the right by \(X_t\). A maximal minor
+of the resulting family is a polynomial that is nonzero at
+the chosen parameter. We can therefore fix a single invertible
+\(X=X_t\) for all \(1\le j<n\).
+
+We now count inside the commutator image, as in
+\cite[Section~4]{Yu}, keeping the mark at every step.
+Put \(L=\{XZ-ZX:Z\in\End(V)\}\). Right multiplication by \(X\)
+injects \(\W_j\cap L\) into \(\W_{j+1}\cap L\), since
+\([X,Z]X=[X,ZX]\). Its image misses \([X,Y]\) for the
+witness \(Y\) just found. Otherwise \(XY\) would belong to
+\(\W_jX\). We obtain \(n-1\) strict increases inside \(L\).
+
+Finally \(\dim L\le D^2-D\). To see this without a choice of
+Jordan form, let \(T\) be a shift along a basis, killing the
+last vector. Along the line \(X+u(T-X)\), the first \(D\)
+powers starting with the identity are independent except at
+finitely many \(u\), as they are independent at \(u=1\).
+They all commute with the corresponding matrix. On the other
+hand the commutator map has rank at least \(\dim L\) except
+at finitely many \(u\), by a minor nonzero at zero. Rank-nullity
+at a parameter satisfying both conditions gives the asserted
+bound. Thus \(n-1\le D^2-D\), a contradiction.
+\end{proof}
+
+\subsection{An isolated block of arbitrary length}\label{sec:flag}
+
+The preceding proof detects a second trace functional because a
+single excitation can move around the ring. For an arbitrary
+marked block in \eqref{eq:isolated}, moving one of its letters
+can change the trace. We prove the same bound on the length of
+the surrounding vacuum without using this symmetry.
+
+For \(D\ge1\) put \(b_D=D(D-1)+1\). Write \(\mathcal L\)
+for the span of the letters, and \(\mathcal L^j\) for the span
+of products of exactly \(j\) elements of \(\mathcal L\), with
+\(\mathcal L^0=\C I\). Yu's exact-length quantum Wielandt theorem
+\cite[Theorem~1]{Yu} states that if some positive power is the
+full matrix space, then \(\mathcal L^{b_D}\) is full. The
+distinction here is between \(\mathcal L^j\) and \(\W_j\).
+Even when the former is full, the latter might a priori be a
+hyperplane. We use the row flag from \cite[Section~3]{Yu} to
+control which words are used in filling the layer.
+
+\begin{theorem}\label{thm:block}
+If \(M\in\W_\ell\) satisfies \eqref{eq:isolated}, then
+\(m<b_D\). The bound is sharp already for a single marked letter.
+\end{theorem}
+
+\begin{proof}
+Suppose \(m\ge b_D\). Replacing \(A\) by
+\(X=A+\sum_i t_i B_i\) preserves every marked space, by expansion
+in both directions. Since \(X^m-A^m\in\W_m\), the isolation
+conditions persist. The proof of Theorem~\ref{thm:lower} applies
+unchanged to a linear combination of marked words of a fixed
+length, by linearity in Lemma~\ref{lem:stable}. In particular a
+singular \(X\) would give
+\(m<Dr+\nu\le Dr+D-r\le b_D\).
+Thus every \(X\) is invertible. A complex polynomial without
+zeros is constant, so
+\begin{equation}\label{eq:pdet}
+ \det\left(A+\sum_i t_i B_i\right)=\det A\ne0 .
+\end{equation}
+
+For \(X=A\) we have \(m<s\), where \(s\) is the first index
+of stabilization in Lemma~\ref{lem:stable}. The stable space
+\(\Sset=\W_s A^{-s}\) has dimension at least \(m+1>b_D\).
+This excludes \(D=1\). It is an algebra. Indeed conjugation by
+\(A\) maps \(\Sset\) into, hence onto, itself by
+\eqref{eq:recursion}. For \(U\in\W_s\) and \(Y\in\Sset\),
+Lemma~\ref{lem:stable} gives
+\[
+ (UA^{-s})Y=U(A^{-s}YA^s)A^{-s}\in\Sset .
+\]
+Consequently \(\Sset=\End(V)\). For a direct check, suppose its
+codimension is \(1\le c\le D-2\). Choose a nonzero matrix \(Z\)
+in its orthogonal complement under the trace pairing. Then
+\(Z\Sset\subseteq\Sset^\perp\), giving
+\(D\rank Z-c\le c\), so \(Z=u\varphi\) has rank one.
+Now \(\Sset u\subseteq\ker\varphi\) is invariant. If this
+space vanishes, use \(\C u\) instead. In either case preserving
+a proper nonzero subspace costs at least \(D-1\) dimensions,
+a contradiction. Thus \(\W_s=\mathcal L^s=\End(V)\).
+
+\emph{The row flag.}
+Order a basis of the marked span before \(A\), which is outside
+that span by \eqref{eq:pdet}. From any nonzero row, repeatedly
+multiply on the right by the first letter giving a nonzero row.
+The invertible last letter makes this possible indefinitely.
+For every length the prefix obtained is the lexicographically
+first word of that length not killing the row.
+
+Call an infinite sequence so obtained a state. For a state
+\(c\), let \(H_c,H_c^+\) consist of zero and all rows with
+state at least \(c\), respectively strictly later than \(c\).
+Both are subspaces, since a nonzero linear combination cannot
+precede the earliest state of its summands. They form a flag,
+with \(H_c^+\subsetneq H_c\), so there are \(v\le D\) states
+of multiplicities \(r_c=\dim H_c/H_c^+\) summing to \(D\).
+Write \(C(c)\) for the first letter and \(\sigma c\) for the
+state obtained by deleting it. Right multiplication by \(C(c)\)
+embeds \(H_c/H_c^+\) into \(H_{\sigma c}/H_{\sigma c}^+\).
+Indeed, a later row is killed or goes to a later state, while
+a row of state \(c\) has image of state \(\sigma c\).
+Multiplicities are therefore constant on each cycle.
+
+Put \(h=v-1\). The length-\(h\) prefixes distinguish the states.
+If prefix classes ever fail to split from one length to the
+next, they never split again, by applying the same test to the
+shifted states. Thus at most \(v-1\) refinements are needed.
+The prefix \(w_{c,h}\) has kernel \(H_c^+\) on \(H_c\).
+On a cycle of period \(p\) and multiplicity \(r\), define
+\[
+ R_c=H_{\sigma^{-h}c}\,w_{\sigma^{-h}c,h},
+\]
+taking the inverse shift within the cycle. Each \(R_c\) has
+dimension \(r\), and all its nonzero rows have state \(c\).
+Dropping the first letter of the defining prefix shows
+\(R_c C(c)\subseteq R_{\sigma c}\), hence equality by injectivity.
+For \(h=0\) equality follows directly. The sum over the cycle is
+direct, since the distinguishing prefix of the earliest nonzero
+summand kills all later ones.
+
+\emph{The marked prefix.}
+Every cycle contains a marked letter. Otherwise a nonzero row
+would follow \(A\) forever, hence annihilate \(\W_s\).
+Moreover \(pr<D\). To see this, assign strictly increasing
+positive integer weights \(a(C)\) in the chosen letter order.
+By \eqref{eq:pdet},
+\[
+ \det\left(\sum_C z^{a(C)}C\right)=z^{Da(A)}\det A .
+\]
+If \(pr=D\), use a row basis adapted to the spaces \(R_c\).
+The leading term on \(R_c\) is \(z^{a(C(c))}C(c)\), since
+earlier letters annihilate the entire block. Factoring these
+powers from each row leaves an invertible block permutation
+at zero. The determinant would start in degree
+\(r\sum_c a(C(c))<Da(A)\), a contradiction. In particular
+there is at least one state off the cycle and \(h\ge p\).
+
+\emph{Interpolation at one length.}
+Make a basis of \(R_c\) the rows of a matrix \(Q\). For the
+period word \(P\) starting at \(c\) we have \(QP=CQ\) for some
+invertible \(r\times r\) matrix \(C\). The spaces
+\(U_j=Q\mathcal L^{pj}\) satisfy \(CU_j\subseteq U_{j+1}\).
+Equality persists by right multiplication by \(\mathcal L^p\).
+All sufficiently long layers are full by \(\mathcal L^s=\End(V)\)
+and invertibility of \(A\). Since \(\dim U_0=1\), we obtain
+\[
+ Q\mathcal L^k=M_{r,D}(\C)\qquad(k\ge p(rD-1)),
+\]
+where extra letters may again be supplied by \(A\).
+
+For a state \(d\) first reaching this cycle in \(t\) shifts,
+the length-\((t+h)\) prefix kills \(H_d^+\) and sends a set
+of basis representatives of \(H_d/H_d^+\) to independent rows
+in some \(R_c\). This follows by the \(t\) quotient injections
+and the definition of \(R_c\). The last \(h\) steps contain a
+whole period, so the prefix is marked. With \(a=D-pr\ge1\)
+there are at most \(a\) states off this cycle, and
+\[
+ t+h+p(rD-1)\le a+(p+a-1)+p(rD-1)
+ =D^2-(D-2)a-1\le b_D .
+\]
+Appending a linear combination of words to reach length \(b_D\)
+therefore allows arbitrary images on these representatives,
+leaving every later row zero. Correcting the representatives
+from the latest state to the earliest fills the entire matrix
+space using marked words. Thus \(\W_{b_D}=\End(V)\).
+Padding by \(A^{m-b_D}\) contradicts \eqref{eq:isolated}.
+
+For sharpness take \(m=b_D-1\) in the endpoint representations
+of Theorem~\ref{thm:main} when \(D\ge2\), and use a nonzero
+scalar mark when \(D=1\).
+\end{proof}
+
+\begin{corollary}\label{cor:marked}
+Let a positive power of \(\mathcal L\subseteq M_D(\C)\) be full
+and let \(H\subseteq\mathcal L\) be a nonzero hyperplane.
+At every length \(j\ge b_D\), products having at least one factor
+in \(H\) span \(M_D(\C)\). The threshold is optimal for \(D\ge3\).
+\end{corollary}
+\begin{proof}
+Take a basis of \(H\) as marks and complete it by \(A\).
+If \(\mathcal L^s\) is full then
+\(\W_{2s+1}\supseteq\mathcal L^s H\mathcal L^s=M_D(\C)\).
+Thus any trace functional can be represented by a marked
+linear combination. If \(A^j\notin\W_j\), separate it from
+\(\W_j\) by such a functional and apply Theorem~\ref{thm:block}.
+Hence \(\W_j=\mathcal L^j\), which is full for \(j\ge b_D\)
+by \cite[Theorem~1]{Yu}. Fullness persists because \(\mathcal L\)
+has zero common kernel.
+
+For sharpness use the endpoint construction in
+Proposition~\ref{prop:cycle}, with \(p=D-1\) and \(B=e_De_1^{\mathsf T}\).
+The columns \(A^ie_D\) and the rows \(e_1^{\mathsf T}A^j\),
+\(0\le i,j<D\), are bases. Each \(A^iBA^j\) can be padded to
+every sufficiently large length, since
+\(BA^{D-1}B=BA^{D+p-1}B=B\) adds either \(D\) or \(D+p\)
+letters and these numbers are coprime. Thus a positive power
+is full. But \(Y\mapsto\tr(BY)\) annihilates \(\W_{b_D-1}\)
+and is nonzero on \(A^{b_D-1}\).
 \end{proof}
 
 \subsection{Nonclosedness of the periodic parametrization}
@@ -539,6 +819,1138 @@ For the integers in Lemma~\ref{lem:arith}, we have
 Apply Proposition~\ref{prop:cycle} with \(D=p+a\).
 \end{proof}
 
+\section{The exact nonnegative minimum}\label{sec:coin}
+
+There are two choices in the construction of
+Proposition~\ref{prop:cycle}. The period is \(p\), and the first
+possible spacing is \(b\). We can let the path end on the cycle
+itself, so \(b\) may be smaller than \(p\). Our next result shows
+that these two integers suffice to describe every attainable
+dimension near the maximum length, even if the original
+representation uses arbitrary nonnegative matrices of high rank.
+
+\begin{theorem}\label{thm:coin}
+Let \(D\ge200\) and \(100n\ge99D^2\). Then \(d_+(n)\le D\)
+if and only if there are integers \(p,b,q\) with
+\begin{equation}\label{eq:coin}
+ 2\le p\le D,\qquad 1\le b\le D,\qquad
+ 0\le q<b,\qquad \gcd(p,b)=1,\qquad n=b+qp.
+\end{equation}
+For all sufficiently large \(n\) the equivalence holds for every
+\(D\). In particular, for those \(n\),
+\begin{equation}\label{eq:optimum}
+ d_+(n)=
+ \min_{\substack{2\le p\le n\\(p,n)=1}}
+ \max\left\{p,\ n-p\left\lfloor\frac{n-1}{p+1}\right\rfloor\right\}.
+\end{equation}
+The minimum is attained by zero-one matrices.
+\end{theorem}
+
+For sufficiency, use the graph of Proposition~\ref{prop:cycle}
+on \(\max(p,b)\) vertices and take \(B=e_b e_1^{\mathsf T}\).
+When \(b\le p\) use the directed cycle alone, ending the walk
+at its vertex \(b\). This includes \(b=1\), for which a walk
+of zero steps is allowed.
+The spacings are \(b+p\Z_{\ge0}\), each with coefficient one.
+The vacuum trace vanishes since \(p\nmid n\), and the argument
+of the proposition applies since \(n<(p+1)b\). We can add unused
+vertices to reach dimension \(D\).
+
+\subsection{Deleting cycles without disconnecting a walk}
+
+For necessity, view the positive entries of \(A\) and \(B\) as
+directed edges of two colors. A word has positive trace precisely
+when some closed walk reads it. In particular there is a closed
+walk of length \(n\) with one marked edge, and every closed walk
+of that length has just one mark. Split the chosen walk at repeated
+vertices until all cycles are simple, allowing loops. Exactly one
+cycle \(R\), of length \(b\), carries the mark. Write \(C\) for
+the multiset of the other cycles, \(s\) for their lengths with
+multiplicity and \(Q=|s|\). We have
+\[
+ n=b+\sum_{r\in s}r,\qquad 1\le b,r\le D.
+\]
+The intersection graph of these cycles is connected. Conversely,
+a connected collection of copies of the cycles can be made into
+a closed walk by inserting each new cycle at a common vertex.
+This permits repeated use of an edge or an entire cycle.
+
+Call a multiset \emph{zero-sum-free modulo \(b\)} if no nonempty
+submultiset has sum divisible by \(b\). Suppose we keep \(R\) and
+a subfamily of \(C\) which together are connected and cover the
+vertices of the walk. The lengths left over are zero-sum-free
+modulo \(b\). Indeed, removing cycles of total length \(ib>0\)
+from the remainder and inserting \(i\) copies of \(R\) would give
+a walk of length \(n\) with \(i+1\) marks.
+
+Starting at \(R\), we can cover the vertices by adding at most
+\(D-b\) cycles, each meeting the vertices already covered and
+bringing in a new one. Such a cycle exists at each step by
+connectivity. If we start instead at an unmarked cycle of length
+\(u\), we can use the same procedure and add \(R\) at the end
+if necessary. In this case at most \(1+D-u\) unmarked cycles are
+kept, including the first one. Thus we have zero-sum-free
+submultisets of \(s\) of sizes at least
+\begin{equation}\label{eq:prune}
+ Q+b-D,\qquad Q+u-D-1\quad(u\in s).
+\end{equation}
+
+\begin{lemma}\label{lem:pairs}
+A zero-sum-free multiset of \(L\) residues modulo \(b\) has
+\(L<b\). If \(3L-2b+2>0\), some residue occurs at least
+\(3L-2b+2\) times.
+\end{lemma}
+\begin{proof}
+Choose a maximal family of \(a\) disjoint pairs of unequal
+residues. List the pairs consecutively, followed by the remaining
+terms. The \(L+1\) prefix sums, including zero, are distinct.
+Switching the order within one pair changes one prefix sum, so
+its new value is outside the entire original list. Switching all
+pairs at once shows that the \(a\) new values are distinct.
+Hence \(L+1+a\le b\). The unpaired terms are all equal by
+maximality, and \(L-2a\ge3L-2b+2\).
+\end{proof}
+
+\subsection{Elimination of every exceptional length}
+
+By the first bound in \eqref{eq:prune} and Lemma~\ref{lem:pairs},
+\(Q\le D-1\). Since \(n\ge0.99D^2\),
+\[
+ Q\ge0.99D-1,\qquad \max s\ge0.98D,\qquad
+ \sum_{r\in s}(D-r)\le D^2-n\le0.01D^2.
+\]
+Here the maximum is bounded below by \((n-b)/Q\). Apply the
+second bound in \eqref{eq:prune} to a longest cycle. We obtain
+a zero-sum-free submultiset of size \(L\ge0.97D-2\ge0.96D\).
+Consequently \(b>L\), and some residue occurs there at least
+\(0.88D\) times. At most \(0.1D\) lengths are below \(0.9D\).
+Lengths in \([0.9D,D]\) in the same residue class are equal.
+There is therefore a length \(p\ge0.9D\) with at least \(0.78D\)
+copies even in this submultiset. Its additive order modulo \(b\)
+exceeds \(b/2\), so \(\gcd(p,b)=1\).
+
+Every cycle of length \(p\) meets \(R\) since \(p+b>D\).
+Suppose there is some other length. Order the cycles starting
+with \(R\) so each meets the preceding union. Let \(r\ne p\)
+be the length of the last exceptional cycle in this order.
+Before this cycle keep all exceptional cycles, but keep only
+those \(p\)-cycles that add a vertex. This preserves the union
+at every step. There are at most \(D-b\) such retained
+\(p\)-cycles. The last exceptional cycle can now be kept,
+repeated or removed, and all subsequent \(p\)-cycles can attach
+directly to \(R\). In particular, more than \(D/2\) copies of
+\(p\) are freely removable under either choice.
+
+Write \(r\equiv ip\pmod b\) with \(0\le i<b\).
+If \(i=0\), replace \(r\) by copies of \(R\).
+If \(1\le i\le b/2\), then \(ip>r\). For \(i=1\) this follows
+from \(r\ne p\) and \(p+b>D\), and for \(i\ge2\) from \(2p>D\).
+Replace \(i\) copies of \(p\) by one extra copy of \(r\) and
+\((ip-r)/b\) additional copies of \(R\).
+If \(i>b/2\), remove \(r\) and \(b-i\) copies of \(p\), replacing
+their total length by copies of \(R\). Every case gives too many
+marks at length \(n\). Thus every unmarked cycle has length \(p\).
+Since they all meet \(R\), their entire multiset is zero-sum-free
+modulo \(b\). It follows that \(Q<b\), proving \eqref{eq:coin}
+with \(q=Q\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:coin}]
+Theorem~\ref{thm:main} gives \(d_+(n)\sim\sqrt n\), so the
+hypotheses hold at \(D=d_+(n)\) for all sufficiently large \(n\).
+The witness then works in every larger dimension. For fixed
+\(p\) coprime to \(n\), the inequalities \(0\le q<b=n-pq\)
+are equivalent to \(0\le q\le\lfloor(n-1)/(p+1)\rfloor\).
+The largest choice minimizes \(b\). A minimizing period is at
+most \(d_+(n)\le n\), proving \eqref{eq:optimum}.
+\end{proof}
+
+\subsection{The size of the fluctuations}\label{sec:gaps}
+
+Near a square the period and the number of turns must be nearly
+complementary. This imposes a substantial cost on the dimension.
+For \(x\) sufficiently large let \(\log_3 x=\log\log\log x\).
+
+\begin{theorem}\label{thm:gap}
+For some absolute constant \(c>0\) there are infinitely many \(n\)
+with
+\begin{equation}\label{eq:largegap}
+ d_+(n)-\sqrt n\ \ge\
+ c\,n^{1/4}\sqrt{\frac{\log n}{\log_3 n}}.
+\end{equation}
+There is an absolute \(C\) such that for all \(N\ge2\)
+and \(\varepsilon>0\),
+\[
+ \frac1N\#\{2\le n<N:d_+(n)-\sqrt n\le n^{1/4-\varepsilon}\}
+ \le C N^{-2\min(\varepsilon,1/4)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(m=\lfloor\sqrt n\rfloor\). Suppose that
+\(d_+(n)\le m+T\) for some \(1\le T=o(m)\). By
+Theorem~\ref{thm:coin}, for large \(m\) we have
+\(n=b+qp\), with \(0\le q<b\), \(p,b\le m+T\) and
+\(\gcd(n,p)=1\). From \(pq\ge m^2-m-T\) we get
+\(p,q\ge m-T-1\). Set
+\[
+ x=p+1-m,\quad y=q-m,\quad j=x+y,\quad w=b-1-q .
+\]
+Thus
+\begin{equation}\label{eq:square}
+ n-1=(m+x)(m+y)+w=m^2+jm+x(j-x)+w ,
+ \qquad |x|,|y|\le T+1,\quad 0\le w\le2T .
+\end{equation}
+For the counting assertion put \(u=\min(\varepsilon,1/4)\)
+and take \(T=3m^{1/2-2u}\). The interval between consecutive
+squares permits only a bounded number of \(j\). There are
+\(O(T^2)\) choices of \(x,w\), and each triple \(j,x,w\)
+determines \(n\). Summing up to \(\sqrt N\) proves the bound
+with an absolute constant, since \(0\le1-4u<1\).
+
+For large gaps we arrange that every possible period has a
+common factor with \(n\). We need the following elementary
+estimate for the least prime factor \(P(a)\) of \(a>1\):
+\begin{equation}\label{eq:least}
+ \sum_{2\le a\le X}\log P(a)\ll X\log\log X
+ \qquad (X\ge 10).
+\end{equation}
+Here are details of the sieve bound used for this purpose.
+For \(2\le R\le X^{1/6}\), write \(\mu\) for the Möbius function,
+\(\varphi\) for Euler's function, and put
+\[
+ G=\sum_{r\le R}\frac{\mu(r)^2}{\varphi(r)},\qquad
+ \lambda_d=\frac dG
+    \sum_{\substack{r\le R\\d\mid r}}
+       \frac{\mu(r/d)\mu(r)}{\varphi(r)} .
+\]
+Then \(\lambda_1=1\), \(|\lambda_d|\le d\), and inversion gives
+\(\sum_{r\mid d}\lambda_d/d=\mu(r)/(\varphi(r)G)\) for
+\(r\le R\), with \(d\le R\) understood. Since
+\(\gcd(d,e)=\sum_{r\mid d,\,r\mid e}\varphi(r)\),
+\[
+ \#\{2\le a\le X:P(a)>R\}
+ \le \sum_{a\le X}\left(\sum_{d\mid a}\lambda_d\right)^2
+ =\frac XG+O(R^4)\ll\frac X{\log R}.
+\]
+Indeed \(G\ge\sum_{r\le R}\mu(r)^2/r\gg\log R\), by factoring
+each integer as a square times a square-free integer and summing
+reciprocals. Integrating the counting bound with respect to
+\(dR/R\), and using the bound at \(X^{1/6}\) up to \(X\),
+proves \eqref{eq:least}.
+
+Let \(H\) be a large positive integer and put \(J=10H^2\).
+For \(1\le j\le J\), define the interval of integers
+\[
+ I_j=\left\{u\in\Z:\left|u-j/2\right|
+            \le 12H/\sqrt j+3\right\}.
+\]
+We have \(\sum_j|I_j|=O(H^2)\). Choose an integer
+\(30H^2\le a\le31H^2\) and let \(L_j\) be the product of the
+distinct primes \(P(a+u)\) for \(u\in I_j\). By averaging over
+\(a\) and applying \eqref{eq:least} up to \(60H^2\), we may
+choose \(a\) so that
+\begin{equation}\label{eq:modcost}
+ \sum_{j=1}^J\log L_j\ll H^2\log\log H .
+\end{equation}
+The separate intervals are useful here. The number of residues
+to exclude decreases with \(j\), since the slope of the quadratic
+in \eqref{eq:square} increases.
+
+Set \(L=2H^6\prod_{j=1}^J L_j\). Subdivide the \(j\)-th side
+of the unit cube into \(L_j\) parts. Two of the first
+\(1+\prod_jL_j\) integer multiples of the vector with coordinates
+\(L\sqrt{j-1/2}/L_j\), starting at zero, have fractional parts
+in the same box. Thus there is a \(z=Lv\) with
+\(1\le v\le\prod_j L_j\) such that
+\begin{equation}\label{eq:dir}
+ \operatorname{dist}\bigl(z\sqrt{j-1/2},L_j\Z\bigr)\le1
+ \qquad(1\le j\le J).
+\end{equation}
+Take
+\[
+ m=z^2+a,\qquad n=m^2+z^2/2-a^2 .
+\]
+Then \(m=\lfloor\sqrt n\rfloor\), and every \(L_j\) divides
+\(n\), since \(z\) is divisible by \(2L_j\).
+
+If \(d_+(n)\le m+Hz\), use \eqref{eq:square} with \(T=Hz\).
+Its product \((m+x)(m+y)=n-1-w\) exceeds \(m^2\),
+so \(j>0\). Since \(|xy|\le(Hz+1)^2\), we also have \(j\le J\).
+Completing the square gives the identity
+\[
+ (x-j/2)^2-(j-1/2)z^2=(a+j/2)^2+1+w .
+\]
+The right side is at most \(3Hz\) for large \(H\), because
+\(z\ge2H^6\). Division by \(|x-j/2|+z\sqrt{j-1/2}\) gives
+\[
+ \left||x-j/2|-z\sqrt{j-1/2}\right|\le 5H/\sqrt j .
+\]
+By \eqref{eq:dir}, \(p=m+x-1\equiv a+u\bmod L_j\) for some
+\(u\in I_j\). Hence \(P(a+u)\) divides both \(p\) and \(n\),
+a contradiction. We have \(d_+(n)-\sqrt n>Hz-1\).
+Finally \(\log n=O(H^2\log\log H)\) by \eqref{eq:modcost}.
+The function \(v/\log\log v\) increases for large \(v\).
+Applying it to \(v=\log n\) gives \eqref{eq:largegap}.
+\end{proof}
+
+\section{The limiting distribution of the excess dimension}\label{sec:limit}
+
+Write
+\[
+ Z_n=\frac{d_+(n)-\sqrt n}{n^{1/4}}.
+\]
+Theorem~\ref{thm:gap} gives exceptional lengths at which \(Z_n\)
+is large. We now determine its distribution over all lengths.
+It is convenient to square the excess because the density of
+the squared variable has its jumps at the positive integers.
+
+\begin{theorem}\label{thm:limit}
+For every \(X\ge0\) the limit
+\[
+ G(X)=\lim_{H\to\infty}\frac1H
+ \#\{2\le n\le H:Z_n^2\le X\}
+\]
+exists. It is a strictly increasing, \(1\)-Lipschitz distribution
+function on \([0,\infty)\). For \(0\le X\le1\) we have \(G(X)=cX\),
+where \(c\) is given by \eqref{eq:limit-c}. At each positive integer
+the derivative has a strict downward jump. Elsewhere on
+\((0,\infty)\) the derivative is continuous.
+
+Let \(\gamma\) be Euler's constant, \(\rho=e^{-\gamma}\),
+\(\lambda=2\rho\) and \(L=\log X\). As \(X\to\infty\),
+\begin{equation}\label{eq:limit-tail}
+\begin{split}
+ \log(1-G(X))={}&-\lambda\frac XL
+              -2\lambda\frac{X\log L}{L^2}\\
+ &+\bigl(\lambda\log\lambda-\lambda+\rho^2\kappa+o(1)\bigr)
+                  \frac X{L^2},
+\end{split}
+\end{equation}
+where \(\kappa\) is given by the integral \eqref{eq:limit-kappa}
+or the series \eqref{eq:limit-series}.
+\end{theorem}
+
+In particular, \(\log(1-G(z^2))\sim-e^{-\gamma}z^2/\log z\).
+The limit in the length precedes the limit in the threshold.
+We call the candidates with a common value of \(j=x+y\) in
+\eqref{eq:square} a row. Each prime dividing \(n\) rules out
+one residue class of periods in every row. We will see that without
+these exclusions the limiting distribution function would be
+\(\min(X,1)\). The upper tail comes from lengths with many small
+prime divisors. Its third term also records the correlation between
+two periods in a single row.
+
+\subsection{The two roots in each row}
+
+By \eqref{eq:coin}, \(n\le D+(D-1)D=D^2\) for every witness.
+Thus \(Z_n\ge0\) for large \(n\). Fix \(z>0\) and set
+\(t=(n-m^2)/m\), so \(0\le t\le2\).
+By Theorem~\ref{thm:coin} and \eqref{eq:square}, a witness to
+\(Z_n\le z\) has \(x,y,w=O_z(\sqrt m)\) and \(j=O_z(1)\).
+Indeed, take \(T=1+2z\sqrt m\) there for large \(m\). We have
+\[
+ w=(x-j/2)^2-(j-t)m-1-j^2/4 .
+\]
+For the moment keep \(t\) at distance at least \(\eta>0\) from
+\(0,1,2\). Then \(w=O_z(\sqrt m)\) forces \(j>t\). Put
+\[
+ r_j=j/2+\sqrt{(j-t)m+1+j^2/4},\quad
+ e_j=\lceil r_j\rceil,\quad u_j=e_j-r_j .
+\]
+The other root is \(j-r_j\). Thus \(w\ge0\) gives two lists
+\(x=e_j+k\) and \(x=j-e_j-k\), with the \emph{same} outward
+displacement \(u_j+k\), \(k\ge0\) an integer. Since
+\[
+ w=2(r_j-j/2)(u_j+k)+(u_j+k)^2,
+\]
+we need only \(k=O_{z,\eta}(1)\). For \(s=\sqrt{j-t}\), the two
+values of \((\max(p,b)-\sqrt n)/n^{1/4}\) are respectively
+\begin{equation}\label{eq:limit-costs}
+ s\max\{1,2u_j+2k-1\},\qquad s(1+2u_j+2k)
+\end{equation}
+up to \(O_{z,\eta}(m^{-1/2})\). Indeed, \(p=m+x-1\),
+\(b=m+j-x+1+w\), \(x/\sqrt m=\pm s+O_{z,\eta}(m^{-1/2})\)
+and \(w/\sqrt m=2s(u_j+k)+O_{z,\eta}(m^{-1/2})\).
+Conversely these candidates give \(p\ge2\), \(q=m+j-x\ge0\)
+and \(q<b\) for large \(m\).
+It remains to test \(\gcd(p,n)=1\). In particular the first
+candidate on the first list always has limiting cost \(s\).
+
+Fix a modulus \(Q\) and prescribe \(m,n\bmod Q\). On either of
+the two remaining intervals of \(t\), the \(r_j\bmod Q\) for
+any fixed finite set of rows above that interval become jointly
+uniform on the product of circles of length \(Q\), independently
+of \(t\). To see this, take a nonzero integer frequency vector
+\((v_j)\). Up to a constant and \(O(m^{-1/2})\), the phase in
+Weyl's criterion is
+\[
+ \frac{\sqrt m}{Q}\sum_j v_j\sqrt{j-t}.
+\]
+The mesh for \(t\) is \(Q/m\), so replacing the normalized sum
+of exponentials by its integral costs \(O(m^{-1/2})\), also on
+each fixed subinterval. The phase divided by \(\sqrt m\) is
+nonconstant. Otherwise analytic continuation would make the
+derivative vanish up to the least \(j\) with \(v_j\ne0\),
+where just one term of the derivative is unbounded.
+Off arbitrarily small neighborhoods of its finitely many
+stationary points on our compact interval, integration by parts
+gives a vanishing integral.
+
+Consequently the errors \(u_j\) and residues \(e_j\bmod Q\)
+are all asymptotically independent and uniform. Averaging the
+blocks of length \(2m+1\) gives independent uniform residues
+of \(m,n\) and a uniform \(t\) on \((0,2)\) as \(\eta\downarrow0\).
+The last incomplete block has negligible weight. For a fixed
+threshold, equality in \eqref{eq:limit-costs} has measure zero
+in the joint variables, even for the first candidate, since
+\(t\) varies continuously. The deleted intervals cost \(O(\eta)\)
+in density.
+
+To remove the modulus cutoff, take \(Q\) to be the product of
+the primes up to \(R\). For each \(j,p\) the number \(q\) is
+fixed and \(n=pq+q+1+w\). If a prime \(r\) divides \(p,n\),
+then \(p\equiv0\) and \(w\equiv-q-1\bmod r\). Both \(p,w\)
+range over intervals of length \(O_z(\sqrt m)\). The number of
+lengths in a block lost to primes \(R<r\le\sqrt m\) is therefore
+\[
+ \ll_z \sum_{R<r\le\sqrt m}(\sqrt m/r+1)^2\ll_z m/R.
+\]
+Each \(p\) has at most two prime factors above \(\sqrt m\) for
+large \(m\), each allowing \(O_z(1)\) values of \(w\). These
+primes cost \(O_z(\sqrt m)\) more lengths. Thus the error vanishes
+as \(R\to\infty\).
+
+\subsection{A random minimum and its density}
+
+In this section a uniform residue means an element of
+\(\prod_{r\ {\rm prime}}\Z/r\Z\) with independent uniform
+coordinates. We write \(r\mid a\) if its \(r\)-coordinate vanishes.
+Let \(M_0,N_0\) be the limiting residues of \(m,n\), and
+\(S=\{r:r\mid N_0\}\). A residue is \emph{admissible} if none
+of its coordinates in \(S\) vanish.
+
+Write \(h=\lceil t\rceil\), \(T=h-t\), and \(i=j-h\).
+The variable \(T\) is uniform on \((0,1)\), independently of
+\(h\), which is uniform on \(\{1,2\}\). In the limit put
+\[
+ B=2M_0+h-2,\qquad A_i=M_0+e_{h+i}-1,\qquad U_i=u_{h+i}.
+\]
+Here we use \(e_j\) for its limiting residue. The variable \(B\)
+is uniform even at the prime two, where \(h\) supplies the random
+bit. Conditional on \(M_0,h\), the \(A_i\) are independent uniform
+residues. Thus \(B,N_0,(A_i)_{i\ge0},T,(U_i)_{i\ge0}\) are
+mutually independent, with each \(U_i\) uniform on \((0,1)\).
+The two lists of periods in row \(i\) become
+\[
+ A_i+k,\qquad B+i-A_i-k,\qquad k\ge0.
+\]
+
+Put \(V_i=1\) if \(A_i\) is admissible. Otherwise let \(k\ge1\)
+be the first integer for which either \(A_i+k\) or
+\(B+i-A_i-(k-1)\) is admissible and put \(V_i=2k-1+2U_i\).
+These two periods have the same cost in \eqref{eq:limit-costs}.
+The search terminates almost surely. Indeed,
+\(\mathbb E\sum_{r\in S}1/r=\sum_r1/r^2<\infty\), so
+\(P_S=\prod_{r\in S}(1-1/r)>0\) almost surely. Fix such an \(S\).
+By periodicity, among the first \(D\) terms of the first list
+at least \(DP_S/2\) survive the primes up to \(R\) for all
+sufficiently large \(D\). The remaining primes remove at most
+\(D\sum_{r\in S,\,r>R}1/r\) terms in expectation. Markov's
+inequality followed by \(R\to\infty\) proves the claim.
+
+For \(X=z^2>0\) the preceding equidistribution and counting
+arguments give
+\begin{equation}\label{eq:limit-law}
+ G(X)=\Pr\left\{\min_{i\ge0}(T+i)V_i^2\le X\right\}
+     =\mathbb E\min\left\{1,\max_{i\ge0}(X/V_i^2-i)\right\}.
+\end{equation}
+Indeed, with \(T\) away from the endpoints only finitely many
+candidates enter a fixed threshold, and for each candidate the
+limiting probability of a common prime above \(R\) is at most
+\(\sum_{r>R}1/r^2\). The second equality integrates out \(T\).
+The right side vanishes as \(X\downarrow0\), giving the assertion
+also at zero. If \(S\) were empty, every \(V_i\) would equal one
+and the minimum would be \(T\).
+On any bounded interval of \(X\) the maximum needs only finitely
+many lines, each of slope in \((0,1]\). This gives the Lipschitz
+bound, and \(V_0<\infty\) gives \(G(X)\to1\).
+
+On \([0,1]\) only row zero matters. Let \(D_k\) be the probability
+that \(A_0+j\) for \(0\le j\le k\) and \(B-A_0-j\) for
+\(0\le j<k\) all fail. Then
+\begin{equation}\label{eq:limit-c}
+ c=\mathbb E V_0^{-2}
+   =\frac1{\zeta(2)}+\sum_{k\ge1}\frac{D_{k-1}-D_k}{4k^2-1}.
+\end{equation}
+The initial success probability is \(\prod_r(1-r^{-2})\).
+For the first success at \(k\ge1\), integrate
+\((2k-1+2U_0)^{-2}\). To compute \(D_k\), let \(\nu_r(I)\)
+count the residues of \(I\bmod r\). The starting residues
+\(A_0,B-A_0\) are independent, so inclusion and exclusion give
+\[
+ D_k=\sum_{I,J}(-1)^{|I|+|J|}
+ \prod_r\left[1-\frac1r+\frac1r
+ \left(1-\frac{\nu_r(I)}r\right)
+ \left(1-\frac{\nu_r(J)}r\right)\right],
+\]
+with \(I\subseteq\{0,\ldots,k\}\), \(J\subseteq\{0,\ldots,k-1\}\).
+
+Conditional on the residues, each \(V_i\) equals one or is
+uniform on a fixed interval, independently over \(i\). At any
+fixed \(X>0\), two distinct lines in \eqref{eq:limit-law} tie
+with probability zero. A line hits height one with positive
+probability only at \(X=i+1\). Dominated convergence for the
+one-sided slopes now gives continuity of the derivative off the
+positive integers and, at any positive integer \(a\),
+\[
+ G'_-(a)-G'_+(a)=
+ \Pr\{V_{a-1}=1,\ (i+1)V_i^2>a\text{ for }0\le i<a-1\}.
+\]
+This probability is positive. We can force any finite collection
+of candidates in the earlier rows to fail by assigning a distinct
+prime to each and requiring it to divide both \(N_0\) and the
+candidate. Given \(B\), these are finitely many independent
+residue conditions. The new row then succeeds at its first
+candidate with conditional probability \(P_S>0\) given \(S,B\)
+and the earlier rows. The same construction can force all
+relevant \(V_i\) so large that the maximum stays below one on
+any prescribed compact interval. There the maximum is strictly
+increasing. This proves strict increase of \(G\).
+
+\subsection{Two intervals of periods in a row}
+
+We turn to the upper tail. Fix \(B,T\) and consider the rows
+\(i+T\le X\). Set
+\[
+ a_i=\sqrt{\frac X{i+T}},\qquad
+ K_i=\left\lfloor\frac{a_i-1}{2}+1-U_i\right\rfloor .
+\]
+Negating the second list preserves admissibility. The candidates
+of cost at most \(\sqrt X\) are then \(A_i\) plus the shifts in
+the two labeled intervals
+\begin{equation}\label{eq:limit-shifts}
+ 0,\ldots,K_i,\qquad -B-i,\ldots,-B-i+K_i-1 .
+\end{equation}
+The second interval is empty if \(K_i=0\). Since rounding
+\( (a_i-1)/2\) this way preserves its mean, the total size
+\(d_i=2K_i+1\) satisfies \(d_i=a_i+O(1)\) and
+\(\mathbb E d_i=a_i\).
+Write \(h_i(S)\) for the probability that all candidates in row
+\(i\) fail, conditionally on \(B,T,S\). Under this conditioning
+the rows are independent. Hence
+\begin{equation}\label{eq:limit-product}
+ 1-G(X)=\mathbb E\prod_{i+T\le X}h_i(S).
+\end{equation}
+
+First replace \(S\) by the set of all primes up to
+\(Y=\alpha X/L^2\), for a fixed \(\alpha>0\).
+Let \(h_i\) be the probability that every candidate in row \(i\)
+fails this test, averaging over \(A_i,U_i\). Below \(r\) ranges
+over primes. We use the estimates
+\begin{equation}\label{eq:limit-primes}
+ P=P(Y)=\prod_{r\le Y}(1-1/r)
+ =\frac{\rho}{\log Y}+O((\log Y)^{-3}),\qquad
+ \vartheta(Y)=\sum_{r\le Y}\log r\sim Y
+\end{equation}
+from \cite[Theorems~5.2 and~6.12]{DusartLimit}.
+Requiring every prime up to \(Y\) to divide \(N_0\) costs
+\(\vartheta(Y)\) in the negative logarithm. There are about
+\(\int_0^X\sqrt{X/t}\,dt=2X\) candidates and each survives
+with probability \(P\). Minimizing the first approximation
+\(Y+2\rho X/\log Y\) suggests \(Y\sim\lambda X/L^2\).
+To distinguish different constant multiples of this scale we
+must account for pairs with a remaining error \(o(X/L^2)\).
+
+For a difference \(u\) of shifts put
+\[
+ H_Y(u)=\prod_{r\le Y}\left(1+
+       \frac{r\,\mathbf 1_{r\mid u}-1}{(r-1)^2}\right),
+ \qquad J_Y(u)=\prod_{\substack{r\le Y\\r\mid u}}(1-1/r)^{-1}.
+\]
+A pair survives with probability \(P^2H_Y(u)\), and
+\(H_Y(u)\le J_Y(u)\). For a positive integer \(u\) write
+\(\mathfrak S(u)=\lim_{Y\to\infty}H_Y(u)\), which exists by
+absolute convergence of the factors beyond \(u\).
+
+\begin{lemma}\label{lem:limit-pairs}
+For \(D\ge1\), any consecutive integer interval \(I\) and any
+residue \(C\), uniformly in \(Y\),
+\[
+ \sum_{1\le u\le D}H_Y(u)=D+O(\log(2D)),\qquad
+ \sum_{i\in I}H_Y(C+i)=|I|+O(P^{-1}).
+\]
+For an integer \(v\ge1\) and \(1\le R<Y\), let
+\(J_{R,Y}\) denote the product defining \(J_Y\) restricted to
+\(r>R\). Then
+\begin{align*}
+ \sum_{1\le u\le D}(J_{R,Y}(u)^v-1)&\ll_v D/R,\\
+ \sum_{i\in I}(J_{R,Y}(C+i)^v-1)&\ll_v |I|/R+P^{-v}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Expand \(H_Y(u)=\sum_{q\mid u}c_q\) over squarefree products of
+the primes up to \(Y\), with divisibility tested coordinatewise.
+The coefficients are nonnegative, with
+\[
+ \sum_q c_q/q=1,\qquad \sum_q c_q=P^{-1},\qquad
+ \sum_{q\le D}c_q
+ \le\prod_{r\le D}\left(1+\frac r{(r-1)^2}\right)\ll\log(2D).
+\]
+The last bound follows from \eqref{eq:limit-primes} since the
+local factors differ from \((1-1/r)^{-1}\) by \(O(r^{-2})\).
+Summation over dyadic ranges gives
+\(\sum_{q>D}c_q/q\ll\log(2D)/D\). Counting multiples proves
+the first estimate. In \(I\) each \(q\) specifies one class
+modulo \(q\), giving the second.
+
+For \(J_{R,Y}^v-1\) the analogous coefficients are nonnegative,
+have sum at most \(P^{-v}\) and have sum weighted by \(1/q\)
+at most
+\[
+ \prod_{R<r\le Y}\left(1+
+       \frac{(1-1/r)^{-v}-1}{r}\right)-1\ll_v 1/R.
+\]
+Use \(\lfloor D/q\rfloor\le D/q\) in the first range and
+\(|I|/q+1\) in the second.
+\end{proof}
+
+For \(a\ge1\) let \(K=\lfloor(a-1)/2+1-U\rfloor\), with \(U\)
+uniform on \((0,1)\), and define
+\begin{align*}
+ f(k)&=\sum_{1\le u<k}(k-u)\mathfrak S(u),\\
+ \Psi(a)&=\mathbb E\{f(K+1)+f(K)+K(K+1)\}-a^2/2 .
+\end{align*}
+The two \(f\)-terms count pairs from a common interval with their
+local factors. The other pairs average to \(K(K+1)\) as \(i\)
+varies. The subtraction comes from taking logarithms.
+By Lemma~\ref{lem:limit-pairs} and partial summation,
+\(f(k)=\binom k2+O(k\log(2k))\) for \(k\ge1\).
+Since \(2K+1=a+O(1)\), we have \(\Psi(a)\ll a\log(2a)\).
+We can therefore define \(\kappa\) by the absolutely convergent
+integral
+\begin{equation}\label{eq:limit-kappa}
+ \kappa=\int_0^1\Psi(t^{-1/2})\,dt .
+\end{equation}
+
+\subsection{The probability of failure for a finite set of primes}
+
+Write \(E_M=\{i:i+T\le X,\ a_i\le ML\}\) for fixed \(M>1\).
+We use a cutoff because the first row may have arbitrarily
+many candidates when \(T\) is close to zero.
+
+\begin{proposition}\label{prop:limit-sieve}
+Uniformly in \(B,T\),
+\begin{equation}\label{eq:limit-sieve}
+ \sum_{i\in E_M}\log h_i
+ =-2XP+XP^2\kappa+O\left(\frac{X}{ML^2}\right)
+                         +o_M\left(\frac{X}{L^2}\right).
+\end{equation}
+The constant in the \(O\)-term is independent of \(M\).
+For \(T\ge1/2\) we can sum over all \(i+T\le X\) with error
+\(o(X/L^2)\).
+\end{proposition}
+
+We prove the proposition in three steps. A covering argument
+bounds the cost of rows with many candidates. In short rows we
+keep two terms of inclusion and exclusion. For rows of length
+comparable with \(L\), the expected number of survivors is of
+order one and we use all fixed factorial moments.
+
+\begin{lemma}\label{lem:limit-cover}
+For \(1\le a_i\le\sqrt{2X}\) we have
+\(h_i\ge\exp(-C a_i/L)\).
+\end{lemma}
+\begin{proof}
+For \(a_i\le\epsilon L\) with \(\epsilon>0\) sufficiently small,
+the union bound gives \(h_i\ge1-a_iP\ge3/4\), which suffices.
+Otherwise fix \(U_i\) and first use the primes up to \(Y^{3/4}\).
+The number \(b\) of remaining candidates has expectation
+\(d_i P(Y^{3/4})\ll a_i/L\) by \eqref{eq:limit-primes}.
+With probability at least \(1/2\) it satisfies \(b\le C a_i/L\).
+
+For each prime \(Y^{3/4}<r\le Y\) the shifts in either interval
+are distinct modulo \(r\), since \(r\gg\sqrt X\) for large \(X\).
+Thus the prime can strike at most two remaining candidates.
+If it strikes two, record one of them uniformly. If it strikes one,
+record it with probability \(1/2\). For each candidate the
+probability of a record at \(r\) is \(1/(2r)\), and the choices
+at distinct primes are independent.
+By \eqref{eq:limit-primes},
+\(\xi=\sum_{Y^{3/4}<r\le Y}1/(2r)\to\frac12\log(4/3)\).
+The probability that each remaining candidate is recorded exactly
+once is at least
+\[
+ \prod_{Y^{3/4}<r\le Y}\left(1-\frac b{2r}\right)
+ \left(\xi-\frac{b}{2Y^{3/4}}\right)^b\ge e^{-Cb}.
+\]
+Indeed, first factor out the probability of no records. Sum
+over injective assignments of primes to candidates, using
+\(1/(2r)\) as a lower bound for each record's relative weight.
+At each choice the used primes have weight at most
+\(b/(2Y^{3/4})=o(1)\). For \(b=0\) the assertion holds directly.
+As \(a_i>\epsilon L\), the factor \(1/2\) from the first step
+can be absorbed in the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:limit-short}
+Fix \(0<\eta\le\epsilon\) as in Lemma~\ref{lem:limit-cover}.
+Then
+\[
+ \sum_{a_i\le\eta L}(\log h_i+a_iP)
+ =XP^2\kappa+O(\eta X/L^2)+o_\eta(X/L^2),
+\]
+where the \(O\)-constant is uniform in \(\eta\). Here and below
+all sums over rows are restricted to \(i+T\le X\).
+\end{lemma}
+
+\begin{proof}
+Write \(R_i\) for the sum of \(H_Y\) over the differences of
+unordered pairs of shifts in \eqref{eq:limit-shifts}, averaged
+over \(U_i\). We claim that
+\begin{equation}\label{eq:limit-pairmean}
+ \sum_{a_i\le\eta L}(R_i-a_i^2/2)=X\kappa+o_\eta(X).
+\end{equation}
+For pairs meeting both intervals, fix their two indices and a
+common integration variable \(u\) for the averages over \(U_i\).
+The rows containing both indices form an interval, by monotonicity
+of \(a_i\). The difference of shifts is \(B+i\) plus a fixed
+integer. By Lemma~\ref{lem:limit-pairs} we may replace \(H_Y\)
+by one at a total cost \(O(L)\) for these indices. Summing over
+\(O(L^2)\) choices and integrating costs \(O(L^3)\).
+
+What remains is the sum of \(\Psi(a_i)\) with \(H_Y\) in place
+of \(\mathfrak S\). For bounded \(a_i\) only finitely many
+coefficients occur and we obtain the Riemann sum in
+\eqref{eq:limit-kappa}, with \(t=(i+T)/X\). The uniform bound
+\(O(a_i\log(2a_i))\) follows as for \(\Psi\). Since
+\(D\le a_i<2D\) contains \(O(X/D^2)\) rows for
+\(1\le D\le\eta L\), the terms with \(a_i>D\) contribute
+\(O(X\log(2D)/D)\). This proves \eqref{eq:limit-pairmean}.
+
+Let \(R_i^{(3)}\) be the sum of the joint survival probabilities
+of unordered triples, divided by \(P^3\), again averaging over
+\(U_i\). We also need
+\begin{equation}\label{eq:limit-triples}
+ \sum_{a_i\le\eta L}(R_i^{(3)}+a_i R_i+a_i^3)\ll\eta XL .
+\end{equation}
+A triple survives with probability at most \(P^3\) times the
+product of \(J_Y\) over its three pair differences. Indeed, at a
+prime with \(\nu\) occupied classes, the normalized factor is
+\((1-\nu/r)/(1-1/r)^3\le(1-1/r)^{\nu-3}\), and at least
+\(3-\nu\) pairs coincide modulo \(r\).
+
+On a dyadic range \(D\le a_i<2D\) of the sum, the total of
+\(J_Y^3\) over all pairs and rows is \(O(X)\). Within either
+interval, each positive difference occurs \(O(D)\) times per row,
+so use Lemma~\ref{lem:limit-pairs} with \(R=1,v=3\).
+Across the intervals there are \(O(D^2)\) pairs of indices, each
+costing \(O(X/D^2+L^3)=O(X/D^2)\) on the entire range.
+The product of three factors is at most the mean of their cubes.
+Each pair has \(O(D)\) possible third members. Thus each range
+costs \(O(DX)\) in \eqref{eq:limit-triples}, and summing proves
+that estimate.
+
+By the Bonferroni inequalities,
+\[
+ 0\le a_iP-(1-h_i)\le P^2R_i,\qquad
+ h_i=1-a_iP+P^2R_i+O(P^3R_i^{(3)}).
+\]
+Since \(a_iP\le1/4\), expansion of the logarithm gives
+\[
+ \log h_i+a_iP=P^2(R_i-a_i^2/2)
+   +O\bigl(P^3(R_i^{(3)}+a_iR_i+a_i^3)\bigr).
+\]
+Now apply \eqref{eq:limit-pairmean} and \eqref{eq:limit-triples}.
+\end{proof}
+
+\begin{lemma}\label{lem:limit-middle}
+For fixed \(0<\eta<1<M\), write
+\(I=\{i:\eta L<a_i\le ML\}\). Uniformly in \(B,T\),
+\[
+ \sum_{i\in I}|\log h_i+a_iP|=o_{\eta,M}(X/L^2).
+\]
+\end{lemma}
+\begin{proof}
+Let \(W_i\) count survivors. We use the factorial moment argument
+for averages of singular series, as in
+Gallagher~\cite{GallagherLimit}. A new issue here is that the
+two intervals can coincide modulo many primes. We average over
+the row index to control this uniformly in their initial shift.
+
+For every fixed integer \(s\ge1\) we claim
+\begin{equation}\label{eq:limit-moments}
+ \frac1{|I|}\sum_{i\in I}
+ \left|\mathbb E(W_i)_s-(a_iP)^s\right|=o(1),
+ \qquad (w)_s=w(w-1)\cdots(w-s+1).
+\end{equation}
+The case \(s=1\) is exact. Fix \(U_i\) and choose an ordered
+tuple of \(s\) distinct labels from row \(i\) uniformly.
+Its probability of joint survival divided by \(P^s\) is
+\[
+ \prod_{r\le Y}\frac{1-\nu_r/r}{(1-1/r)^s},
+\]
+where \(\nu_r\) counts the occupied classes of shifts. The product
+up to any fixed \(R>2s\) has tuple average \(1+o(1)\), uniformly
+in \(B,i,U_i\). Indeed, each interval has length comparable
+with \(L\). Sampling with replacement gives asymptotically
+independent uniform residues modulo \(\prod_{r\le R}r\),
+and repeated labels have probability \(O_{\eta,s}(1/L)\).
+For independent uniform residues the expected normalized factor
+is one at each prime.
+
+The remaining product is at least \(1-O_s(1/R)\), by taking
+all classes distinct. As in \eqref{eq:limit-triples} it is at
+most the product of \(J_{R,Y}\) over the \(v=\binom s2\)
+pair differences. Its positive excess over one is therefore
+at most the sum of \(J_{R,Y}^v-1\) over these pairs. Within
+an interval the tuple average of each such term is
+\(O_{\eta,M,s}(1/R)\) by Lemma~\ref{lem:limit-pairs}.
+Across intervals, fix the two indices and sum over \(I\) to
+obtain \(O_s(|I|/R+L^v)\). We may include rows where the
+indices are absent, since the bound uses nonnegative terms.
+There are \(O_M(L^2)\) choices of indices, each with weight
+\(O_{\eta,s}(L^{-2})\) in any row. The product up to \(R\)
+is \(O_s((\log R)^s)\), so the mean absolute error from dropping
+the remaining factors is at most
+\[
+ O_{\eta,M,s}\left((\log R)^s(1/R+L^v/|I|)\right).
+\]
+Since \(|I|\asymp_{\eta,M} X/L^2\), we may first let \(X\)
+and then \(R\) tend to infinity. Multiplying the tuple averages
+by \((d_i)_sP^s=(a_iP)^s+O_{\eta,M,s}(1/L)\) and integrating
+over \(U_i\) gives \eqref{eq:limit-moments}.
+
+Bound \(h_i=\Pr(W_i=0)\) by consecutive even and odd truncations
+of inclusion and exclusion. Apply \eqref{eq:limit-moments} at
+each fixed order and then let the order grow. The exponential
+series converges uniformly for \(a_iP=O_M(1)\), giving
+\(\sum_{i\in I}|h_i-e^{-a_iP}|=o(|I|)\).
+Lemma~\ref{lem:limit-cover} bounds \(h_i\) away from zero for
+fixed \(M\), so the same estimate holds for the logarithms.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:limit-sieve}]
+Combine Lemmas~\ref{lem:limit-short} and~\ref{lem:limit-middle}
+and let \(\eta\downarrow0\). Integral comparison gives
+\[
+ \sum_{i\in E_M}a_i=2X+O(X/(ML)).
+\]
+If \(T\ge1/2\), the sum of \(a_i\) over all larger rows is
+\(O(X/(ML))\), and \(a_i\le\sqrt{2X}\). By
+Lemma~\ref{lem:limit-cover} these rows cost \(O(X/(ML^2))\)
+in the logarithm. Let \(M\to\infty\) in this case.
+\end{proof}
+
+\subsection{The contribution of the prime divisors of the length}
+
+We now return to the random set \(S\). For \(Y=\alpha X/L^2\)
+let
+\[
+ R_-=\sum_{\substack{r\le Y\\r\notin S}}\frac1r,\qquad
+ R_+=\sum_{\substack{r>Y\\r\in S}}\frac1r.
+\]
+The two sums are independent. We take \(\log 0=-\infty\).
+In \eqref{eq:limit-product},
+a missing small prime lowers the chance of excluding all
+periods, while an extra large prime raises it. We bound both
+changes against the same finite sieve.
+
+\begin{lemma}\label{lem:limit-tilt}
+Fix \(0<\delta<1/4\) and \(M>1\). If \(R_-\le\delta/100\),
+then for large \(X\)
+\begin{equation}\label{eq:limit-tilt}
+ \sum_{i\in E_M}\log h_i(S)
+ \le\sum_{i\in E_M}\log h_i-v_-R_-+v_+R_+,\qquad
+ v_\pm=(1\pm\delta/2)\lambda X/L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Removing the missing primes from the finite sieve multiplies
+the single-candidate survival probability by
+\[
+ 1+\Delta=\prod_{\substack{r\le Y\\r\notin S}}(1-1/r)^{-1},
+ \qquad R_-\le\Delta\le3R_-.
+\]
+For each pair the probability increases by at most
+\(C R_-P^2 H_Y(u)\), where \(u\) is the difference of shifts.
+Indeed, all removed primes exceed two and each costs at most
+a factor \((1-2/r)^{-1}\). If \(w\le w'\) are the counts of
+survivors before and after removing the missing primes, then
+\[
+ \mathbf 1_{w'>0}-\mathbf 1_{w>0}
+ \ge w'-w-\bigl((w')_2-(w)_2\bigr).
+\]
+Thus the probability of gaining a first survivor is bounded
+below by the mean increase in the count less the mean increase
+in ordered pairs. The primes above \(Y\) then remove each
+survivor with probability at most \(R_+\). Hence
+\[
+ h_i(S)-h_i\le -a_iP R_-+C R_-P^2R_i
+                    +a_iP(1+\Delta)R_+ .
+\]
+Here \(R_i\) has the meaning in Lemma~\ref{lem:limit-short}.
+Use this bound only for \(a_i\le D\), with \(D\) a sufficiently
+large constant depending on \(\delta\). For the other rows
+simply retain every prime up to \(Y\) to get
+\(h_i(S)-h_i\le a_iP R_+\).
+
+For the first range, \(\sum_{a_i\le D}R_i=O_D(X)\) by
+Lemma~\ref{lem:limit-pairs}, and
+\(\sum_{a_i\le D}a_i=2X(1-1/D)+O_D(1)\). Also
+\[
+ \sum_{i\in E_M}a_i/h_i\le2X+o_M(X).
+\]
+Indeed, \(h_i\ge1-O(L^{-1/2})\) for \(a_i\le\sqrt L\).
+On the remaining rows in \(E_M\), the \(a_i\) sum to
+\(O(X/\sqrt L)\) and \(h_i\ge e^{-CM}\).
+Use \(\log h_i(S)-\log h_i\le(h_i(S)-h_i)/h_i\) and
+\(P\sim\rho/L\). Taking \(D\) large and then \(X\) large gives
+\eqref{eq:limit-tilt}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:limit}]
+By \eqref{eq:limit-primes},
+\begin{equation}\label{eq:limit-expand}
+ -2XP+XP^2\kappa
+ =-\frac{\lambda X}L+
+ \bigl(-2\lambda\log L+\lambda\log\alpha+\rho^2\kappa+o(1)\bigr)
+ \frac X{L^2}.
+\end{equation}
+For a lower bound take \(\alpha=\lambda\), require \(T\ge1/2\)
+and include every prime up to \(Y\) in \(S\). These events have
+joint probability \(\frac12\exp(-\vartheta(Y))\).
+Further primes only increase the chance that every row fails.
+The full sum in Proposition~\ref{prop:limit-sieve} and
+\eqref{eq:limit-expand} give the required lower bound.
+
+For the upper bound take \(\alpha=(1+\delta)\lambda\) and
+first consider \(R_-\le\delta/100\). We can omit all rows
+outside \(E_M\). Exponentiate \eqref{eq:limit-tilt}, average
+over \(S\), and drop the restriction on the right. The
+independent events \(r\in S\) have probabilities \(1/r\), so
+\begin{equation}\label{eq:limit-extra}
+ \log\mathbb E e^{vR_+}
+ \le\sum_{r>Y}\frac{e^{v/r}-1}{r}
+ \ll v e^{v/Y}/Y \qquad(v>0).
+\end{equation}
+At \(v=v_+\) this is \(o_\delta(X/L^2)\), since
+\(v_+/Y<(1-c_\delta)L\) for some \(c_\delta>0\).
+In the opposite direction take
+\(Y_-=(1-\delta)\lambda X/L^2\). Then
+\[
+ \mathbb E e^{-v_-R_-}\le
+ \prod_{r\le Y_-}\left(\frac1r+
+       \left(1-\frac1r\right)e^{-v_-/r}\right)
+ =\exp\{-\vartheta(Y_-)+o_\delta(X/L^2)\},
+\]
+since \(v_-/Y_->(1+c_\delta)L\) after decreasing \(c_\delta\)
+if necessary. Thus this part costs at least
+\(((1-\delta)\lambda+o(1))X/L^2\) in the negative logarithm
+in addition to the finite sieve.
+
+It remains to bound the contribution with \(R_->\delta/100\).
+Select missing primes until their reciprocal sum first reaches
+\(\delta/100\). For these primes the product of \((1-1/r)^{-1}\)
+is between \(1+\delta/100\) and \(3\), since the last factor
+is at most two. Increase the sieve to include every prime up to
+\(Y'=\alpha'X/L^2\) except the selected primes, with \(\alpha'\)
+a large absolute constant. Keep the actual primes above \(Y'\).
+This only increases the probability of failure. Put \(P'=P(Y')\)
+and \(R'_+=\sum_{r>Y',\,r\in S}1/r\). Counting single candidates
+and pairs gives, for fixed \(D'>1\),
+\[
+ \sum_{a_i\le D'}\log h_i(S)
+ \le -(1+\delta/100)P'\sum_{a_i\le D'}a_i
+       +O_{D'}(X/L^2)+C XR'_+/L .
+\]
+Indeed, before imposing the primes above \(Y'\), each single
+probability lies between \((1+\delta/100)P'\) and \(3P'\),
+and each pair probability is at most \(9(P')^2J_{Y'}(u)\).
+Use the second Bonferroni bound for the probability of at least
+one survivor and \(\log h_i(S)\le h_i(S)-1\).
+Lemma~\ref{lem:limit-pairs} bounds the sum of pair probabilities
+by \(O_{D'}(X/L^2)\). The primes above \(Y'\) can remove at
+most \(3P'R'_+\sum_{a_i\le D'}a_i\) survivors in expectation,
+giving the last term with an absolute \(C\).
+Choose \(D'\) with
+\((1+\delta/100)(1-1/D')>1+\delta/200\).
+By \eqref{eq:limit-extra} with \(Y'\) and \(v=C X/L\), taking
+\(\alpha'>2C\), this contribution is at most
+\(\exp(-(1+c_\delta)\lambda X/L)\), hence negligible.
+
+Combining Proposition~\ref{prop:limit-sieve} with
+\eqref{eq:limit-expand}, take \(X\to\infty\), then
+\(M\to\infty\) and finally \(\delta\downarrow0\).
+This proves \eqref{eq:limit-tail}.
+\end{proof}
+
+\subsection{An absolutely convergent series for the pair correction}
+
+The integral in \eqref{eq:limit-kappa} also has the expression
+\begin{equation}\label{eq:limit-series}
+ \kappa=\gamma+\log 2-2
+ -\frac12\sum_{r\ {\rm prime}}\frac{\log r}{(r-1)^2}
+ +\frac12\sum_{u\ge1}\frac{\mathfrak S(u)-1}{u(4u^2-1)} .
+\end{equation}
+To see this, first replace \(\mathfrak S\) by one in \(f\).
+With \(\beta=(a-1)/2\), the resulting \(\Psi(a)\) is
+\(2\{\beta\}(1-\{\beta\})-a/2\), where braces denote fractional
+parts. Integrate against \(2a^{-3}\,da\) on \([1,\infty)\).
+For odd \(j\ge1\) the first term integrates on \([j,j+2]\) to
+\[
+ 1/j+1/(j+2)-\log((j+2)/j).
+\]
+Summing and including the second term gives \(\gamma+\log 2-2\).
+
+With this law of \(a\) the mixed distribution of \(K\) satisfies
+\[
+ \Pr(K\ge u)=\int_0^1\frac{dv}{(2u-1+2v)^2}
+           =\frac1{4u^2-1}\quad(u\ge1).
+\]
+Hence the coefficient of \(\mathfrak S(u)-1\) is
+\[
+ \mathbb E[(K-u)_++(K+1-u)_+]
+ =\sum_{j>u}\frac1{4j^2-1}+\sum_{j\ge u}\frac1{4j^2-1}
+ =\frac{2u}{4u^2-1}.
+\]
+We may first truncate the sum over \(u\), since
+\(\sum_{u\le D}(\mathfrak S(u)-1)=O(\log(2D))\) gives a
+uniform integrable majorant \(O(a\log(2a))\) by partial
+summation. For real \(s>1\), expansion over squarefree divisors
+gives
+\[
+ \sum_{u\ge1}\frac{\mathfrak S(u)-1}{u^s}
+ =\zeta(s)\left[
+ \prod_r\left(1+\frac{r^{1-s}-1}{(r-1)^2}\right)-1\right].
+\]
+The same partial sum bound allows passage to \(s=1\) on the
+left. On the right the product has value one at \(s=1\), and
+its derivative there is \(-\sum_r\log r/(r-1)^2\) by absolute
+convergence. Splitting the coefficient as
+\(1/(2u)+1/(2u(4u^2-1))\) gives \eqref{eq:limit-series}.
+
+\subsection{Uniform tails and mean dimension}\label{sec:moments}
+
+The limiting law need not by itself describe a mean. A sparse
+sequence with unusually large excess dimension could still
+dominate the sum. We control such sequences using just one
+interval of periods for each length.
+
+\begin{theorem}\label{thm:moments}
+Write \(\log_2 x=\log\log x\) and
+\(\log_3 x=\log\log\log x\) for sufficiently large \(x\).
+There are absolute constants \(c,C>0\) such that
+\begin{align}
+ Z_n&\le C\left(\frac{\log n}
+                 {\log_2 n\,\log_3 n}\right)^2
+                         &&(n\text{ sufficiently large}),\label{eq:unif}\\
+ \frac1N\#\{2\le n\le N:Z_n>z\}
+ &\le C\exp(-c\sqrt z\,\log z\,\log_2 z)
+                         &&(N\ge2,\ z\ge 3).\label{eq:finite-tail}
+\end{align}
+For every \(r>0\) put
+\[
+ \mu_r=\frac r2\int_0^\infty X^{r/2-1}(1-G(X))\,dX .
+\]
+Then, with \(N\to\infty\),
+\begin{align}
+ \frac1N\sum_{2\le n\le N} Z_n^r
+   &\longrightarrow \mu_r, \label{eq:moms}\\
+ \frac1N\sum_{2\le n\le N}(d_+(n)-\sqrt n)^r
+   &\sim \frac{\mu_r}{1+r/4}N^{r/4}.\label{eq:rawmom}
+\end{align}
+In particular, the mean dimension is
+\(\tfrac23\sqrt N+\tfrac45\mu_1 N^{1/4}+o(N^{1/4})\).
+The variance of the excess over \(\sqrt n\) is asymptotic to
+\((\tfrac23\mu_2-\tfrac{16}{25}\mu_1^2)\sqrt N\).
+\end{theorem}
+
+\begin{proof}
+Let \(h(k)\) be the least length such that any interval of
+that many consecutive integers contains an integer coprime to
+any prescribed integer with at most \(k\) distinct prime divisors.
+The input we use is \cite[Theorem~1.1]{Jacob}:
+\[
+ h(k)\ll \left(\frac{k}{\log_2(3k)}\right)^2
+ \qquad(k\ge1).
+\]
+We give the argument also with the earlier estimate of
+Iwaniec~\cite{Iwaniec} below.
+
+Write \(m=\lfloor\sqrt n\rfloor\) and \(b=\lceil2\sqrt n\rceil\).
+For this proof let \(u\) denote the larger root, counted with
+multiplicity, of \(u(b-u)=n\). If any of the first \(K\)
+integers strictly above \(u\) is coprime to \(n\), then
+\begin{equation}\label{eq:intervalcost}
+ Z_n\le C_0 K\qquad(1\le K\le\sqrt m)
+\end{equation}
+for all sufficiently large \(n\). Indeed, the chosen \(p\)
+satisfies \(p=m+O(\sqrt m)\) and
+\[
+ 1\le a=n-p(b-p)=(p-u)(p+u-b)\ll K\sqrt m .
+\]
+As in Lemma~\ref{lem:arith}, Proposition~\ref{prop:cycle}
+gives \(d_+(n)\le p+a\). The number \(k\) of distinct prime
+divisors of \(n\) satisfies \(k\ll\log n/\log_2 n\) since
+\(n\ge(k+1)!\). The bound for \(h(k)\), applied at the ceiling
+of this last upper bound on \(k\), proves \eqref{eq:unif}.
+
+Take \(z\) sufficiently large and
+\(K=\lfloor z/(2C_0)\rfloor\). Write
+\[
+ F=\sqrt K\log K\log_2 K,\qquad Y=\exp F .
+\]
+If \(Z_n>z\), the pointwise estimate \eqref{eq:unif} gives
+\[
+ \sqrt K\ll\frac{\log n}{\log_2 n\,\log_3 n},\qquad
+ \log K\ll\log_2 n,\qquad \log_2 K\ll\log_3 n .
+\]
+Multiplication gives \(F\ll\log n\). We also have \(K\le\sqrt m\).
+
+Take \(l=\lfloor c_0\sqrt K\log_2 K\rfloor\) with \(c_0>0\)
+sufficiently small that \(h(l)\le K\). At most
+\[
+ N\sum_{p_1<\cdots<p_l\le Y}\frac1{p_1\cdots p_l}
+ \le \frac{N}{l!}\left(\sum_{p\le Y}\frac1p\right)^l
+ \le N\left(\frac{C_1\log K}{l}\right)^l
+ \le N e^{-c_1 F}
+\]
+integers up to \(N\) have at least \(l\) distinct prime divisors
+at most \(Y\). Here the sums run over primes and we used
+\eqref{eq:limit-primes}. For every other exceptional \(n\),
+some candidate \(p\) avoids all its prime divisors up to \(Y\).
+By \eqref{eq:intervalcost} a prime \(r>Y\) must divide \(p\)
+and \(n\), hence also \(a\).
+
+Count the latter lengths in one block \(m^2\le n<(m+1)^2\).
+There are at most three choices of \(b\), and the pair \(p,a\)
+then determines \(n\). For \(Y<r\le\sqrt m\) there are at most
+\(O(\sqrt m/r)\) multiples \(p\) and \(O(K\sqrt m/r)\)
+multiples \(a\). Summing even over all integers \(r>Y\) in this
+range costs \(O(Km/Y)\). For \(r>\sqrt m\), each \(p\)
+has at most two such prime divisors and each permits \(O(K)\)
+choices of \(a\), for a cost of \(O(K\sqrt m)\).
+A block containing an exceptional length satisfies
+\(\log m\gg F\), so the combined bound is \(O(m e^{-c_2 F})\).
+Summing over \(m\le\sqrt N\) proves \eqref{eq:finite-tail},
+after adjusting constants for bounded \(z\).
+
+Now \eqref{eq:moms} follows by integrating the tails in
+Theorem~\ref{thm:limit} with \eqref{eq:finite-tail} as a
+dominating bound. Partial summation against \(n^{r/4}\) gives
+\eqref{eq:rawmom}. Taking \(r=1,2\) gives the two final
+assertions. The variance coefficient is positive since
+\(\mu_2\ge\mu_1^2>0\) and \(2/3>16/25\).
+\end{proof}
+
+The conclusions about moments also follow from
+\(h(k)\ll k^2\log^2(2k)\) of \cite{Iwaniec}. Indeed this gives
+\(Z_n\ll\log^2 n\). In the proof above take
+\(l=\lfloor c_0\sqrt K/\log K\rfloor\) and \(F=\sqrt K\).
+All the counts still apply, yielding a uniform
+\(O(\exp(-c\sqrt z))\) bound in \eqref{eq:finite-tail}.
+
 \section{Weight states and Dicke states}\label{sec:weights}
 
 For \(n\ge2\) and integers \(q\ge1\) and \(1\le k<nq\), define the weight state
@@ -555,26 +1967,64 @@ studied in \cite[Table~II and Corollary~4]{Florido}. Let
 bond dimension over \(\C\).
 
 \begin{theorem}\label{thm:weight}
-For \(t=\min(k,nq-k)\) we have
+Put \(\ell=\lceil t/q\rceil\), where \(t=\min(k,nq-k)\). Then
 \[
- \sqrt{n-\lceil t/q\rceil+1}
+ \left\lceil\frac{1+\sqrt{1+4(n-\ell)}}2\right\rceil
  \ \le\ d(k,q,n)\ \le\ t\,d(n).
 \]
-The upper bound also holds for nonnegative representations with
-\(d_+(n)\) on the right. In particular, for every fixed positive
+The lower bound applies to complex and nonnegative matrices.
+The upper bound holds for nonnegative representations with
+\(d_+(n)\) on the right. In particular, at each fixed positive
 weight \(k\), both minima grow as \(\Theta_k(\sqrt n)\), uniformly
 over \(q\ge1\).
 \end{theorem}
 
 \begin{proof}
-Exchanging the local labels \(j\) and \(q-j\) allows us to assume
-\(t=k\). Write \(A\) for the matrix of the zero label. Form a
-word \(M\) of length \(\ell=\lceil k/q\rceil\) by filling sites
-with weight \(q\) and placing any remaining positive weight at
-the last site. The trace of \(MA^{n-\ell}\) is one. Any marked
-word in place of the final \(n-\ell\) zeros increases the total
-weight and makes the trace zero. Theorem~\ref{thm:lower} gives
-the lower bound.
+Reversing the local labels allows us to assume \(t=k\).
+Write \(A\) for the zero letter and \(B_i\) for the letter of
+weight \(i>0\). Set
+\[
+ r=k-(\ell-1)q,\quad C=B_q^{\ell-1},\quad M=CB_r,\quad m=n-\ell .
+\]
+We have \(1\le r\le q\). Take \(B_r,B_q\) as the marks, using
+just one if they coincide. The trace of \(MA^m\) is one, and
+any marked word in place of the last \(m\) zeros increases
+the weight. Thus Theorem~\ref{thm:block} gives
+\(n\le D(D-1)+\ell\), the asserted lower bound.
+
+We record a second proof of this step, used for the formal
+verification. It requires no result about row flags. Suppose
+\(m>D(D-1)\). As in the proof of Theorem~\ref{thm:sharp},
+\(A\) is invertible, the space of all words of length \(m\)
+has dimension at least \(m+1>b_D\), and the normalized letters
+\(A^iBA^{-i-1}\), for \(B\) a mark and \(0\le i<m\), have no
+common proper nonzero invariant subspace. For \(1\le j\le m\)
+the two tests on \(\mathcal M_j=\W_j+\C A^j\) are now
+\[
+ g(Y)=\tr(MYA^{m-j}),\qquad f(Y)=\tr(CYA^{m-j+1}).
+\]
+The first takes value one on \(A^j\) and vanishes on \(\W_j\).
+The second takes value one on \(B_r A^{j-1}\).
+
+Suppose conjugation by every invertible \(X=A+uB\) for
+either mark preserves \(\W_j\). For \(Y\in\W_j\) write
+\(Z=XYX^{-1}\). We have
+\[
+ f(Z)=\tr(CZXA^{m-j})
+     =\tr(CXYA^{m-j})=f(Y).
+\]
+Indeed the extra mark in either expansion would raise the total
+weight above \(k\), since the remaining allowance after \(C\)
+is \(r\). Also \(\mathcal M_j=\W_j\oplus\C X^j\) with the
+second summand fixed pointwise. Thus both tests are invariant.
+Linearizing as in Theorem~\ref{thm:sharp} contradicts
+Lemma~\ref{lem:balanced}. At every \(j\) there is consequently
+a witness to failure of invariance. The minors used there are
+now polynomials in the coefficients of all the marks. Each is
+nonzero at its witness, so their product with the determinant
+is a nonzero polynomial. One invertible linear combination works
+at every \(j\). The \(m\) strict increases in its commutator
+space give \(m\le D^2-D\), as required.
 
 For the upper bound start with any pair \(A,B\) satisfying
 \eqref{eq:word}. We use the single occurrence of \(B\) to
@@ -749,6 +2199,74 @@ The constructions in this section and Proposition~\ref{prop:cycle}
 give the stated values.
 \end{proof}
 
+\section{Formal verification}
+
+The Lean 4.19.0 development uses Mathlib v4.19.0. The definitions
+of \(d\) and \(d_+\) impose the trace condition on every word.
+The lower bound uses a weaker hypothesis, leaving the vacuum
+amplitude free. In particular it applies to the full definitions
+without changing the normalization.
+
+The entry point \texttt{Paper112.lean} imports the following results.
+All names below are in the namespace \texttt{WState}.
+\begin{itemize}\raggedright
+\item \texttt{Matrices.isolated} and \texttt{Matrices.sharp}
+give Theorems~\ref{thm:lower} and~\ref{thm:sharp} for actual
+complex matrix products. The proof of the second passes through
+the balanced tuple and the two invariant tests in Section~\ref{sec:lower}.
+For the linearization, the formal proof uses a finite-spectrum
+argument in place of taking the limit at zero.
+\item For Theorem~\ref{thm:main}, the exact maxima are
+\texttt{Bounds.complex\_length} and
+\texttt{Bounds.nonnegative\_length}. The pointwise lower
+bound is \texttt{Bounds.dimension\_lower}. The theorem
+\texttt{Bounds.asymptotic\_bounds} uses each fixed exponent
+\(1/4+\varepsilon\) with \(\varepsilon>0\).
+The two limits are recorded in \texttt{Bounds.leading\_constants}.
+\item \texttt{Periodic.not\_closed} and
+\texttt{Periodic.endpoint\_mem} verify the Euclidean assertion
+of Corollary~\ref{cor:closed} and the endpoint for the same witness.
+The implication for the Zariski topology is left to the observation
+that complex polynomials are continuous.
+\item \texttt{Weight.finite\_bounds}, \texttt{Weight.binary\_bounds}
+and \texttt{Weight.fixed\_theta} verify the complex and
+nonnegative estimates in Theorem~\ref{thm:weight}, including
+uniformity in the alphabet size.
+\item \texttt{Matrices.strong\_test} gives the several-letter
+version with two trace tests. The statements
+\texttt{Weight.length\_bound}, \texttt{Weight.length\_minimum}
+and \texttt{Weight.dicke\_length} verify the improved length
+obstruction \(n\le D(D-1)+\lceil t/q\rceil\) in
+Theorem~\ref{thm:weight}.
+\item \texttt{Bounds.dense\_iff} and
+\texttt{Bounds.eventually\_iff} give the two equivalences in
+Theorem~\ref{thm:coin}. Starting from an actual nonnegative
+representation, the proof passes to the walk in its support
+and performs the cycle replacements.
+The formula and attainment are \texttt{Bounds.finite\_search}
+and \texttt{Bounds.eventually\_binary\_minimum}.
+\item \texttt{Bounds.density\_rate} gives the quantitative
+density estimate in Theorem~\ref{thm:gap}, and
+\texttt{Bounds.density\_zero} its limiting consequence.
+The statement \texttt{Bounds.frequent\_log\_gap} proves
+\(d_+(n)-\sqrt n\ge(n\log n)^{1/4}/24\) infinitely often.
+In particular it proves the absence of a uniform quarter-power
+bound, recorded as \texttt{Bounds.no\_uniform\_quarter\_bound}.
+
+\item \texttt{Bounds.small\_dimensions} gives all entries of
+Theorem~\ref{thm:small} except for the lower bound at six sites.
+At six it gives \(3\le d(6)\le4\). The independent proof in
+Section~\ref{sec:small} of the known six-site obstruction is
+on paper. The earlier formal proof is available in \cite{RHsmall}.
+\end{itemize}
+The accompanying \texttt{Verify112.lean} records the axiom
+dependencies of these results and their principal ingredients.
+
+The general marked-block argument in Section~\ref{sec:flag},
+the stronger logarithmic factor in \eqref{eq:largegap} and the
+distributional results of Section~\ref{sec:limit}, including
+the moment and uniform estimates, are proved on paper.
+
 \section*{Acknowledgment}
 I asked Astra, an AI assistant from OpenAI, to select a publicly
 posed problem with scope for a substantial advance and to pursue
@@ -756,6 +2274,14 @@ it through a full proof. I asked for a comparison with earlier
 work and for checks of the limiting cases. Astra selected the
 periodic \(W\)-state problem, developed the arguments and
 constructions, checked them and drafted the manuscript.
+I asked how much of the dimension problem the earlier
+constructions had already settled and requested formal verification
+of the strongest papers before journal submission.
+For the second version Astra developed the Lean proofs, found
+the arithmetic characterization of the nonnegative minimum,
+derived the limiting law and its tail and wrote the new arguments.
+The shift and balanced tuple proofs replace the algebra and
+representation theory proofs in the first version.
 The seven-site example and the construction at \(D(D-1)+1\)
 are due to the trureturing project \cite{TT}. The earlier
 all-length upper bound and the six-site result are due to
@@ -781,11 +2307,27 @@ A. Czapliński, M. Michałek and T. Seynnaeve,
 Uniform matrix product states from an algebraic geometer's
 point of view, \emph{Adv. Appl. Math.} \textbf{142} (2023), 102417.
 
+\bibitem{DusartLimit}
+P. Dusart, Estimates of some functions over primes without R.H.,
+\arxiv{1002.0442v1} (2010).
+
+\bibitem{GallagherLimit}
+P. X. Gallagher,
+\href{https://doi.org/10.1112/S0025579300016442}{On the distribution of primes in short intervals},
+\emph{Mathematika} \textbf{23} (1976), 4--9.
+\href{https://doi.org/10.1112/S0025579300015382}{Corrigendum},
+\emph{Mathematika} \textbf{28} (1981), 86.
+
 \bibitem{Florido}
 M. Florido-Llinàs, Á. M. Alhambra, R. Trivedi, N. Schuch,
 D. Pérez-García and J. I. Cirac,
-The product structure of MPS-under-permutations,
+The product structure of matrix product states under permutations,
 \emph{PRX Quantum} \textbf{6} (2025), 040338. \arxiv{2410.19541v2}.
+
+\bibitem{Iwaniec}
+H. Iwaniec,
+\href{https://doi.org/10.1515/dema-1978-0121}{On the problem of Jacobsthal},
+\emph{Demonstratio Math.} \textbf{11} (1978), 225--232.
 
 \bibitem{KSB}
 P. Klimov, R. Sengupta and J. Biamonte,
@@ -804,11 +2346,10 @@ M. Michałek and Y. Shitov,
 Quantum version of Wielandt's inequality revisited,
 \arxiv{1809.04387} (2018).
 
-\bibitem{Milne}
-J. S. Milne, \emph{Algebraic Groups: The Theory of Group Schemes
-of Finite Type over a Field}, Cambridge Studies in Advanced
-Mathematics 170, Cambridge University Press, 2017.
-\href{https://www.jmilne.org/math/Books/iAG2017.pdf\#page=490}{Corollary 22.45}.
+\bibitem{Jacob}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf}{A quadratic bound for Jacobsthal's function},
+preprint, 25 September 2026.
 
 \bibitem{PG}
 D. Pérez-García, F. Verstraete, M. M. Wolf and J. I. Cirac,
@@ -833,5 +2374,11 @@ trureturing,
 \href{https://www.trureturing.org/research/klimov-2023-w-state-ti-mps-bond-dimension/}{The minimal translation-invariant MPS bond dimension of the \(W\)-state},
 research dossier, section “What the refutation shows”,
 accessed 26 December 2026.
+\bibitem{Yu}
+Y. Yu,
+\href{https://doi.org/10.5281/zenodo.25127616}{The exact-length
+quantum Wielandt index of \(D\times D\) complex matrix spaces
+is \(D^2-D+1\)}, version 3, 12 December 2026.
+
 \end{thebibliography}
 \end{document}

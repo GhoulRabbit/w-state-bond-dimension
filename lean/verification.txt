@@ -1,0 +1,157 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib v4.19.0
+Warning-as-error check of each module in dependency order.
+Lean arguments: -j 1 -DwarningAsError=true -o <module>.olean <module>.lean
+
+PASS  WBase.lean
+PASS  WComm.lean
+PASS  WPolynomial.lean
+PASS  WCentral.lean
+PASS  WGeneric.lean
+PASS  WRange.lean
+PASS  WAxis.lean
+PASS  WWords.lean
+PASS  WNormalize.lean
+PASS  WAction.lean
+PASS  WTrace.lean
+PASS  WIsolation.lean
+PASS  WMarkedBool.lean
+PASS  WSingular.lean
+PASS  WDimension.lean
+PASS  WPencilTrace.lean
+PASS  WOrbit.lean
+PASS  WLinearize.lean
+PASS  WBalCore.lean
+PASS  WBalMatrix.lean
+PASS  WBal.lean
+PASS  WMinCompact.lean
+PASS  WMinDeriv.lean
+PASS  WMin.lean
+PASS  WSchur.lean
+PASS  WSchurEnd.lean
+PASS  WStabilizer.lean
+PASS  WIrr.lean
+PASS  WSharp.lean
+PASS  WMatrixBridge.lean
+PASS  WCycle.lean
+PASS  WPeriodSieve.lean
+PASS  WPeriod.lean
+PASS  WCycleUpper.lean
+PASS  WCycleEndpoint.lean
+PASS  WCycleGaps.lean
+PASS  WCycleFour.lean
+PASS  WCycleEightNine.lean
+PASS  WCycleSmall.lean
+PASS  WCycleBounds.lean
+PASS  WMain.lean
+PASS  WCycleSecant.lean
+PASS  WWeightBase.lean
+PASS  WWeightShift.lean
+PASS  WWeightTensor.lean
+PASS  WWeightUpper.lean
+PASS  WWeightBinary.lean
+PASS  WWeightLower.lean
+PASS  WWeightMinima.lean
+PASS  WWeightTheorem.lean
+PASS  WWeightFinite.lean
+PASS  WWeightDicke.lean
+PASS  WWeightRestriction.lean
+PASS  WWeightGrowth.lean
+PASS  WWeightShape.lean
+PASS  WAttach.lean
+PASS  WWalkSplice.lean
+PASS  WWalkReduce.lean
+PASS  WWalkTrace.lean
+PASS  WWalk.lean
+PASS  WZeroSumBase.lean
+PASS  WAttachFacts.lean
+PASS  WSwapCore.lean
+PASS  WSwap.lean
+PASS  WPrune.lean
+PASS  WZeroSum.lean
+PASS  WZeroEstimate.lean
+PASS  WOptBase.lean
+PASS  WZeroClass.lean
+PASS  WOptPath.lean
+PASS  WOptCost.lean
+PASS  WOptFormula.lean
+PASS  WNonnegative.lean
+PASS  WOptGapModulus.lean
+PASS  WOptGapSquare.lean
+PASS  WOptGapRoot.lean
+PASS  WOptGapDirichlet.lean
+PASS  WOptGapExclude.lean
+PASS  WOptGapSizes.lean
+PASS  WOptGapWitness.lean
+PASS  WOptGap.lean
+PASS  WFluctuations.lean
+PASS  WOptGapDensityBox.lean
+PASS  WOptGapDensityCount.lean
+PASS  WOptGapDensityRate.lean
+PASS  WOptGapDensity.lean
+PASS  WFrequency.lean
+PASS  WCommon.lean
+PASS  WSeveral.lean
+PASS  WStrongInterface.lean
+PASS  WTestExtension.lean
+PASS  WWeightStrong.lean
+PASS  WStrong.lean
+PASS  Paper112.lean
+PASS  Verify112.lean
+
+55 axiom reports
+'WState.Matrices.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Matrices.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Represents.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Represents.orbit_irreducible_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.linearize_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.irreducible_functionals_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.comm_kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.pencil_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Represents.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Matrices.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.complex_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.nonnegative_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.dimension_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.asymptotic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.leading_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.small_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.d_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.endpoint_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.eventually_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.eventually_binary_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Periodic.not_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Periodic.endpoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.dicke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.uniform_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.dicke_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.binary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.one_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.variable_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.fixed_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.dicke_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.walk_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.cycle_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.arithmetic_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.coin_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.dense_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.eventually_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.finite_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.eventually_binary_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.Gap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.frequent_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.no_uniform_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.density_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Bounds.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.several_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.common_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.several_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Matrices.strong_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.length_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WState.Weight.dicke_length' depends on axioms: [propext, Classical.choice, Quot.sound]

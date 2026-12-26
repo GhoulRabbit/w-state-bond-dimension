@@ -1,0 +1,13 @@
+name = "periodicW"
+version = "2.0.0"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Proofs"
+roots = ["Paper112", "Verify112"]
+globs = ["WBase", "WComm", "WPolynomial", "WCentral", "WGeneric", "WRange", "WAxis", "WWords", "WNormalize", "WAction", "WTrace", "WIsolation", "WMarkedBool", "WSingular", "WDimension", "WPencilTrace", "WOrbit", "WLinearize", "WBalCore", "WBalMatrix", "WBal", "WMinCompact", "WMinDeriv", "WMin", "WSchur", "WSchurEnd", "WStabilizer", "WIrr", "WSharp", "WMatrixBridge", "WCycle", "WPeriodSieve", "WPeriod", "WCycleUpper", "WCycleEndpoint", "WCycleGaps", "WCycleFour", "WCycleEightNine", "WCycleSmall", "WCycleBounds", "WMain", "WCycleSecant", "WWeightBase", "WWeightShift", "WWeightTensor", "WWeightUpper", "WWeightBinary", "WWeightLower", "WWeightMinima", "WWeightTheorem", "WWeightFinite", "WWeightDicke", "WWeightRestriction", "WWeightGrowth", "WWeightShape", "WAttach", "WWalkSplice", "WWalkReduce", "WWalkTrace", "WWalk", "WZeroSumBase", "WAttachFacts", "WSwapCore", "WSwap", "WPrune", "WZeroSum", "WZeroEstimate", "WOptBase", "WZeroClass", "WOptPath", "WOptCost", "WOptFormula", "WNonnegative", "WOptGapModulus", "WOptGapSquare", "WOptGapRoot", "WOptGapDirichlet", "WOptGapExclude", "WOptGapSizes", "WOptGapWitness", "WOptGap", "WFluctuations", "WOptGapDensityBox", "WOptGapDensityCount", "WOptGapDensityRate", "WOptGapDensity", "WFrequency", "WCommon", "WSeveral", "WStrongInterface", "WTestExtension", "WWeightStrong", "WStrong", "Paper112", "Verify112"]
