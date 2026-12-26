@@ -1,0 +1,837 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Sset}{\mathcal S}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\hypersetup{pdftitle={The translation-invariant bond dimension of the W state},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The translation-invariant bond dimension\\ of the \(W\) state\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+The largest number of sites on which two complex \(D\times D\) matrices
+can represent the \(W\) state by a translation-invariant periodic matrix
+product is exactly \(D(D-1)+1\) for every \(D\ge2\).
+For all lengths we prove \(d(n)\sim\sqrt n\), also with nonnegative
+matrices. This improves the bound \(n<36D^3\) proved in the TNLean project
+and sharpens the all-length upper bound
+\(9\lfloor\sqrt n\rfloor\) of \textup{ryanhumesg}
+to \(\sqrt n+n^{1/4+o(1)}\).
+For a singular vacuum matrix we restrict the input of each word to
+the eventual image of that matrix. In the remaining case we vary
+the vacuum matrix in a pencil and force strict growth inside a
+commutator space at every length. The same
+argument gives square-root growth for Dicke states and more general
+weight states at every fixed positive weight.
+We also prove \(d(8)=d(9)=4\), correcting two tabulated values.
+
+\section{Exact periodic representations}\label{sec:intro}
+
+On an open chain one can record whether a single excitation has
+occurred using two states. Start at zero, keep the state unchanged
+at each zero, and move from zero to one at the first one.
+Requiring the final state to be one and forbidding a second move
+gives precisely the words in the unnormalized \(W\) state
+\[
+ W_n=\sum_{j=1}^n
+ \ket{0}^{\otimes(j-1)}\otimes\ket{1}\otimes\ket{0}^{\otimes(n-j)}.
+\]
+Closing the chain by a trace would discard this transition. We study
+the dimension needed to recover the single excitation on a ring
+using identical matrices at every site.
+
+For \(n\ge 2\), write \(d(n)\) for the least \(D\) for which some
+\(A,B\in M_D(\C)\), with \(A_0=A\) and \(A_1=B\), satisfy
+\begin{equation}\label{eq:word}
+ \tr(A_{i_1}\cdots A_{i_n})=
+ \begin{cases}
+  1&\text{if }\sum_j i_j=1,\\
+  0&\text{otherwise}
+ \end{cases}
+ \qquad(i_1,\ldots,i_n\in\{0,1\}).
+\end{equation}
+Replacing \(B\) by \(B/\sqrt n\) gives the normalized state.
+The matrices may depend on \(n\). We use \(d_+(n)\) when the
+matrices must be real and entrywise nonnegative.
+
+Pérez-García, Verstraete, Wolf and Cirac raised the growth question
+in \cite[Appendix~A.1]{PG}. Their conditional cube-root lower bound
+used a conjecture on the lengths of matrix words. The word-length
+bound of Michałek and Shitov \cite{MS} led to the exponent
+\(1/(3+\delta)\) for every \(\delta>0\), as discussed in
+\cite{Cirac,KSB,Florido}. In December 2026 LionSR \cite{TN} proved \(n<36D^3\) for every
+length in the TNLean project by propagating injectivity from
+a smallest cyclic sector. We give a direct bound on the length
+of an isolated excitation without invoking an injectivity estimate.
+
+Klimov, Sengupta and Biamonte
+\cite[Theorem~1 and Problems~4--6]{KSB} constructed a representation
+of dimension \(\lfloor n/2\rfloor+1\) and asked about its optimality,
+the special case \(n=6\), the asymptotic growth of \(d(n)\) and
+monotonicity in \(n\).
+
+The trureturing project \cite{TT} refuted the proposed formula
+at \(n=7\) and gave the construction \(d(D(D-1)+1)\le D\).
+On 20 December 2026, \textup{ryanhumesg} supplied Lean proofs
+on Lean4Human of the all-length bound \(d(n)\le9\lfloor\sqrt n\rfloor\)
+\cite{RHupper}, the value \(d(6)=4\) and the failure of monotonicity
+between six and seven sites \cite{RHsmall}. This settled the
+sublinear-growth question in Problem~5 and the remaining questions
+in Problems~4 and~6. The lower and upper exponents still differed.
+We close this gap and determine the leading constant over all
+lengths, including for the nonnegative problem.
+
+\begin{theorem}\label{thm:main}
+For every \(D\ge2\), the largest \(n\) with \(d(n)\le D\) is
+\(D(D-1)+1\). For \(D\ge3\) this maximum is unchanged if the
+matrices are required to be nonnegative. As \(n\) tends to infinity,
+\begin{equation}\label{eq:main}
+ \left\lceil\frac{1+\sqrt{4n-3}}{2}\right\rceil
+ \le d(n)\le d_+(n)\le\sqrt n+n^{1/4+o(1)}.
+\end{equation}
+The lower bound holds for every \(n\ge2\).
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+The exact values for the lengths in \cite[Table~2]{KSB} are
+\[
+\begin{array}{c|rrrrrrrr}
+n&2&3&4&5&6&7&8&9\\ \hline
+d(n)&2&2&3&3&4&3&4&4 .
+\end{array}
+\]
+The entries at eight and nine sites replace the value five in
+both cases. We give a separate commutator proof of the known
+six-site obstruction.
+\end{theorem}
+
+The lower bound in Theorem~\ref{thm:main} holds with the
+all-zero amplitude left arbitrary. To see the problem with a
+direct dimension count, let \(\W_j\) be the span of the products of
+length \(j\) containing \(B\). The trace pairing vanishes between
+\(\W_j\) and \(\W_{n-j}\). If their dimensions are at least \(j\)
+and \(n-j\), this gives \(D^2\ge n\). But the spaces have different
+word lengths, and padding by \(A\) can destroy directions when
+\(A\) is singular. Moreover, even if the spaces stabilize after
+normalization, one must still explain why traces with two or more
+excitations control a trace with just one.
+
+We solve both problems in Section~\ref{sec:lower}. We restrict
+only the input of a word to the eventual image of \(A\), keeping
+its full output. The stabilized space then gives an algebra on
+that image. A trace lemma for this algebra removes the last
+extra excitation. This already gives the sharp length bound for
+singular vacuum matrices. For an invertible matrix the count appears
+to lose \(D-1\) dimensions. We recover them by proving that consecutive
+spaces grow in the image of a single commutator map.
+Section~\ref{sec:upper} gives a construction
+for all lengths. Section~\ref{sec:weights} treats weight states,
+and Section~\ref{sec:small} proves Theorem~\ref{thm:small}.
+
+\section{A lower bound from the span of marked words}\label{sec:lower}
+
+Let \(V\) be a complex vector space of dimension \(D\). Fix a
+finite alphabet of endomorphisms \(A,B_1,\ldots,B_b\) of \(V\).
+Call a word \emph{marked} if it uses at least one letter other
+than the distinguished letter \(A\). Write \(\W_j\) for the span
+of the products of all marked words of length \(j\), with
+\(\W_0=0\). Put
+\[
+ E=\im A^D,\qquad F=\ker A^D,\qquad r=\dim E,\qquad
+ G=A|_E.
+\]
+Stabilization of the images of \(A^j\) gives \(V=E\oplus F\),
+with \(G\) invertible. Let \(P\) denote the projection onto \(E\)
+along \(F\). Write \(\nu\) for the least nonnegative integer
+with \(A^\nu F=0\). In particular \(\nu\le D-r\).
+
+\begin{theorem}\label{thm:lower}
+Let \(M\) be a marked word of length \(\ell\), and let \(m\ge 0\).
+Suppose that
+\begin{equation}\label{eq:isolated}
+ \tr(MA^m)\ne 0,\qquad \tr(MU)=0\quad(U\in\W_m).
+\end{equation}
+Then
+\[
+ m<Dr+\nu\le D^2.
+\]
+\end{theorem}
+
+For \(W_n\) we take \(M=B\) and \(m=n-1\). Theorem~\ref{thm:lower}
+then gives \(n\le D^2\). If \(A\) is singular, it gives the sharper bound
+\begin{equation}\label{eq:singular}
+ n\le Dr+\nu\le D(D-1)+1.
+\end{equation}
+The construction on the subsequence in Theorem~\ref{thm:main}
+will attain this singular bound.
+
+\subsection{Restriction to the eventual image}
+
+Assume \(r>0\) and put
+\[
+ \Sset_j=\{(U|_E)G^{-j}:U\in\W_j\}\ \subseteq\ \Hom(E,V).
+\]
+Let \(\iota:E\to V\) be the inclusion, and for a letter \(L\)
+define \(T_L(X)=LXG^{-1}\) on \(\Hom(E,V)\).
+
+\begin{lemma}\label{lem:stable}
+The spaces \(\Sset_j\) increase with \(j\). They stabilize at an
+index \(s\le Dr\), and their stable value \(\Sset\) satisfies
+\(P\Sset\subseteq\Sset\). Identifying maps into \(E\) with
+endomorphisms of \(E\), the space
+\[
+ J=P\Sset=\Sset\cap\End(E)
+\]
+is a possibly nonunital algebra invariant under
+\(\theta(X)=GXG^{-1}\) and its inverse.
+\end{lemma}
+
+\begin{proof}
+Appending \(A\) on the right preserves a normalized map, so
+\(\Sset_j\subseteq\Sset_{j+1}\). Reading the first letter gives
+\begin{equation}\label{eq:recursion}
+ \Sset_{j+1}
+ =\sum_{L}T_L(\Sset_j)+
+ \operatorname{span}\{T_{B_i}(\iota):1\le i\le b\}.
+\end{equation}
+The last summand accounts for the words \(B_i A^j\).
+Thus any equality between consecutive spaces persists. Since
+\(\Sset_0=0\), the dimension of \(\Hom(E,V)\) gives \(s\le Dr\).
+
+On maps into \(E\) the operator \(T_A\) is invertible, while on
+maps into \(F\) it is nilpotent. The projection \(X\mapsto PX\)
+is therefore a polynomial in \(T_A\). Indeed, take a polynomial
+congruent to \(1\) modulo the minimal polynomial of the invertible
+restriction and to \(0\) modulo \(t^\nu\). The two moduli are coprime.
+Equation~\eqref{eq:recursion} makes \(\Sset\) invariant under \(T_A\),
+hence also under the projection. The restriction of \(T_A\) to \(J\)
+is \(\theta\). Its injectivity and finite dimensionality give
+\(\theta(J)=J\).
+
+For \(Y,Z\in J\) take \(U\in\W_s\) such that \(U|_E=YG^s\).
+In particular \(U(E)\subseteq E\). Applying the operators in
+\eqref{eq:recursion} along words of length \(s\) shows that
+\(UZG^{-s}\in\Sset\). This map has image in \(E\) and equals
+\(Y\theta^s(Z)\). Since \(\theta^s(J)=J\), this proves closure
+under multiplication.
+\end{proof}
+
+\subsection{Recovering the trace of a single factor}
+
+If \(J\) contained the identity of \(E\), one could remove a factor
+\(Y\in J\) from a trace identity valid for all \(Y\) simply by
+substitution. The following lemma gives exactly the part of this
+argument that survives in a nonunital algebra.
+
+\begin{lemma}\label{lem:trace}
+Let \(J\subseteq\End(E)\) be a complex subalgebra, and let
+\(H\in\mathrm{GL}(E)\) satisfy \(HJH^{-1}=J\). If \(C\in J\) and
+\(\tr(HCY)=0\) for every \(Y\in J\), then \(\tr(HC)=0\).
+\end{lemma}
+
+\begin{proof}
+Use the ordinary trace pairing on \(J\), with radical
+\[
+ \N=\{X\in J:\tr(XY)=0\text{ for all }Y\in J\}.
+\]
+Cyclicity makes \(\N\) a two-sided ideal. Conjugation by \(H\)
+preserves \(\N\). For \(X\in\N\), every power \(X^j\) with
+\(j\ge 2\) has zero trace. The power sums of the eigenvalues
+of \(X^2\) thus all vanish, so Newton's identities show that
+\(X\) is nilpotent.
+
+We claim that \(\tr(HX)=0\) for all \(X\in\N\). Consider the
+descending chain \(E_i=\N^i E\), starting with \(E_0=E\),
+where products of subspaces mean spans of products. Its eventual
+value \(L\) satisfies \(\N L=L\). If \(L\ne0\), take a minimal
+set \(v_1,\ldots,v_a\) generating \(L\) over the unital algebra
+\(\C I+\N\). Then \(v_a=\sum_{j=1}^a X_j v_j\) for some \(X_j\in\N\).
+Since \(X_a\) is nilpotent, \(I-X_a\) has inverse in \(\C I+\N\).
+This eliminates \(v_a\), a contradiction. Hence \(E_i=0\)
+eventually. As \(H\) preserves every \(E_i\) and \(X\) maps
+\(E_i\) into \(E_{i+1}\), the claim follows.
+
+The ordinary trace functional on \(J\) vanishes on \(\N\), so
+nondegeneracy of the induced pairing on \(J/\N\) provides an
+element \(e\in J\) with \(\tr(Z)=\tr(Ze)\) for every \(Z\in J\).
+Taking \(Z=YC\) gives \(C-Ce\in\N\). We conclude that
+\[
+ \tr(HC)=\tr(HCe)=0.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+If \(r=0\), the nonzero trace in \eqref{eq:isolated} forces
+\(m<\nu\). Suppose \(r>0\) and let \(s\) be the first stabilization
+index from Lemma~\ref{lem:stable}. We prove the stronger assertion
+\(m<s+\nu\).
+
+Suppose instead that \(m\ge s+\nu\). The compressed word
+\[
+ C=P(M|_E)G^{-\ell}
+\]
+lies in \(J\) because \(M\) is marked and
+\(\Sset_\ell\subseteq\Sset\). For each \(Y\in J\), choose
+\(U\in\W_s\) with \(U|_E=YG^s\). This choice realizes \(Y\)
+without a component in \(F\). The product \(UA^{m-s}\) belongs
+to \(\W_m\), and \(A^{m-s}\) kills \(F\). Thus
+\begin{align*}
+ 0
+ &=\tr_V(MUA^{m-s})\\
+ &=\tr_E\bigl(P(M|_E)YG^m\bigr)\\
+ &=\tr_E\bigl(G^{m+\ell}C\theta^\ell(Y)\bigr).
+\end{align*}
+Now \(\theta^\ell(J)=J\), and \(G^{m+\ell}\) normalizes \(J\).
+Lemma~\ref{lem:trace} gives
+\[
+ 0=\tr_E(G^{m+\ell}C)=\tr_V(MA^m),
+\]
+contrary to \eqref{eq:isolated}. Finally \(s\le Dr\) and
+\(Dr+\nu\le Dr+D-r\le D^2\).
+\end{proof}
+
+\subsection{Strict growth in a commutator space}
+
+\begin{theorem}\label{thm:sharp}
+Suppose \(n\ge2\) and \(A,B\in M_D(\C)\) satisfy the trace identities
+in \eqref{eq:word} for all words containing at least one \(B\).
+Then \(n\le D(D-1)+1\).
+\end{theorem}
+
+\begin{proof}
+Assume \(n>D(D-1)+1\). Replacing \(A\) by \(X_t=A+tB\) preserves
+all the stipulated identities. Every additional term has at least
+two occurrences of \(B\). By \eqref{eq:singular} each \(X_t\) is
+invertible, for every \(t\in\C\).
+
+Let \(\mathcal M_j\) be the span of all words of length \(j\).
+The space \(\W_j\) of marked words and the space \(\mathcal M_j\)
+are independent of the choice of \(t\), since we may pass from
+\(A\) to \(X_t\) and back. For \(1\le j<n\) we have
+\[
+ \mathcal M_j=\W_j\oplus\C A^j.
+\]
+Indeed, the functional \(Y\mapsto\tr(BA^{n-j-1}Y)\) vanishes
+on \(\W_j\) and takes the value one on \(A^j\).
+
+Let \(\Gamma\) be the group generated by all \(X_t\) on \(V=\C^D\).
+Its action is irreducible. To see this, recall from the proof
+of Theorem~\ref{thm:lower} with \(M=B\) and \(\nu=0\)
+that the stabilization index is strictly greater than \(n-1\).
+Thus \(\dim\W_{n-1}\ge n-1\), and \(\dim\mathcal M_{n-1}\ge n\).
+A common invariant subspace of dimension \(h\) with \(0<h<D\)
+would be invariant under \(A,B\) and all their words. The space
+of matrices preserving it has dimension
+\[
+ D^2-h(D-h)\le D^2-D+1<n,
+\]
+a contradiction.
+
+We claim that no \(\W_j\), \(1\le j<n\), is invariant under
+conjugation by the whole group \(\Gamma\). Suppose one were.
+Then \(\mathcal M_j\) would also be invariant, with trivial action
+on its one-dimensional quotient by \(\W_j\). Indeed, for each
+generator \(X_t\) the element \(X_t^j\) is fixed by conjugation
+by that generator and represents the class of \(A^j\).
+There is also a nonzero invariant linear functional on \(\W_j\),
+namely
+\[
+ Y\longmapsto\tr(A^{n-j}Y).
+\]
+It takes the value one on \(BA^{j-1}\). On the whole of \(\W_j\)
+we may replace \(A^{n-j}\) by \(X_t^{n-j}\), which proves invariance
+under each generator.
+
+By the characteristic-zero tensor product theorem of Chevalley
+\cite[Corollary~22.45]{Milne}, the conjugation representation
+\(\End(V)=V\otimes V^*\) is completely reducible, since both factors
+are irreducible. The two trivial quotients just obtained would
+therefore give two independent invariant endomorphisms. Schur's
+lemma says that only the scalars are invariant. This proves the claim.
+
+For each \(j\), the set of \(t\) for which conjugation by \(X_t\)
+preserves \(\W_j\) is a proper algebraic subset of the affine line.
+Indeed, one tests membership of \(X_t Y X_t^{-1}\) in \(\W_j\)
+on a basis and clears the nonvanishing denominator. We may therefore
+fix one \(X=X_t\) avoiding all these sets. Write
+\[
+ T(Y)=XYX^{-1},\qquad L=\im(T-I),\qquad
+ \mathcal R_j=\W_jX^{-j}.
+\]
+Appending and prepending \(X\) give
+\(\mathcal R_j+T\mathcal R_j\subseteq\mathcal R_{j+1}\).
+For every \(1\le j<n\) choose \(Y\in\mathcal R_j\) with
+\(T(Y)\notin\mathcal R_j\). This is possible since right
+multiplication by \(X^{-j}\) commutes with \(T\). Now
+\[
+ T(Y)-Y\ \in\ (\mathcal R_{j+1}\cap L)
+                 \setminus(\mathcal R_j\cap L).
+\]
+These \(n-1\) strict increases give \(n-1\le\dim L\).
+The centralizer of \(X\) has dimension at least \(D\), as is seen
+by taking independent polynomials on each Jordan block.
+Consequently \(\dim L\le D^2-D\), a contradiction.
+\end{proof}
+
+\subsection{Nonclosedness of the periodic parametrization}
+
+Let \(\mathrm{uMPS}(D,q,n)\) denote the set of complex tensors
+on \(n\) sites of local dimension \(q\) obtained from traces of
+products of \(q\) matrices of size \(D\). Czapliński, Michałek
+and Seynnaeve \cite[Corollary~3.6]{CMS} give a sufficient condition
+for nonclosedness in terms of the injectivity radius \(C_D\),
+namely \(n>6(D-1)(C_D+1)\). See also
+\cite[Proposition~4]{BLF} for prime lengths. Theorem~\ref{thm:sharp}
+gives a sharp threshold for the same witness.
+
+\begin{corollary}\label{cor:closed}
+For \(q,D\ge2\) and \(n>D(D-1)+1\), the set \(\mathrm{uMPS}(D,q,n)\)
+is not closed in the Euclidean topology, hence also not in the
+Zariski topology. The threshold is optimal for exclusion of \(W_n\) from the set.
+\end{corollary}
+
+\begin{proof}
+For \(t\ne0\), the tensor
+\[
+ \frac{(\ket0+t\ket1)^{\otimes n}-\ket0^{\otimes n}}{t}
+\]
+has a diagonal representation of dimension two, by absorbing
+an \(n\)th root of each scalar into its product vector.
+Zero padding allows arbitrary \(D,q\ge2\). The limit is \(W_n\),
+which is excluded by Theorem~\ref{thm:sharp}. The construction
+below gives \(W_{D(D-1)+1}\) at dimension \(D\).
+\end{proof}
+
+\section{Nonnegative representations at every length}\label{sec:upper}
+
+\subsection{A cycle with a path attached}
+
+For a rank-one letter \(B=u\varphi\), with \(u\) a column and
+\(\varphi\) a row, put \(h_j=\varphi A^{j-1}u\) for \(j\ge 1\).
+The trace of a word with \(k\) copies of \(B\) is determined by
+their cyclic spacings \(j_1,\ldots,j_k\). Counting each \(B\)
+in its own spacing gives the identity
+\begin{equation}\label{eq:gaps}
+ \tr(BA^{j_1-1}\cdots BA^{j_k-1})
+    =\prod_{i=1}^k h_{j_i},
+ \qquad j_i\ge1,\quad\sum_{i=1}^k j_i=n.
+\end{equation}
+This is the matrix-unit argument of \cite{KSB}. The construction
+below uses an arithmetic progression of spacings as in
+\cite{TT,RHupper}. While \cite{RHupper} uses a prime period
+of order \(\sqrt n\), attaining the leading constant requires
+controlling both the period and the first permitted spacing.
+
+\begin{proposition}\label{prop:cycle}
+Let \(p\ge2\), \(a\ge 1\), and \(D=p+a\). Suppose that
+\begin{equation}\label{eq:arithmetic}
+ n\equiv a\pmod p,\qquad \gcd(n,p)=1,\qquad
+ D\le n<(p+1)D .
+\end{equation}
+Then \(W_n\) has a representation by zero-one matrices of size \(D\).
+\end{proposition}
+
+\begin{proof}
+Take \(A\) to be the adjacency matrix of the directed graph with
+edges \(i\to i+1\) for \(1\le i<D\), and the additional edge
+\(p\to1\). We use the convention \(A_{ij}=1\) for \(i\to j\).
+Set \(B=e_De_1^{\mathsf T}\). Every walk from \(1\) to \(D\)
+makes some number of turns around the \(p\)-cycle before leaving it
+for the terminal path. There is exactly one such walk of each
+permitted length. Hence
+\[
+ h_j=(A^{j-1})_{1D}=
+ \begin{cases}
+ 1&\text{if }j\in D+p\Z_{\ge0},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The vacuum trace vanishes because \(p\nmid n\) and every closed
+walk stays on the cycle. The assumptions give \(h_n=1\). A nonzero
+product in \eqref{eq:gaps} requires \(n\equiv ka\pmod p\).
+Since \(a\) is coprime to \(p\), we have \(k\equiv1\pmod p\).
+For \(k\ge2\) this would give \(n\ge (p+1)D\), a contradiction.
+\end{proof}
+
+For \(D\ge3\), taking \(p=D-1\) and \(a=1\) gives the construction
+of \cite{TT} at \(n=D(D-1)+1\). For \(D=2\) the companion
+construction of Section~\ref{sec:small} gives \(d(3)=2\).
+Together with Theorem~\ref{thm:sharp} this proves the maximum-length
+assertions of Theorem~\ref{thm:main}.
+
+\subsection{Choosing the period}
+
+A period close to \(\sqrt n\) can leave a remainder almost as
+large as the period itself. To keep the extra path short, we first
+approximate \(n\) by a product of two integers whose sum is fixed
+near \(2\sqrt n\). We can then impose coprimality at a small cost.
+
+\begin{lemma}\label{lem:arith}
+For every sufficiently large integer \(n\) there are positive
+integers \(p,q,a\) with
+\[
+ n=pq+a,\qquad \gcd(n,p)=1,\qquad
+ \sqrt n<p\le\sqrt n+O(n^{1/4}),\qquad
+ 1\le a\le n^{1/4+o(1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(b=\lceil 2\sqrt n\rceil\), and let
+\[
+ z=\frac b2+\sqrt{\frac{b^2}{4}-n}
+\]
+be the larger root of \(x(b-x)=n\). We have
+\(z=\sqrt n+O(n^{1/4})\).
+
+Write \(w\) for the number of distinct prime factors of \(n\).
+In any \(L\) consecutive integers, inclusion-exclusion counts at least
+\[
+ L\prod_{\substack{p'\mid n\\p'\ \mathrm{prime}}}
+ (1-1/p')-2^w\ \ge\ L2^{-w}-2^w
+\]
+integers coprime to \(n\). Indeed, rounding the count of multiples
+of each square-free divisor introduces error at most one.
+Take \(L=4^w+1\). Since \(n\ge(w+1)!\), we have
+\(w=o(\log n)\) and \(L=n^{o(1)}\). Choose \(p\) coprime
+to \(n\) among the first \(L\) integers strictly greater than \(z\).
+
+Set \(q=b-p\), positive for large \(n\), and \(a=n-pq\).
+Then
+\[
+ a=(p-z)(p+z-b)
+ \le L\bigl(L+2\sqrt{b^2/4-n}\bigr)
+ \le n^{1/4+o(1)}.
+\]
+Both factors in the product are positive and \(a\) is an integer.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For the integers in Lemma~\ref{lem:arith}, we have
+\(p+a\le n\) since \(q\ge1\), and \(n<p^2<(p+1)(p+a)\).
+Apply Proposition~\ref{prop:cycle} with \(D=p+a\).
+\end{proof}
+
+\section{Weight states and Dicke states}\label{sec:weights}
+
+For \(n\ge2\) and integers \(q\ge1\) and \(1\le k<nq\), define the weight state
+\[
+ \chi_{k,q,n}=
+ \sum_{\substack{0\le j_1,\ldots,j_n\le q\\
+                  j_1+\cdots+j_n=k}}
+ \ket{j_1\cdots j_n}.
+\]
+Thus \(q\) is the largest local weight. The case \(q=1\) gives
+the unnormalized Dicke state of weight \(k\). These families are
+studied in \cite[Table~II and Corollary~4]{Florido}. Let
+\(d(k,q,n)\) denote their minimum translation-invariant periodic
+bond dimension over \(\C\).
+
+\begin{theorem}\label{thm:weight}
+For \(t=\min(k,nq-k)\) we have
+\[
+ \sqrt{n-\lceil t/q\rceil+1}
+ \ \le\ d(k,q,n)\ \le\ t\,d(n).
+\]
+The upper bound also holds for nonnegative representations with
+\(d_+(n)\) on the right. In particular, for every fixed positive
+weight \(k\), both minima grow as \(\Theta_k(\sqrt n)\), uniformly
+over \(q\ge1\).
+\end{theorem}
+
+\begin{proof}
+Exchanging the local labels \(j\) and \(q-j\) allows us to assume
+\(t=k\). Write \(A\) for the matrix of the zero label. Form a
+word \(M\) of length \(\ell=\lceil k/q\rceil\) by filling sites
+with weight \(q\) and placing any remaining positive weight at
+the last site. The trace of \(MA^{n-\ell}\) is one. Any marked
+word in place of the final \(n-\ell\) zeros increases the total
+weight and makes the trace zero. Theorem~\ref{thm:lower} gives
+the lower bound.
+
+For the upper bound start with any pair \(A,B\) satisfying
+\eqref{eq:word}. We use the single occurrence of \(B\) to
+select a site whose label is positive. The other sites then
+have to contribute the remaining weight. To implement this,
+let \(S=\sum_{i=1}^{k-1}e_i e_{i+1}^{\mathsf T}\) on \(\C^k\)
+and set
+\[
+ T_0=A\otimes I_k,\qquad
+ T_j=A\otimes S^j+\frac{j}{k} B\otimes e_k e_j^{\mathsf T}
+ \quad(1\le j\le\min(k,q)).
+\]
+For labels \(j>k\) put \(T_j=0\). In the expansion of the trace
+of any product of \(n\) such matrices, the first tensor factor
+retains precisely the terms with one occurrence of \(B\).
+If the selected label is \(j\) and the other labels sum to \(u\),
+the second trace contributes
+\[
+ \frac{j}{k} e_j^{\mathsf T}S^u e_k
+   =\frac{j}{k}\,\mathbf 1_{\{u=k-j\}}.
+\]
+For total weight \(k\) the contributions add up to
+\(\sum_i j_i/k=1\). At every other weight they vanish. All
+operations preserve entrywise nonnegativity.
+\end{proof}
+
+\section{Exact values at small lengths}\label{sec:small}
+
+We first give the upper bounds. The cases \(2\le n\le6\) follow
+from \cite[Theorem~1]{KSB}, and the construction in
+Proposition~\ref{prop:cycle} gives \(d(7)\le3\). The last two
+entries of \cite[Table~2]{KSB} both give dimension five. A
+companion matrix allows dimension four at each of these lengths.
+
+\subsection{Four-dimensional constructions at eight and nine sites}
+
+For scalars \(a,b,c,f\), take \(A e_i=e_{i+1}\) for \(1\le i<4\)
+and \(Ae_4=f e_1+c e_2+b e_3+a e_4\). Take \(B=e_1\varphi\),
+so the first four values of \(h_j\) in \eqref{eq:gaps} are the
+entries of the row \(\varphi\), and
+\begin{equation}\label{eq:comp}
+ h_{j+4}=a h_{j+3}+b h_{j+2}+c h_{j+1}+f h_j.
+\end{equation}
+
+For \(n=8\) set \(a=1,\ b=c=0,\ f=-1+\sqrt3/2\), and
+\(\varphi=e_3^{\mathsf T}/f\). Then
+\[
+ (h_1,\ldots,h_8)=(0,0,1/f,0,0,0,1,1).
+\]
+The only way to sum to eight using these nonzero indices is the
+single part eight. Furthermore \(\tr(A^8)=1+8f+4f^2=0\).
+
+For \(n=9\) set \(a=0,\ b=c=1,\ f=-2/3\), and
+\(\varphi=e_4^{\mathsf T}/2\). This time
+\[
+ (h_1,\ldots,h_9)=(0,0,0,1/2,0,1/2,1/2,1/6,1).
+\]
+Again there is no decomposition of nine into two or more
+permitted parts, and \(\tr(A^9)=12+18f=0\).
+Both trace calculations follow by taking coefficients in the
+formal identity
+\[
+ \sum_{m\ge1}\frac{\tr(A^m)}{m}z^m
+ =-\log\det(I-zA)=-\log(1-az-bz^2-cz^3-fz^4).
+\]
+Thus \eqref{eq:gaps} proves both upper bounds.
+
+For completeness, at \(2\le n\le6\) one may take the companion
+matrix of \(x^D-x^{D-1}+1/n\) in the same convention, with
+\(D=\lfloor n/2\rfloor+1\) and \(B=e_1e_D^{\mathsf T}\).
+The recurrence gives \(h_j=0\) for \(1\le j<D\) and \(h_j=1\)
+for \(D\le j<2D\). Since \(D\le n<2D\), the logarithm formula
+gives \(\tr(A^n)=1-n(1/n)=0\). These matrices give all the
+remaining upper bounds in the table.
+
+\subsection{The six-site obstruction}
+
+We will use the following elementary observation. A simultaneously
+upper triangular pair \(A,B\) of size \(D<n\) cannot satisfy
+\eqref{eq:word}. Indeed, write the diagonal pairs as
+\((a_i,b_i)\). For \(0\le j\le n-2\),
+\[
+ 0=\tr(A^j B^{n-j})=\sum_{b_i\ne0} b_i^n(a_i/b_i)^j .
+\]
+Group equal ratios. There are at most \(D\le n-1\) groups, so the
+Vandermonde matrix forces the sum of \(b_i^n\) within each
+group to vanish. Then \(\tr(A^{n-1}B)=0\) as well.
+
+\begin{proposition}\label{prop:six}
+No pair of three-by-three complex matrices satisfies
+\eqref{eq:word} at \(n=6\).
+\end{proposition}
+
+\begin{proof}
+Suppose there were such a pair and put \(C=[A,B]=AB-BA\).
+For every \(X\in\operatorname{span}\{A,B\}\),
+\begin{equation}\label{eq:six}
+ \tr(C^3)=\tr(C^2X^2)=\tr(CXCX)=0 .
+\end{equation}
+Each term in each expansion is a trace of length six with at least
+two copies of \(B\). Also
+\begin{equation}\label{eq:six2}
+ \tr(C)=\tr(CX)=\tr(CX^2)=0
+\end{equation}
+by cyclicity, since any nonzero \(X\) in this span can be completed
+to a pair with commutator proportional to \(C\).
+As \(\tr(C^3)=3\det C\) for a traceless three-by-three matrix,
+\(C\) is singular. We work in its Jordan basis, regarding the
+entries of \(X\) as linear forms in the two coefficients of
+\(X\). All identities below are polynomial identities.
+
+\emph{A nonzero eigenvalue.}
+Then \(C\) is a nonzero scalar multiple of
+\(\operatorname{diag}(1,-1,0)\). By \eqref{eq:six2} we may write
+\[
+ X=\begin{pmatrix} a&b&c\\ d&a&e\\ f&g&h\end{pmatrix}.
+\]
+The first two diagonal entries of \(X^2\) agree by
+\eqref{eq:six2}, and their sum is zero by \eqref{eq:six}.
+The identity \(\tr(CXCX)=0\) gives \(bd=a^2\), whence
+\[
+ bd=a^2,\qquad cf=eg=-2a^2 .
+\]
+If \(a\) is nonzero as a form, unique factorization forces
+every off-diagonal entry to be a multiple of \(a\). If \(a=0\),
+at least one entry in each opposite pair vanishes identically.
+In both cases each opposite pair consists of linearly dependent
+forms. The diagonal of \([A,B]\) is then zero, a contradiction.
+
+\emph{A single nilpotent block of size three.}
+Now \(C=E_{12}+E_{23}\). From \(\tr(CX)=0\) write
+\[
+ X=\begin{pmatrix} a&b&c\\ u&v&w\\ r&-u&h\end{pmatrix}.
+\]
+The other identities in \eqref{eq:six} and \eqref{eq:six2} give
+\begin{equation}\label{eq:nil}
+ r(a+h)=u^2,\qquad u^2+rv=0,\qquad u(a-h)+r(w+b)=0 .
+\end{equation}
+If \(r=0\) then \(u=0\), so the pair is upper triangular,
+already excluded. Otherwise \(r\) divides \(u^2\), so
+\(u=\lambda r\) for some \(\lambda\in\C\). Conjugation by
+\(\exp(-\lambda C)\) fixes \(C\), preserves the entry \(r\)
+and replaces \(u\) by \(u-\lambda r=0\). Applying
+\eqref{eq:nil} again gives
+\[
+ X=\begin{pmatrix}a&b&c\\0&0&-b\\r&0&-a\end{pmatrix}.
+\]
+For forms \(y,z\), let \([y,z]=y(A)z(B)-y(B)z(A)\).
+The entries \(11,31,21\) of \([A,B]\) now give, respectively,
+\([c,r]=0,\ 2[r,a]=0,\ -[b,r]=0\). Thus \(a,b,c\) are all
+multiples of \(r\). This would make \(A,B\) linearly dependent.
+
+\emph{Rank at most one and nilpotent.}
+If \(C=0\), the matrices commute and are simultaneously
+triangularizable over \(\C\). In the remaining case take
+\(C=E_{13}\). Equation~\eqref{eq:six2} says \(X_{31}=0\)
+and \(X_{32}X_{21}=0\). Either \(X_{21}\) vanishes identically,
+giving a common invariant first coordinate line, or \(X_{32}\)
+vanishes identically, giving a common invariant first coordinate
+plane. In either block decomposition the diagonal blocks of
+\(C\) are zero. The diagonal pairs therefore commute and can be
+triangularized in their respective blocks. This again contradicts
+the triangular obstruction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Theorem~\ref{thm:sharp} excludes dimension one for \(n\ge2\),
+dimension two for \(n\ge4\), and dimension three for \(n\ge8\).
+At six sites Proposition~\ref{prop:six} also excludes dimension three.
+Zero padding embeds every smaller representation in a larger one.
+The constructions in this section and Proposition~\ref{prop:cycle}
+give the stated values.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to select a publicly
+posed problem with scope for a substantial advance and to pursue
+it through a full proof. I asked for a comparison with earlier
+work and for checks of the limiting cases. Astra selected the
+periodic \(W\)-state problem, developed the arguments and
+constructions, checked them and drafted the manuscript.
+The seven-site example and the construction at \(D(D-1)+1\)
+are due to the trureturing project \cite{TT}. The earlier
+all-length upper bound and the six-site result are due to
+\textup{ryanhumesg} \cite{RHupper,RHsmall}.
+
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{BLF}
+T. Barthel, J. Lu and G. Friesecke,
+On the closedness and geometry of tensor network state sets,
+\emph{Lett. Math. Phys.} \textbf{112} (2022), 72.
+\arxiv{2108.00031}.
+
+\bibitem{Cirac}
+J. I. Cirac, D. Pérez-García, N. Schuch and F. Verstraete,
+Matrix product states and projected entangled pair states:
+concepts, symmetries, and theorems,
+\emph{Rev. Mod. Phys.} \textbf{93} (2021), 045003.
+\arxiv{2011.12127}.
+
+\bibitem{CMS}
+A. Czapliński, M. Michałek and T. Seynnaeve,
+Uniform matrix product states from an algebraic geometer's
+point of view, \emph{Adv. Appl. Math.} \textbf{142} (2023), 102417.
+
+\bibitem{Florido}
+M. Florido-Llinàs, Á. M. Alhambra, R. Trivedi, N. Schuch,
+D. Pérez-García and J. I. Cirac,
+The product structure of MPS-under-permutations,
+\emph{PRX Quantum} \textbf{6} (2025), 040338. \arxiv{2410.19541v2}.
+
+\bibitem{KSB}
+P. Klimov, R. Sengupta and J. Biamonte,
+On translation-invariant matrix product states and advances
+in MPS representations of the \(W\)-state,
+\arxiv{2306.16456v2} (2023).
+
+\bibitem{TN}
+LionSR,
+\href{https://github.com/LionSR/TNLean/pull/11109}{Unconditional cubic
+\(W\)-state bound \(N<36 D^3\)}, TNLean, pull request 11109,
+merged 1 December 2026.
+
+\bibitem{MS}
+M. Michałek and Y. Shitov,
+Quantum version of Wielandt's inequality revisited,
+\arxiv{1809.04387} (2018).
+
+\bibitem{Milne}
+J. S. Milne, \emph{Algebraic Groups: The Theory of Group Schemes
+of Finite Type over a Field}, Cambridge Studies in Advanced
+Mathematics 170, Cambridge University Press, 2017.
+\href{https://www.jmilne.org/math/Books/iAG2017.pdf\#page=490}{Corollary 22.45}.
+
+\bibitem{PG}
+D. Pérez-García, F. Verstraete, M. M. Wolf and J. I. Cirac,
+Matrix product state representations,
+\emph{Quantum Inf. Comput.} \textbf{7} (2007), 401--430.
+\arxiv{quant-ph/0608197}.
+
+\bibitem{RHupper}
+\textup{ryanhumesg},
+\href{https://github.com/lean4human/L4H-20261211-043006-E074-SublinearBondDimensionForTheWState/pull/2}{Sublinear periodic \(W\)-state bond dimension},
+Lean4Human, E074, pull request 2, merged 20 December 2026.
+
+\bibitem{RHsmall}
+\textup{ryanhumesg},
+\href{https://github.com/lean4human/L4H-20261211-042803-4E5A-MinimumBondDimensionOfSixQubitWState/pull/2}{Six-qubit \(W\)-state bond dimension}
+and \href{https://github.com/lean4human/L4H-20261211-042834-4E64-MonotonicityOfTheWStateBondDimension/pull/2}{\(W\)-state bond-dimension monotonicity},
+Lean4Human, 4E5A and 4E64, both pull requests 2,
+merged 20 December 2026.
+
+\bibitem{TT}
+trureturing,
+\href{https://www.trureturing.org/research/klimov-2023-w-state-ti-mps-bond-dimension/}{The minimal translation-invariant MPS bond dimension of the \(W\)-state},
+research dossier, section “What the refutation shows”,
+accessed 26 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{ n: 2, localDimension: 2, weight: 1, D: 2, words: 4 }
+{ n: 3, localDimension: 2, weight: 1, D: 2, words: 8 }
+{ n: 4, localDimension: 2, weight: 1, D: 3, words: 16 }
+{ n: 5, localDimension: 2, weight: 1, D: 3, words: 32 }
+{ n: 6, localDimension: 2, weight: 1, D: 4, words: 64 }
+{ n: 7, localDimension: 2, weight: 1, D: 3, words: 128 }
+{ n: 8, localDimension: 2, weight: 1, D: 4, words: 256 }
+{ n: 9, localDimension: 2, weight: 1, D: 4, words: 512 }
+{ n: 13, localDimension: 2, weight: 1, D: 4, words: 8192 }
+{ n: 7, localDimension: 2, weight: 2, D: 6, words: 128 }
+{ n: 7, localDimension: 3, weight: 3, D: 9, words: 2187 }
+{ n: 7, localDimension: 4, weight: 2, D: 6, words: 16384 }
+Period conditions checked at every integer from 1000 to 200000.
