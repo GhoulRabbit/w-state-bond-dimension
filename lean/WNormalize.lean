@@ -32,14 +32,14 @@ def space (S : Set (End ℂ V)) (j : ℕ) :=
 theorem right_norm (j : ℕ) (X : End ℂ V) :
     p.normalize (j+1) (X*A) = p.normalize j X := by
   ext v
-  rw [normalize_apply,normalize_apply,Module.End.mul_apply,p.intertwine,
-    pow_succ',Module.End.mul_apply,p.gl_apply]
+  rw [normalize_apply,normalize_apply,mul_apply_eq_comp,p.intertwine,
+    pow_succ',mul_apply_eq_comp,p.gl_apply]
 
 theorem left_norm (j : ℕ) (X Y : End ℂ V) :
     p.normalize (j+1) (X*Y) = p.act X (p.normalize j Y) := by
   ext v
-  rw [normalize_apply,act_apply,normalize_apply,Module.End.mul_apply,
-    pow_succ,Module.End.mul_apply]
+  rw [normalize_apply,act_apply,normalize_apply,mul_apply_eq_comp,
+    pow_succ,mul_apply_eq_comp]
 
 theorem right_power (j : ℕ) (X : End ℂ V) :
     p.normalize (j+1) (X*A^j) = p.act X p.incl := by

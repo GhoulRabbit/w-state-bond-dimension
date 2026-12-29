@@ -78,11 +78,11 @@ theorem edge_certificate (u r : Fin D) (b : ℂ) (P : ℕ → Prop)
   · rw [he, hl, hv, hk]; simp
   rw [he, Matrix.trace_mul_comm, mul_assoc]
   by_cases h1 : l.count true = 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     rcases prod_split A B t with ⟨ht,_⟩ | ⟨x,z,_,_,hx⟩
     · rw [ht, ← pow_add, hr, show t.length + m = n - 1 by omega, hone]
     · omega
-  rw [if_neg h1]
+  rw [ite_eq_right h1]
   let v := t ++ List.replicate m false
   have hvlen : v.length + 1 = n := by
     simp only [v, List.length_append, List.length_replicate]

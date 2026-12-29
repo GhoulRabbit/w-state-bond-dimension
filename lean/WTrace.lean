@@ -17,17 +17,17 @@ theorem lift_shift {J : Submodule ℂ V} (T : End ℂ V)
     induction m with
     | zero => rfl
     | succ m ih =>
-      rw [pow_succ',pow_succ',Module.End.mul_apply,Module.End.mul_apply]
+      rw [pow_succ',pow_succ',mul_apply_eq_comp,mul_apply_eq_comp]
       exact congrArg T ih
   have hh : (R^n) ⟨T x,hx⟩ ∈ LinearMap.range (R^((n+1)+(n+1))) := by
     rw [range_late R (j:=n) (by omega) hn]
     exact ⟨_,rfl⟩
   obtain ⟨z,hz⟩ := hh
   have he := congrArg (fun v : J => (v : V)) hz
-  dsimp only at he
-  rw [hr,hr,pow_add,Module.End.mul_apply] at he
+
+  rw [hr,hr,pow_add,mul_apply_eq_comp] at he
   refine ⟨(R^(n+1)) z, Subtype.property _, ?_, z, hr _ _⟩
-  rw [hr,he,pow_succ,Module.End.mul_apply]
+  rw [hr,he,pow_succ,mul_apply_eq_comp]
 
 omit [FiniteDimensional ℂ V] in
 def shift (X L : End ℂ V) : End ℂ (End ℂ V) where
@@ -41,7 +41,7 @@ theorem shift_pow (X L Y : End ℂ V) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,ih,pow_succ' X,pow_succ L]
+    rw [pow_succ',mul_apply_eq_comp,ih,pow_succ' X,pow_succ L]
     change X * (X^n * Y * L^n) * L = _
     simp only [mul_assoc]
 

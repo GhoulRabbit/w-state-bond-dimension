@@ -31,7 +31,7 @@ theorem common_escape (W : ℕ → Submodule ℂ E)
     (h0 : ∃ X ∈ shifters W, IsUnit X)
     (hw : ∀ j, 1 ≤ j → j ≤ m → ∃ X ∈ shifters W, IsUnit X ∧ escapes X (W j)) :
     ∃ X ∈ shifters W, IsUnit X ∧ ∀ j, 1 ≤ j → j ≤ m → escapes X (W j) := by
-  letI : Infinite ℂ := Infinite.of_injective (fun k : ℕ => (k : ℂ)) Nat.cast_injective
+  let : Infinite ℂ := Infinite.of_injective (fun k : ℕ => (k : ℂ)) Nat.cast_injective
   induction m with
   | zero =>
     obtain ⟨X,hX,h⟩ := h0

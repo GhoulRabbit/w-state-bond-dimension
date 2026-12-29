@@ -48,7 +48,7 @@ theorem mark_entry (hD : 0 < D) (i j : Fin D) :
       if i = last hD ∧ j.val = 0 then 1 else 0 := by
   rw [← LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix_apply, Pi.basisFun_repr, mark_basis]
   by_cases hj : j.val = 0
-  · simp only [hj, if_true, and_true, basis, Pi.basisFun_apply, Pi.single_apply]
+  · simp only [hj, ite_true, and_true, basis, Pi.basisFun_apply, Pi.single_apply]
   · simp [hj]
 
 theorem trace_basis (X : End ℂ (V D)) :
@@ -62,9 +62,9 @@ private theorem step_distance (hp : 0 < p) (hpd : p ≤ D) (j : Fin D) :
     (1 + (step hp hpd j).val = j.val ∨ (step hp hpd j).val < p) := by
   simp only [step]
   by_cases hj : j.val = 0
-  · rw [if_pos hj, hj, show 1 + (p - 1) = p by omega]
+  · rw [ite_eq_left hj, hj, show 1 + (p - 1) = p by omega]
     exact ⟨Nat.zero_le _, Nat.modEq_zero_iff_dvd.mpr (dvd_refl _), Or.inr (by omega)⟩
-  · rw [if_neg hj, show 1 + (j.val - 1) = j.val by omega]
+  · rw [ite_eq_right hj, show 1 + (j.val - 1) = j.val by omega]
     exact ⟨le_rfl, Nat.ModEq.rfl, Or.inl rfl⟩
 
 /-- The column indexed by i is killed only if a mark occurs. For any surviving
@@ -82,7 +82,7 @@ theorem path (hp : 0 < p) (hpd : p ≤ D) (l : List Bool) (i : Fin D) :
   | cons b l ih =>
     rcases ih with ⟨hz,hk⟩ | ⟨j,he,hle,hmod,hend⟩
     · left
-      cases b <;> simp only [word_false, word_true, End.mul_apply, hz, map_zero, true_and]
+      cases b <;> simp only [word_false, word_true, mul_apply_eq_comp, hz, map_zero, true_and]
       · exact (List.count_cons_of_ne (by decide : false ≠ true)).symm ▸ hk
       · rw [List.count_cons_self]; exact Nat.succ_pos _
     cases b with
@@ -90,7 +90,7 @@ theorem path (hp : 0 < p) (hpd : p ≤ D) (l : List Bool) (i : Fin D) :
       obtain ⟨h1, h2, h3⟩ := step_distance hp hpd j
       right
       refine ⟨step hp hpd j, ?_, ?_, ?_, ?_⟩
-      · rw [word_false, End.mul_apply, he, vacuum_basis]
+      · rw [word_false, mul_apply_eq_comp, he, vacuum_basis]
       · rw [List.count_cons_of_ne (by decide : false ≠ true), List.length_cons]
         omega
       · rw [List.count_cons_of_ne (by decide : false ≠ true), List.length_cons, add_assoc]
@@ -103,7 +103,7 @@ theorem path (hp : 0 < p) (hpd : p ≤ D) (l : List Bool) (i : Fin D) :
       by_cases hj : j.val = 0
       · right
         refine ⟨last (hp.trans_le hpd), ?_, ?_, ?_, ?_⟩
-        · rw [word_true, End.mul_apply, he, mark_basis, if_pos hj]
+        · rw [word_true, mul_apply_eq_comp, he, mark_basis, ite_eq_left hj]
         · rw [List.count_cons_self, List.length_cons, add_mul, one_mul]
           simp only [last]
           omega
@@ -115,7 +115,7 @@ theorem path (hp : 0 < p) (hpd : p ≤ D) (l : List Bool) (i : Fin D) :
           exact hmod.add_right D
         · simp
       · left
-        rw [word_true, End.mul_apply, he, mark_basis, if_neg hj, List.count_cons_self]
+        rw [word_true, mul_apply_eq_comp, he, mark_basis, ite_eq_right hj, List.count_cons_self]
         exact ⟨rfl, Nat.succ_pos _⟩
 
 
@@ -177,13 +177,13 @@ private theorem trace_return (hp : 0 < p) (hpd : p ≤ D) (l : List Bool)
       exact hcong
     have hj := (Nat.ModEq.add_left_cancel' l.length
       (hm.trans hcong'.symm)).eq_of_lt_of_lt hsmall hp
-    rw [End.mul_apply, he, mark_basis, if_pos hj]
+    rw [mul_apply_eq_comp, he, mark_basis, ite_eq_left hj]
     change basis D z z = 1
     rw [Pi.basisFun_apply, Pi.single_eq_same]
   · intro i _ hiz
     rcases path hp hpd l i with ⟨_, h⟩ | ⟨j, he, _, _, _⟩
     · omega
-    rw [End.mul_apply, he, mark_basis]
+    rw [mul_apply_eq_comp, he, mark_basis]
     split
     · change basis D z i = 0
       rw [Pi.basisFun_apply, Pi.single_eq_of_ne hiz]

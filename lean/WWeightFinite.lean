@@ -38,7 +38,7 @@ theorem FiniteExact.natural {T : Fin (q+1) → Mat D R} (h : FiniteExact T k n) 
   rw [List.length_map] at hl
   have hh : extend T ∘ Fin.val = T := by
     funext i
-    simp [Function.comp_def,extend,i.isLt]
+    simp [extend,i.isLt]
   rw [List.map_map,hh]
   exact h b hl
 

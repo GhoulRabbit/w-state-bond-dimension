@@ -27,15 +27,17 @@ theorem irreducible_centralizer_scalar (P : ι → Mat)
       intro a x hx
       have he := Module.End.mem_eigenspace_iff.mp hx
       apply Module.End.mem_eigenspace_iff.mpr
-      rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, ← hc, ← Matrix.mulVec_mulVec,
-        ← Matrix.toLin'_apply Z, he, Matrix.mulVec_smul]
+      change Z *ᵥ x = c • x at he
+      change Z *ᵥ (P a *ᵥ x) = c • (P a *ᵥ x)
+      rw [Matrix.mulVec_mulVec, ← hc, ← Matrix.mulVec_mulVec, he, Matrix.mulVec_smul]
     have ht : U = ⊤ := (hirr U hU).resolve_left (Module.End.hasEigenvalue_iff.mp hc')
     refine ⟨c, Matrix.toLin'.injective ?_⟩
     rw [map_smul]
     apply LinearMap.ext
     intro x
     have hx : x ∈ U := by rw [ht]; exact Submodule.mem_top
-    rw [LinearMap.smul_apply, Matrix.toLin'_apply (1 : Mat), Matrix.one_mulVec]
+    change Z *ᵥ x = c • ((1 : Mat) *ᵥ x)
+    rw [Matrix.one_mulVec]
     exact Module.End.mem_eigenspace_iff.mp hx
 
 private def shift (S : Mat) : Mat →ₗ[ℂ] Mat :=

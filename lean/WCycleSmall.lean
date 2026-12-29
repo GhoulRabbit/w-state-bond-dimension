@@ -33,7 +33,11 @@ theorem four : exactTrace A4 (edge 0 2 1) 4 := by
     rw [pow_succ, hsq]
     norm_num [A4, Matrix.mul_apply, Fin.sum_univ_three, v2]
   · intro m hm hh
-    interval_cases m <;> norm_num [Matrix.one_apply, A4, v2, show (2 : Fin 3) ≠ 0 by decide] at hh ⊢
+    interval_cases m
+    · norm_num [Matrix.one_apply] at hh
+    · norm_num [A4, v2] at hh
+    · exact Or.inl rfl
+    · exact Or.inr rfl
   · intro j k hj hk hsum
     omega
 
@@ -67,7 +71,7 @@ theorem six : exactTrace (companion4 (-1/6) 0 0 1) (edge 0 3 1) 6 := by
   · change 1 * (companion4 (-1/6) 0 0 1 ^ 5) 3 0 = 1
     rw [h5.2.2.2, one_mul]
   · intro m hm hh
-    interval_cases m <;> simp [h0.2.2.2, h1.2.2.2, h2.2.2.2] at hh ⊢
+    interval_cases m <;> simp [h1.2.2.2, h2.2.2.2] at hh ⊢
   · intro j k hj hk hsum
     omega
 

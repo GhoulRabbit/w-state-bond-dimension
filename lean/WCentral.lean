@@ -22,10 +22,10 @@ theorem cyclic_powers (hd : 0 < finrank ℂ V) :
     | zero => rw [pow_zero]; rfl
     | succ i ih =>
       have hi' : i < d := by omega
-      rw [pow_succ', Module.End.mul_apply, ih hi']
+      rw [pow_succ', mul_apply_eq_comp, ih hi']
       change (b.constr ℂ u) (b ⟨i, hi'⟩) = _
       rw [Basis.constr_basis]
-      exact dif_pos hi
+      exact dite_eq_left hi
   refine ⟨T, LinearIndependent.of_comp (LinearMap.applyₗ v) ?_⟩
   have he : (LinearMap.applyₗ v : E →ₗ[ℂ] V) ∘ (fun i : Fin d => T ^ i.val) = b := by
     funext i
@@ -76,10 +76,10 @@ theorem comm_kernel_bound (A : E) :
   obtain ⟨T, hT⟩ := cyclic_powers hd
   let X (t : ℂ) := A + t • (T - A)
   have hx : Param X := .add (.const A) (.step (.const (T-A)))
-  have h1 : X 1 = T := by simp [X, add_comm]
+  have h1 : X 1 = T := by simp [X]
   have h0 : X 0 = A := by simp [X]
   have hk := generic_power_rank X hx 1 (by rw [h1]; exact hT)
-  letI : Infinite ℂ := Infinite.of_injective (fun n : ℕ => (n : ℂ)) Nat.cast_injective
+  let : Infinite ℂ := Infinite.of_injective (fun n : ℕ => (n : ℂ)) Nat.cast_injective
   obtain ⟨t, ht, hr⟩ := (hk.and (generic_comm_rank X hx 0)).exists
   rw [h0] at hr
   have he := LinearMap.finrank_range_add_finrank_ker (commMap A)

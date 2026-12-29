@@ -41,7 +41,7 @@ theorem remove_last (ha : Attach R C) (h : D < R.card + p)
     · have hle : R.card ≤ (R ∪ S).card := Finset.card_le_card Finset.subset_union_left
       obtain ⟨T, L, rfl, ht, hl⟩ := ih (by omega) hdiff
       exact ⟨T, S ::ₘ L, Multiset.cons_swap _ _ _, ht, .cons hi hl⟩
-    · push_neg at hdiff
+    · push Not at hdiff
       obtain ⟨T, ht, htp⟩ := he
       rcases Multiset.mem_cons.mp ht with rfl | htc
       · exact ⟨T, C, rfl, htp, all_equal_attach h hdiff⟩

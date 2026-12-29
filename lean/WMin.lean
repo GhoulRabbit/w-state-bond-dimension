@@ -29,7 +29,6 @@ theorem variation_minimal [Nonempty ι] (P Q : κ → Matrix ι ι ℂ) (S H : M
   rw [hzero]
   refine hm (fun a => deform H (Q a) t) (step H t * S) (ht.mul hs).ne_zero ?_
   intro a
-  change deform H (Q a) t * (step H t * S) = _
   rw [deform, mul_assoc, Ring.inverse_mul_cancel_left _ _ ht, mul_assoc, hi a, ← mul_assoc]
 
 theorem moment_eq_zero (Q : κ → Matrix ι ι ℂ)

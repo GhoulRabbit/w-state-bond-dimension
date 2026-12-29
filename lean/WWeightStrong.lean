@@ -75,7 +75,7 @@ private lemma residual_bound (hTest : Matrices.StrongTest) (h : Exact T q k n)
     rw [List.prod_append, List.prod_replicate, List.prod_singleton]
   · have hleg : legal q [r] := by simpa [legal] using hrq
     have ht := padded_trace h hleg (e := e) (z := m) hn
-    rw [List.map_singleton, List.prod_singleton, List.sum_singleton, if_pos hk] at ht
+    rw [List.map_singleton, List.prod_singleton, List.sum_singleton, ite_eq_left hk] at ht
     rw [ht]
     exact one_ne_zero
   · intro L hl hm
@@ -84,7 +84,8 @@ private lemma residual_bound (hTest : Matrices.StrongTest) (h : Exact T q k n)
     have ht := padded_trace h (prepend_legal hw hrq) (e := e) (z := 0)
       (by rw [List.length_cons]; omega)
     have hne : e*q + (r + w.sum) ≠ k := by omega
-    simpa only [List.map_cons, List.prod_cons, List.sum_cons, if_neg hne, pow_zero, mul_one,
+    rw [List.sum_cons, ite_eq_right hne] at ht
+    simpa only [List.map_cons, List.prod_cons, pow_zero, mul_one,
       ← mul_assoc] using ht
   · intro j z _ hj L hl hm R hR
     obtain ⟨w, rfl, hw, hp⟩ := lift hm
@@ -95,11 +96,12 @@ private lemma residual_bound (hTest : Matrices.StrongTest) (h : Exact T q k n)
         (by rw [List.length_append, List.length_singleton]; omega)
       have hne : e*q + (w.sum + i) ≠ k := by omega
       simpa only [List.map_append, List.map_singleton, List.prod_append, List.prod_singleton,
-        List.sum_append, List.sum_singleton, if_neg hne, ← mul_assoc] using ht
+        List.sum_append, List.sum_singleton, ite_eq_right hne, ← mul_assoc] using ht
     · have ht := padded_trace h (prepend_legal hw hiq) (e := e) (z := z)
         (by rw [List.length_cons]; omega)
       have hne : e*q + (i + w.sum) ≠ k := by omega
-      simpa only [List.map_cons, List.prod_cons, List.sum_cons, if_neg hne, ← mul_assoc] using ht
+      rw [List.sum_cons, ite_eq_right hne] at ht
+      simpa only [List.map_cons, List.prod_cons, ← mul_assoc] using! ht
     · have ht := padded_trace h (prepend_legal hw (Nat.zero_le q)) (e := e) (z := z)
         (by rw [List.length_cons]; omega)
       have ht' := padded_trace h hw (e := e) (z := z+1) (by omega)

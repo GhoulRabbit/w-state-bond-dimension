@@ -90,7 +90,7 @@ theorem drop_root (hk : K ≤ R ::ₘ C) :
   by_cases hr : R ∈ K
   · obtain ⟨J,rfl⟩ := Multiset.exists_cons_of_mem hr
     exact ⟨J,(Multiset.cons_le_cons_iff _).mp hk, by rw [Multiset.card_cons]; omega,le_rfl⟩
-  exact ⟨K, (Multiset.le_cons_of_not_mem hr).mp hk, le_rfl, Multiset.le_cons_self _ _⟩
+  exact ⟨K, (Multiset.le_cons_of_notMem hr).mp hk, le_rfl, Multiset.le_cons_self _ _⟩
 
 theorem Unrepeatable.long (h : Unrepeatable R C) (hr : R.Nonempty)
     (hc : ∀ S ∈ C, S.Nonempty) (ha : Attach R C) :

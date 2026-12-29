@@ -64,16 +64,16 @@ private theorem factor_product {a b : Fin q} (hab : a ≠ b) (u t : ℂ) (l : Li
   | cons j l ih =>
     simp only [List.map_cons, List.prod_cons, ih, List.length_cons, List.forall_mem_cons]
     by_cases hall : ∀ k ∈ l, k = a ∨ k = b
-    · rw [if_pos hall]
+    · rw [ite_eq_left hall]
       by_cases ja : j = a
       · subst j
-        simp [factor, hall, List.count_cons_of_ne hab, pow_succ]
-        rw [if_pos hall]
+        simp [factor, List.count_cons_of_ne hab, pow_succ]
+        rw [ite_eq_left hall]
         ring
       by_cases jb : j = b
       · subst j
-        simp [factor, hall, hab.symm, pow_succ]
-        rw [if_pos hall]
+        simp [factor, hab.symm, pow_succ]
+        rw [ite_eq_left hall]
         ring
       simp [factor, ja, jb]
     · simp [hall]
@@ -89,11 +89,11 @@ theorem continuous_secant (a b : Fin q) : Continuous (fun t : ℂ => secant (n :
   intro l
   unfold secant
   by_cases h : ∀ j ∈ l.val, j = a ∨ j = b
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     by_cases hz : l.val.count b = 0
-    · simp only [if_pos hz]; exact continuous_const
-    · simp only [if_neg hz]; exact continuous_id.pow _
-  · simp only [if_neg h]; exact continuous_const
+    · simp only [ite_eq_left hz]; exact continuous_const
+    · simp only [ite_eq_right hz]; exact continuous_id.pow _
+  · simp only [ite_eq_right h]; exact continuous_const
 
 theorem secant_mem (hD : 2 ≤ D) (hn : 0 < n) {a b : Fin q} (hab : a ≠ b)
     {t : ℂ} (ht : t ≠ 0) :
@@ -108,7 +108,7 @@ theorem secant_mem (hD : 2 ≤ D) (hn : 0 < n) {a b : Fin q} (hab : a ≠ b)
     split
     · by_cases hh : l.val.count b = 0
       · simp [hh]
-      · rw [if_neg hh, zero_pow hh, mul_zero, add_zero]
+      · rw [ite_eq_right hh, zero_pow hh, mul_zero, add_zero]
         have hh' : t ^ l.val.count b = t * t ^ (l.val.count b - 1) := by
           rw [← pow_succ', Nat.sub_add_cancel (by omega)]
         rw [hh', inv_mul_cancel_left₀ ht]
@@ -132,7 +132,7 @@ private theorem restricted {a b : Fin q} (hab : a ≠ b) (l : List Bool) (hl : l
   have hk : (l.map (encode a b)).count b = l.count true :=
     List.count_map_of_injective l (encode a b) hi true
   dsimp only [secant]
-  rw [if_pos hval, hk]
+  rw [ite_eq_left hval, hk]
   by_cases h0 : l.count true = 0
   · simp [h0]
   by_cases h1 : l.count true = 1
@@ -211,8 +211,8 @@ theorem endpoint_mem (hD : 2 ≤ D) {a b : Fin q} (hab : a ≠ b) :
     rw [hmap]
     rfl
   · unfold secant
-    rw [if_neg hall]
-    push_neg at hall
+    rw [ite_eq_right hall]
+    push Not at hall
     obtain ⟨j,hj,hja,hjb⟩ := hall
     obtain ⟨s,t,he⟩ := List.append_of_mem hj
     have hz : F j = 0 := by simp [F,hja,hjb]

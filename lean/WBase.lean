@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Complex.Module
+import Mathlib.LinearAlgebra.Complex.Module
 
 /-! Actual words and their spans. A mark is a choice of a letter
 from S. The distinguished matrix A is allowed to lie in S as well. -/

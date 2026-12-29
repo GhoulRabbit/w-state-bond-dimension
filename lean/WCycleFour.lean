@@ -30,7 +30,7 @@ def column (A : Mat 4 ℂ) (m : ℕ) (x y z w : ℂ) : Prop :=
   (A ^ m) 0 0 = x ∧ (A ^ m) 1 0 = y ∧ (A ^ m) 2 0 = z ∧ (A ^ m) 3 0 = w
 
 theorem col_zero (A : Mat 4 ℂ) : column A 0 1 0 0 0 := by
-  simp [column, Matrix.one_apply]
+  simp [column]
 
 theorem col_next {f c b a x y z w : ℂ} {m : ℕ}
     (h : column (companion4 f c b a) m x y z w) :

@@ -95,7 +95,7 @@ theorem prefix_bound (h : Exact T q k n) (hk : 0 < k)
       intro i hi
       exact (List.mem_append.mp hi).elim (hl _) (hw _)
     have hh := h _ (by rw [List.length_append,hL]; unfold m; omega) he
-    rwa [List.map_append,List.prod_append,List.sum_append,if_neg (by omega : l.sum+w.sum ≠ k)] at hh
+    rwa [List.map_append,List.prod_append,List.sum_append,ite_eq_right (by omega : l.sum+w.sum ≠ k)] at hh
   obtain ⟨hu,hb⟩ := Matrices.isolated ht hne hz
   exact (Nat.succ_le_of_lt hu).trans hb
 

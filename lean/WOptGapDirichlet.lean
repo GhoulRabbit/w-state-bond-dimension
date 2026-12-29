@@ -8,7 +8,7 @@ namespace WState.Bounds.Gap
 theorem simultaneous {L J : ℕ} (hL : 0 < L) (f : Fin J → ℝ) :
     ∃ v : ℕ, 1 ≤ v ∧ v ≤ L ^ J ∧
       ∀ j : Fin J, ∃ k : ℤ, |(v : ℝ) * f j - (L : ℝ) * k| ≤ 1 := by
-  letI : NeZero L := ⟨hL.ne'⟩
+  let : NeZero L := ⟨hL.ne'⟩
   let F : Fin (L ^ J + 1) → Fin J → ZMod L :=
     fun i j => (⌊(i.val : ℝ) * f j⌋ : ℤ)
   have hcard : Fintype.card (Fin J → ZMod L) < Fintype.card (Fin (L ^ J + 1)) := by

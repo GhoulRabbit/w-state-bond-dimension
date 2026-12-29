@@ -24,7 +24,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 theorem specialize (H : Submodule ℂ V) (R : End ℂ V) (x : V)
     (h : ∀ᶠ t : ℂ in cofinite, ∃ z ∈ H, z + t • R z = x) : x ∈ H := by
   by_contra hx
-  obtain ⟨φ, hp, hk⟩ := H.exists_dual_map_eq_bot_of_nmem hx inferInstance
+  obtain ⟨φ, hp, hk⟩ := H.exists_dual_map_eq_bot_of_notMem hx inferInstance
   let π : End ℂ V := LinearMap.id - φ.smulRight ((φ x)⁻¹ • x)
   have hπ : π x = 0 := by
     change x - φ x • (φ x)⁻¹ • x = 0
@@ -35,8 +35,8 @@ theorem specialize (H : Submodule ℂ V) (R : End ℂ V) (x : V)
     change z - φ z • (φ x)⁻¹ • x = z
     rw [hm, zero_smul, sub_zero]
   let T : End ℂ V := -(π.comp R)
-  letI : Infinite ℂ := Infinite.of_injective (fun n : ℕ => (n : ℂ)) Nat.cast_injective
-  have hev := (T.finite_spectrum.image (fun v : ℂ => v⁻¹)).eventually_cofinite_nmem
+  let : Infinite ℂ := Infinite.of_injective (fun n : ℕ => (n : ℂ)) Nat.cast_injective
+  have hev := (T.finite_spectrum.image (fun v : ℂ => v⁻¹)).eventually_cofinite_notMem
   obtain ⟨t, ⟨z, hz, hz'⟩, ht, hne⟩ := (h.and (hev.and (eventually_cofinite_ne 0))).exists
   have hn : z ≠ 0 := by
     intro he

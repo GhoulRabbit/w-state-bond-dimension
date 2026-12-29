@@ -29,13 +29,13 @@ theorem lg_pow (j : ℕ) (v : E) : (p.l^j) ((p.g^j) v) = v := by
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [pow_succ,pow_succ',Module.End.mul_apply,Module.End.mul_apply,p.lg_apply,ih]
+    rw [pow_succ,pow_succ',mul_apply_eq_comp,mul_apply_eq_comp,p.lg_apply,ih]
 
 theorem lift_pow (j : ℕ) (v : E) : (A^j) (p.incl v) = p.incl ((p.g^j) v) := by
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [pow_succ',pow_succ',Module.End.mul_apply,Module.End.mul_apply,ih,p.intertwine]
+    rw [pow_succ',pow_succ',mul_apply_eq_comp,mul_apply_eq_comp,ih,p.intertwine]
 
 end Axis
 
@@ -57,7 +57,7 @@ def core (A : End ℂ V) : Axis A (eventual A) := by
       exact x.property
     obtain ⟨y,hy⟩ := h₁
     refine ⟨⟨(A^d) y,y,rfl⟩,Subtype.ext ?_⟩
-    rw [pow_succ',Module.End.mul_apply] at hy
+    rw [pow_succ',mul_apply_eq_comp] at hy
     exact hy
   let e := LinearEquiv.ofBijective g ⟨LinearMap.injective_iff_surjective.mpr hs,hs⟩
   refine ⟨E.subtype,g,e.symm.toLinearMap,?_,?_,fun _ => rfl⟩

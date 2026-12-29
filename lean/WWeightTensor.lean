@@ -49,7 +49,7 @@ theorem positive_prefix (h : exactTrace A B n) (b : List Bool) (U : Mat k R)
     have hc₁ : (b ++ [true]).count true = b.count true+1 := by simp
     rw [pending_cons,ih _ _ (by simp; omega) (by omega),
       ih _ _ (by simp; omega) (by omega),hc₀,hc₁,
-      if_neg (by omega : b.count true+1 ≠ 1),add_zero,List.sum_cons,
+      ite_eq_right (by omega : b.count true+1 ≠ 1),add_zero,List.sum_cons,
       Matrix.mul_assoc,jump_mul]
 
 theorem empty_prefix (h : exactTrace A B n) (hk : 0 < k) (b : List Bool)
@@ -65,7 +65,7 @@ theorem empty_prefix (h : exactTrace A B n) (hk : 0 < k) (b : List Bool)
     have hc₀ : (b ++ [false]).count true = 0 := by simp [hc]
     have hc₁ : (b ++ [true]).count true = 1 := by simp [hc]
     rw [pending_cons,jump_mul,ih _ _ (by simp; omega) hc₀,
-      positive_prefix h _ _ _ (by simp; omega) (by omega),if_pos hc₁,turn_trace hk,
+      positive_prefix h _ _ _ (by simp; omega) (by omega),ite_eq_left hc₁,turn_trace hk,
       List.sum_cons,Nat.add_assoc]
     split
     · rw [Nat.cast_add,add_div,add_comm]

@@ -81,7 +81,7 @@ private lemma subsums_pair (hb : 0 < b) {x y : ℕ} (hxy : x % b ≠ y % b)
     simp only [Finset.mem_insert, not_or]
     exact ⟨hne, hx0⟩
   unfold A at hcard
-  rw [Finset.card_insert_of_not_mem hn, Finset.card_insert_of_not_mem hy0] at hcard
+  rw [Finset.card_insert_of_notMem hn, Finset.card_insert_of_notMem hy0] at hcard
   omega
 
 private lemma subsums_multiplicity (hb : 0 < b) (hs : NoZero b s) :

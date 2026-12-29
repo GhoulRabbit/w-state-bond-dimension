@@ -1,5 +1,5 @@
 import WCycleUpper
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 noncomputable section
 open Module
@@ -11,7 +11,8 @@ theorem CycleMatrices.exactTrace.full {D n : ℕ}
   intro l hl
   rw [LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ (Fin D)),
     LinearMap.toMatrix_eq_toMatrix', CycleMatrices.matrix_word,
-    LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_toLin']
+    Matrix.toLin'_apply', Matrix.toLin'_apply',
+    Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin]
   exact h l hl
 
 /-- The two-dimensional endpoint uses a complex companion pair. -/

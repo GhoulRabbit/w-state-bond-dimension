@@ -4,7 +4,7 @@ import WOptBase
 Unused vertices beyond both the cycle and the return edge form a directed tail. -/
 noncomputable section
 namespace WState.Bounds
-open Cycle CycleMatrices
+open _root_.WState.Cycle CycleMatrices
 
 variable {n D p b q : ℕ}
 
@@ -28,7 +28,7 @@ private theorem unmarked_path (hp : 0 < p) (hpD : p ≤ D) (m : ℕ) (i : Fin D)
   refine ⟨j, ?_, hlo, hm, hend⟩
   intro t
   have hprod := matrix_word (vacuum hp hpD) (mark (hp.trans_le hpD)) l
-  simp only [product, l, List.map_replicate, Bool.false_eq_true, if_false,
+  simp only [product, l, List.map_replicate, Bool.false_eq_true, ite_false,
     List.prod_replicate] at hprod
   rw [adjacency, ← hprod, ← LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix_apply,
     Pi.basisFun_repr, he, Pi.basisFun_apply, Pi.single_apply]
@@ -47,7 +47,7 @@ private theorem no_vacuum (hp : 2 ≤ p) (hpD : p ≤ D) (hn : Nat.Coprime n p) 
     have hg := hn.gcd_eq_one
     rw [Nat.gcd_eq_right (Nat.modEq_zero_iff_dvd.mp hz)] at hg
     omega
-  rw [Matrix.diag_apply, he, if_neg hij]
+  rw [Matrix.diag_apply, he, ite_eq_right hij]
 
 
 private def MarkedLength (b p m : ℕ) : Prop :=
@@ -114,12 +114,12 @@ theorem Coin.binary_matrices (h : Coin n D) (R : Type*) [Semiring R] :
       have hj0 : j.val = 0 :=
         (Nat.ModEq.add_left_cancel' (n - 1) (hm.trans hz'.symm)).eq_of_lt_of_lt hjp hp'
       have hze : z = j := Fin.ext (hz.trans hj0.symm)
-      rw [one_mul, hj, if_pos hze]
+      rw [one_mul, hj, ite_eq_left hze]
     · intro m _ hh
       obtain ⟨j,hj,hlo,hm,_⟩ := unmarked_path hp' hpD m v
       have hjz : z = j := by
         by_contra hne
-        rw [one_mul, hj, if_neg hne] at hh
+        rw [one_mul, hj, ite_eq_right hne] at hh
         exact hh rfl
       rw [← hjz, hz, add_zero] at hlo hm
       refine ⟨1, le_rfl, by rw [one_mul]; omega, ?_⟩

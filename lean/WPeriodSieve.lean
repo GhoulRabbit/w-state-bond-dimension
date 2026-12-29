@@ -50,7 +50,7 @@ private theorem sift_insert (S : Finset ℕ) {p : ℕ} (hp : p.Prime) (hps : p �
         rw [← Nat.div_mul_cancel hd]
         exact dvd_mul_of_dvd_left hqn _
   rw [hm, ← he]
-  exact filter_card_add_filter_neg_card_eq_card (fun n => p ∣ n)
+  exact card_filter_add_card_filter_not (fun n => p ∣ n)
 
 private theorem div_error (m p : ℕ) (hp : 0 < p) :
     (↑(m / p) : ℝ) ≤ m / (p : ℝ) ∧ m / (p : ℝ) ≤ ↑(m / p) + 1 := by
@@ -79,7 +79,7 @@ private theorem sift_bound (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) :
     have hlo : ρ / p ≤ ρ / 2 := by
       exact div_le_div_of_nonneg_left hρ (by norm_num) hp2
     have hhi : (0 : ℝ) ≤ ρ / p := div_nonneg hρ hp0.le
-    rw [card_insert_of_not_mem hps, pow_succ]
+    rw [card_insert_of_notMem hps, pow_succ]
     refine ⟨ρ - ρ / p, by linarith, by linarith, ?_, ?_⟩
     · linarith [mul_le_mul_of_nonneg_right hlo (show (0 : ℝ) ≤ 2 ^ S.card by positivity)]
     intro x y hxy
@@ -146,16 +146,16 @@ theorem sieve_power_bound {δ : ℝ} (hδ : 0 < δ) :
     calc
       (4 : ℝ) ^ B.card = ∏ _p ∈ B, (4 : ℝ) := by simp
       _ ≤ ∏ p ∈ B, (p : ℝ) ^ δ :=
-        prod_le_prod (fun _ _ => by norm_num)
+        prod_le_prod₀ (fun _ _ => by norm_num)
           (fun p hp => hK p (le_of_not_gt (mem_filter.mp hp).2))
       _ = (∏ p ∈ B, (p : ℝ)) ^ δ :=
-        Real.finset_prod_rpow B (fun p => (p : ℝ)) (fun p _ => Nat.cast_nonneg p) _
+        Real.finsetProd_rpow B (fun p => (p : ℝ)) (fun p _ => Nat.cast_nonneg p) _
       _ ≤ (n : ℝ) ^ δ := by
         apply Real.rpow_le_rpow (by positivity) _ hδ.le
         simpa only [Nat.cast_prod] using
           (Nat.cast_le (α := ℝ)).mpr (Nat.le_of_dvd hn hd)
   have he : A.card + B.card = n.primeFactors.card :=
-    filter_card_add_filter_neg_card_eq_card (fun p => p < K)
+    card_filter_add_card_filter_not (fun p => p < K)
   rw [← he, pow_add]
   exact mul_le_mul (pow_le_pow_right₀ (by norm_num) hA) hB (by positivity) (by positivity)
 

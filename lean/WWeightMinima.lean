@@ -1,6 +1,6 @@
 import WWeightBinary
 import WWeightLower
-import Mathlib.Data.Nat.Lattice
+import Mathlib.Order.Lattice.Nat
 
 /-! The four minima over actual square matrices. Nonempty witness
 sets are verified at each length, including n=2. -/

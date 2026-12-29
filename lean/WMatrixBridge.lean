@@ -14,7 +14,7 @@ abbrev asEnd : Mat D ≃ₐ[ℂ] (End ℂ (Space D)) := Matrix.toLinAlgEquiv'
 theorem trace_asEnd (A : Mat D) : LinearMap.trace ℂ (Space D) (asEnd A) = A.trace := by
   rw [LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ (Fin D)),
     LinearMap.toMatrix_eq_toMatrix']
-  exact congrArg Matrix.trace (LinearMap.toMatrix'_toLin' A)
+  exact congrArg Matrix.trace (Matrix.toMatrix'_mulVecLin A)
 
 theorem dimension (D : ℕ) : finrank ℂ (Space D) = D := by simp [Space]
 
@@ -95,7 +95,7 @@ theorem asEnd_product (A B : Mat D) (l : List Bool) :
   | nil => simp [product]
   | cons b l ih =>
     cases b <;> simp only [product,List.map_cons,List.prod_cons,Bool.false_eq_true,
-      if_true,if_false,map_mul,word_false,word_true] at ih ⊢ <;> rw [ih]
+      ite_true,ite_false,map_mul,word_false,word_true] at ih ⊢ <;> rw [ih]
 
 theorem represents_iff : represents A B n ↔ Represents (asEnd A) (asEnd B) n := by
   unfold represents Represents

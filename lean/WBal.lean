@@ -4,7 +4,7 @@ import WBalMatrix
 is retained explicitly, so the result also applies to reducible families. -/
 noncomputable section
 namespace WState
-open Balanced
+open _root_.WState.Balanced
 open scoped Matrix
 
 variable {d : ℕ} {ι : Type*}

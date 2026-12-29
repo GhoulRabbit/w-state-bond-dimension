@@ -57,7 +57,7 @@ def hsDeriv (Q : Mat) : End ℂ HS := (flatten d).conj (deriv Q)
 theorem hsDeriv_apply (Q X : Mat) :
     hsDeriv Q (flatten d X) = flatten d (deriv Q X) := by
   simp only [hsDeriv, LinearEquiv.conj_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
 
 theorem hsDeriv_adj (Q : Mat) (x y : HS) :
     ⟪hsDeriv Q x, y⟫_ℂ = ⟪x, hsDeriv Qᴴ y⟫_ℂ := by

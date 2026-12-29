@@ -42,7 +42,7 @@ theorem eight_family (f : ℂ) (hf : 4 * f ^ 2 + 8 * f + 1 = 0) :
   · change f⁻¹ * (companion4 f 0 0 1 ^ 7) 2 0 = 1
     rw [h7.2.2.1, inv_mul_cancel₀ hn]
   · intro m hm hh
-    interval_cases m <;> simp [h0.2.2.1, h1.2.2.1, h2.2.2.1, h3.2.2.1,
+    interval_cases m <;> simp [h1.2.2.1, h2.2.2.1, h3.2.2.1,
       h4.2.2.1,h5.2.2.1] at hh ⊢
   · intro j k hj hk hsum
     omega
@@ -94,7 +94,7 @@ theorem nine :
     rw [h8.2.2.2]
     norm_num
   · intro m hm hh
-    interval_cases m <;> simp [h0.2.2.2, h1.2.2.2, h2.2.2.2, h3.2.2.2,
+    interval_cases m <;> simp [h1.2.2.2, h2.2.2.2, h3.2.2.2,
       h4.2.2.2] at hh ⊢
   · intro j k hj hk hsum
     omega

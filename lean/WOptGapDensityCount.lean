@@ -73,7 +73,7 @@ theorem small_error_mem {n D N : ℕ} {s : ℝ} (hn : 1 ≤ n) (hnN : n ≤ N)
   have hU : (n : ℝ) ^ s + 2 ≤ width N s := by
     unfold width
     push_cast
-    exact add_le_add_right ((Real.rpow_le_rpow (Nat.cast_nonneg n)
+    exact add_le_add_left ((Real.rpow_le_rpow (Nat.cast_nonneg n)
       (Nat.cast_le.mpr hnN) hs).trans (Nat.le_ceil _)) _
   exact encode (Nat.sqrt_le_sqrt hnN) hqb he (hx.trans hU) (by linarith) hj
 

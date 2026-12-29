@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 noncomputable section
@@ -12,7 +12,7 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
 def energy (P : κ → Matrix ι ι ℂ) : ℝ := ∑ a, ‖P a‖ ^ 2
 
 theorem energy_continuous : Continuous (energy (κ := κ) (ι := ι)) :=
-  continuous_finset_sum _ fun a _ => (continuous_apply a).norm.pow 2
+  continuous_finsetSum _ fun a _ => (continuous_apply a).norm.pow 2
 
 /-- The normalization keeps nonzero intertwiners away from the origin. -/
 def admissible (P : κ → Matrix ι ι ℂ) :
@@ -21,7 +21,7 @@ def admissible (P : κ → Matrix ι ι ℂ) :
 
 theorem admissible_closed (P : κ → Matrix ι ι ℂ) : IsClosed (admissible P) := by
   unfold admissible
-  simp only [Set.setOf_and, Set.setOf_forall]
+  simp only [Set.ofPred_and, Set.ofPred_forall]
   exact (isClosed_eq continuous_snd.norm continuous_const).inter
     ((isClosed_le (energy_continuous.comp continuous_fst) continuous_const).inter
       (isClosed_iInter fun a => isClosed_eq
@@ -58,7 +58,8 @@ theorem unit_of_intertwiner (P Q : κ → Matrix ι ι ℂ) (S : Matrix ι ι �
   have hk : ∀ a x, x ∈ LinearMap.ker (toLin' S) →
       (P a).mulVec x ∈ LinearMap.ker (toLin' S) := by
     intro a x hx
-    simp only [LinearMap.mem_ker, toLin'_apply] at hx ⊢
+    change S *ᵥ x = 0 at hx
+    change S *ᵥ (P a *ᵥ x) = 0
     rw [mulVec_mulVec, ← hi a, ← mulVec_mulVec, hx, mulVec_zero]
   rcases hirr _ hk with hb | ht
   · exact mulVec_injective_iff_isUnit.mp (LinearMap.ker_eq_bot.mp hb)

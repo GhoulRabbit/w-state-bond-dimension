@@ -59,12 +59,12 @@ theorem generic_independent {ι : Type*} [Fintype ι]
   have hev (i j : ι) : l (u a i) j = if i = j then 1 else 0 := by
     have hri : r (u a i) = b i := by
       have hi := LinearMap.congr_fun hr (b i)
-      have hbi : U.subtype (b i) = u a i := Basis.span_apply ha i
+      have hbi : U.subtype (b i) = u a i := congrArg (fun w : U => (w : V)) (Basis.span_apply ha i)
       rw [LinearMap.comp_apply, hbi] at hi
       exact hi
     change (b.coord j) (r (u a i)) = _
     rw [hri, Basis.coord_apply, Basis.repr_self]
-    simp [Finsupp.single_apply]
+    simp [Finsupp.single_apply, eq_comm]
   choose p hp using fun (i j : ι) => (h i).eval ((LinearMap.proj j).comp l)
   let M : Matrix ι ι ℂ[X] := Matrix.of p
   let N (t : ℂ) : Matrix ι ι ℂ := Matrix.of fun i j => l (u t i) j
@@ -84,7 +84,7 @@ theorem generic_independent {ι : Type*} [Fintype ι]
     rw [h0, eval_zero, h1, Matrix.det_one] at hd
     exact zero_ne_one hd
   have hp' : ∀ᶠ t in cofinite, Polynomial.eval t M.det ≠ 0 :=
-    eventually_cofinite.mpr (by simpa only [not_ne_iff] using finite_setOf_isRoot hdet)
+    eventually_cofinite.mpr (by simpa only [not_ne_iff] using! Polynomial.finite_setOfPred_isRoot hdet)
   filter_upwards [hp'] with t ht
   rw [deteq] at ht
   exact LinearIndependent.of_comp l (Matrix.linearIndependent_rows_of_det_ne_zero ht)

@@ -48,7 +48,7 @@ theorem step_zero (H : Matrix ι ι ℂ) : step H 0 = 1 := by
   rw [step, zero_smul, add_zero]
 
 theorem step_deriv (H : Matrix ι ι ℂ) : HasDerivAt (step H) H 0 := by
-  simpa only [one_smul, step] using
+  simpa only [one_smul, step] using!
     (((hasDerivAt_id' (0 : ℝ)).smul_const H).const_add (1 : Matrix ι ι ℂ))
 
 theorem inverse_step_deriv (H : Matrix ι ι ℂ) :
@@ -58,7 +58,7 @@ theorem inverse_step_deriv (H : Matrix ι ι ℂ) :
     rw [step_zero]
     exact hasFDerivAt_ringInverse (𝕜 := ℝ) (1 : (Matrix ι ι ℂ)ˣ)
   have hd := inv.comp_hasDerivAt 0 (step_deriv H)
-  rw [ContinuousLinearMap.neg_apply, ContinuousLinearMap.mulLeftRight_apply, one_mul, mul_one] at hd
+  rw [neg_apply, ContinuousLinearMap.mulLeftRight_apply, one_mul, mul_one] at hd
   exact hd
 
 def deform (H A : Matrix ι ι ℂ) (t : ℝ) := step H t * A * Ring.inverse (step H t)
@@ -91,7 +91,7 @@ theorem variation_deriv (Q : κ → Matrix ι ι ℂ) (H : Matrix ι ι ℂ) :
     HasDerivAt (variation Q H) (2 * (H * moment Q).trace.re) 0 := by
   unfold variation energy moment
   rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum, Finset.mul_sum]
-  exact HasDerivAt.sum (fun a _ => one_variation H (Q a))
+  exact HasDerivAt.fun_sum (fun a _ => one_variation H (Q a))
 
 end Balance
 end WState

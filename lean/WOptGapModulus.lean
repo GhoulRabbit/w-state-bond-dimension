@@ -17,7 +17,7 @@ coefficient covers every prime without requiring a prime counting theorem. -/
 private theorem prime_cover (N : ℕ) :
     ∃ P : ℕ, 1 ≤ P ∧ P ≤ 2 ^ (3 * N) ∧ ∀ p : ℕ, p.Prime → p ≤ N → p ∣ P := by
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     by_cases hN : N ≤ 1
     · refine ⟨1,le_rfl, Nat.one_le_pow _ _ (by decide), ?_⟩
       intro p hp hpN
@@ -28,7 +28,7 @@ private theorem prime_cover (N : ℕ) :
     obtain ⟨X,hX,hXu,hpX⟩ := ih m hm
     refine ⟨X * N.choose m, Nat.mul_pos hX (Nat.choose_pos hm.le), ?_, ?_⟩
     · have hpow : 3 * m + N ≤ 3 * N := by unfold m; omega
-      refine (Nat.mul_le_mul hXu (Nat.choose_le_two_pow N m (by omega)).le).trans ?_
+      refine (Nat.mul_le_mul hXu (Nat.choose_le_two_pow N m)).trans ?_
       rw [← pow_add]
       exact Nat.pow_le_pow_right (by decide) hpow
     · intro p hp hpN

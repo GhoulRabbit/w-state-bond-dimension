@@ -75,7 +75,7 @@ theorem Tour.one_mark (p : Tour A B R n k) (hA : NN A) (hB : NN B)
   have h := (pos_trace_iff (product_nn hA hB l)).mpr ⟨x,hp⟩
   rw [ht l (hl.trans hn), hc] at h
   by_contra hk
-  rw [if_neg hk] at h
+  rw [ite_eq_right hk] at h
   exact lt_irrefl _ h
 
 theorem unmarked_of_entry (hA : NN A) (hB : NN B)
@@ -88,7 +88,7 @@ theorem unmarked_of_entry (hA : NN A) (hB : NN B)
     by_cases he : x = z
     · subst z
       exact ⟨[], .nil _, rfl⟩
-    · rw [if_neg he] at h
+    · rw [ite_eq_right he] at h
       exact (lt_irrefl _ h).elim
   | succ n ih =>
     rw [List.replicate_succ] at h
@@ -105,7 +105,7 @@ theorem marked_return (hn : 2 ≤ n) (hA : NN A) (hB : NN B) (ht : exactTrace A 
   have hl : l.length + 1 = n := by simp only [l, List.length_replicate]; omega
   have hc : (true :: l).count true = 1 := by simp [l, List.count_replicate]
   have hp : 0 < (product A B (true :: l)).trace := by
-    rw [ht (true :: l) hl, if_pos hc]
+    rw [ht (true :: l) hl, ite_eq_left hc]
     exact zero_lt_one
   obtain ⟨x, hx⟩ := (pos_trace_iff (product_nn hA hB (true :: l))).mp hp
   obtain ⟨y, h₁, h₂⟩ := (pos_mul_iff hB (product_nn hA hB l) (x := x) (z := x)).mp hx

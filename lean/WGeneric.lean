@@ -41,7 +41,7 @@ theorem generic_escape {X : ℂ → E} (hx : Param X) {a : ℂ} (ha : IsUnit (X 
     intro v w hvw
     exact Subtype.ext (ha.mul_left_inj.mp hvw)
   have hi : LinearIndependent ℂ (u a) := by
-    refine linearIndependent_fin_cons.mpr ⟨b.linearIndependent.map' (F a)
+    refine linearIndependent_finCons.mpr ⟨b.linearIndependent.map' (F a)
         (LinearMap.ker_eq_bot.mpr hinj), ?_⟩
     rw [hs]
     rintro ⟨Z,hZ⟩
@@ -49,7 +49,7 @@ theorem generic_escape {X : ℂ → E} (hx : Param X) {a : ℂ} (ha : IsUnit (X 
   have hp := generic_independent u hu (a:=a) hi
   filter_upwards [hp] with t ht
   have hc : X t * Y ∉ Submodule.span ℂ (Set.range (F t ∘ b)) :=
-    (linearIndependent_fin_cons.mp ht).2
+    (linearIndependent_finCons.mp ht).2
   rw [hs] at hc
   exact ⟨Y,hY,fun Z hZ h => hc ⟨⟨Z,hZ⟩,h⟩⟩
 
@@ -59,7 +59,7 @@ theorem pencil_bound {X : ℂ → E} (hx : Param X) (hu : IsUnit (X 0))
     (hl : ∀ t j, ∀ Z ∈ W j, X t * Z ∈ W (j+1))
     (hw : ∀ j, 1 ≤ j → j < n → ∃ t, IsUnit (X t) ∧ escapes (X t) (W j)) :
     n ≤ finrank ℂ V * (finrank ℂ V - 1) + 1 := by
-  letI : Infinite ℂ := Infinite.of_injective (fun k : ℕ => (k : ℂ)) Nat.cast_injective
+  let : Infinite ℂ := Infinite.of_injective (fun k : ℕ => (k : ℂ)) Nat.cast_injective
   have hev : ∀ᶠ t in cofinite, ∀ i : Fin n, 1 ≤ i.val → escapes (X t) (W i.val) := by
     refine eventually_all.mpr ?_
     intro i

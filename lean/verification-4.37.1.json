@@ -1,0 +1,1208 @@
+{
+  "auditImports": [
+    "Verify112.lean"
+  ],
+  "axiomChanges": {},
+  "axioms": {
+    "WState.Bounds.Gap.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.arithmetic_coin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.asymptotic_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.coin_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.complex_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.cycle_swap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.d_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.dense_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.density_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.density_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.dimension_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.eventually_binary_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.eventually_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.finite_search": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.frequent_log_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.leading_constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.no_uniform_quarter_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.nonnegative_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.small_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Bounds.walk_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Matrices.isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Matrices.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Matrices.singular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Matrices.strong_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Periodic.endpoint_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Periodic.not_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Represents.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Represents.orbit_irreducible_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Represents.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.binary_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.dicke": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.dicke_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.dicke_minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.dicke_theta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.finite_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.fixed_theta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.length_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.length_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.one_minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.uniform_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.variable_theta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.Weight.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.comm_kernel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.common_escape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.endpoint_zero_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.eventually_binary_matrices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.eventually_zero_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.exists_balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.irreducible_functionals_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.linearize_orbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.pencil_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.several_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WState.several_escape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "WZeroSumBase.lean",
+      "sha256": "9ddff283f82bd324b6775e832548fb895d74c53a810b7bc89da35f05084e49ab",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "WBalCore.lean",
+      "sha256": "b2008eaa786753c2b6e116bc1634574b094dee904d85d1882682157ac07c7c8e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "WBase.lean",
+      "sha256": "d75c80a6889c36bf489c7389ba0bc50888e1b8ee202e733241d70ac1d4555438",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "WMinCompact.lean",
+      "sha256": "a1095cb38c4868d21774986c1156ed40d8723b8cf5f68f6c559b25538fac7a56",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "WPeriodSieve.lean",
+      "sha256": "b80b0973e47811275e79df15fccf4c965b99da249893e08a6406a7c8afab3783",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WZeroSumBase.lean"
+      ],
+      "path": "WZeroSum.lean",
+      "sha256": "8d08cc2b9a941c14308b55aba6bd30a220de60b30975682d20ee18ff1da7a061",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBalCore.lean"
+      ],
+      "path": "WBalMatrix.lean",
+      "sha256": "476412944ebd3581d38e7f7a1b6bfe24f3a28088c77581092e3e51a075601b0d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WComm.lean",
+      "sha256": "6eaadb5eae137c185fd0e1566313a3a63a2f0adaa4aaea4b1e75ec6c5b8c0136",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WCycle.lean",
+      "sha256": "bf45d00642188d2e2e97d5b9820adcd3d95b3f5c898fb679523434ba73fd70bf",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WOrbit.lean",
+      "sha256": "261f95e6056172400adf38c51d0544d24d0c892dc172a05a89a689aa0b920377",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WPolynomial.lean",
+      "sha256": "83e402f8887a93ebb2d1b002f0978f30cdaebaac34a14fc7630c5e00b7541f23",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WRange.lean",
+      "sha256": "e3348f9cd1e3e624997222a882e055b8c91bba847a6f1219154543effe6183e3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBase.lean"
+      ],
+      "path": "WWords.lean",
+      "sha256": "ff0a38fb0b93337b2b5db789eff996e54e0a7b857c9b7de617dbd64acd119a07",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WMinCompact.lean"
+      ],
+      "path": "WMinDeriv.lean",
+      "sha256": "0e1c61e2330e6991713d09fb75a40afb4f277aa3c48c1dc4725ee57566945f2c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WPeriodSieve.lean"
+      ],
+      "path": "WPeriod.lean",
+      "sha256": "4523ce6a139d9a9cf46b5680416007b11ea0cd34cef155b8c7094ee0af3fd9f2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WZeroSum.lean"
+      ],
+      "path": "WZeroEstimate.lean",
+      "sha256": "0119926a567e77be2d0e91d66024e90fca31d92ec5c811047c627f03e2a93ed4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBalMatrix.lean"
+      ],
+      "path": "WBal.lean",
+      "sha256": "9059022dfba88be1879eedf4bd050c685e2523dca230608d5630d32258471bbe",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOrbit.lean"
+      ],
+      "path": "WLinearize.lean",
+      "sha256": "0a0cf781373382594caabfa4337f5f41090e82ce62f9da5f112021c46343299f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WComm.lean",
+        "WPolynomial.lean"
+      ],
+      "path": "WCentral.lean",
+      "sha256": "c9a4ea32e141203f7bb0a32d589c8c8012c1bee390b4dbf5447a236ad0f31751",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WRange.lean"
+      ],
+      "path": "WAxis.lean",
+      "sha256": "a5525d98d6fee6a65b53a6d6b08dec6ad8b8e5d32a384c6f58971f271612e926",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WRange.lean"
+      ],
+      "path": "WStabilizer.lean",
+      "sha256": "ccd4ba59a41c7713d5cdb6057fe1f7f3efca07f711eee6d32d1437f14911c4ff",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WRange.lean"
+      ],
+      "path": "WTrace.lean",
+      "sha256": "efa6c97833510e5190b9c797639c51d4274ddf6dfbca12d6206af8a4f6bc879e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWords.lean"
+      ],
+      "path": "WMarkedBool.lean",
+      "sha256": "a2569b2a8e824fede5567080591c6a14ebb71361a97026ac3240f26379988388",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WMinDeriv.lean"
+      ],
+      "path": "WMin.lean",
+      "sha256": "06e819608b1d481662a8c09fbd4b2d7a0da0c9d82076ba325df14ec4c65db088",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycle.lean",
+        "WPeriod.lean"
+      ],
+      "path": "WCycleUpper.lean",
+      "sha256": "8d8631e13ed27fe943e4731313c8236a7b9530977002a635f9db9989acd3bf0e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCentral.lean"
+      ],
+      "path": "WGeneric.lean",
+      "sha256": "98abfcc0bc606ad5812b4287356bca6921f6e7577b1772347519a2616234b707",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAxis.lean",
+        "WWords.lean"
+      ],
+      "path": "WNormalize.lean",
+      "sha256": "1f912b22e8355b5902ffc1cb742a907d0a8bcdb32817e847933d6cbd9413534e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WBal.lean",
+        "WMin.lean"
+      ],
+      "path": "WSchur.lean",
+      "sha256": "ee64ed98130570571f5947b04e9a41233d4ad8a5c3769d6acacb3fd857404a30",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleUpper.lean"
+      ],
+      "path": "WCycleEndpoint.lean",
+      "sha256": "69d7fb9c66b37bb654d53a10d0e334949b37b831ab6cec340cda007b23f0704a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WNormalize.lean"
+      ],
+      "path": "WAction.lean",
+      "sha256": "e81cf0a7387b27817fa3e5b46a951b0456502759ed7842cecfca3ab118272cc0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WSchur.lean"
+      ],
+      "path": "WSchurEnd.lean",
+      "sha256": "0b02dd790511e751926bcf51ea5cd081f6296c8f2ec10e1c946c4b436f65613c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleEndpoint.lean"
+      ],
+      "path": "WCycleGaps.lean",
+      "sha256": "b200f6546c065b3db55cb26f5e2c92c4ba0935ef4ae77f52b283431c07927d2c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAction.lean",
+        "WTrace.lean"
+      ],
+      "path": "WIsolation.lean",
+      "sha256": "23433d81955a1fb4f948a38f991e4b1013e33900b7e955b640bad0ab12f311c0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleGaps.lean"
+      ],
+      "path": "WCycleFour.lean",
+      "sha256": "89a887f9bd08bdbcf4ee1d1b97adbddd6b49656da99270d9ab49c498233b3196",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WIsolation.lean",
+        "WMarkedBool.lean"
+      ],
+      "path": "WSingular.lean",
+      "sha256": "64a47420ee6fa848e57bad580fa1db51900626f6301c2457ce45e7e28a2e404a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleFour.lean"
+      ],
+      "path": "WCycleEightNine.lean",
+      "sha256": "650c6c100f9e979c0cc3ecd553a0b7d51c8bd1c3587890bfba287527cce356b0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WSingular.lean"
+      ],
+      "path": "WDimension.lean",
+      "sha256": "f009d329454bc258c59ec154a4d5423e8762fcd231d6869df8075f6f1331cec3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WSingular.lean"
+      ],
+      "path": "WMatrixBridge.lean",
+      "sha256": "663b5d5d4e67d4a1fb16f6b3f6c41e5f4240944f011f1467da689eb21f45ed0c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleEightNine.lean"
+      ],
+      "path": "WCycleSmall.lean",
+      "sha256": "d8a462d673ddc787d36368ab7731e3e46a8d1576da2a772513e139d0b9030f1a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WDimension.lean",
+        "WGeneric.lean"
+      ],
+      "path": "WCommon.lean",
+      "sha256": "4f5dbe28bd2297f1f7e0a3f117d676e6a7300ec2564588a24ad302d569d8914b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WDimension.lean",
+        "WOrbit.lean",
+        "WStabilizer.lean"
+      ],
+      "path": "WIrr.lean",
+      "sha256": "df42563b03103f90d86223b0fee08c996c2f13c878354db120c9bfeaccf75cfd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WDimension.lean",
+        "WGeneric.lean"
+      ],
+      "path": "WPencilTrace.lean",
+      "sha256": "7ffcbf7ed2004fa89e5da1e96586e6c3f0f351072ef6b955f3aaa57f047578df",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WMatrixBridge.lean"
+      ],
+      "path": "WStrongInterface.lean",
+      "sha256": "3f68d333bc42516bf0f21eed60ccb43f14820bd72d8ca6ca5b52cb6d29e06231",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleUpper.lean",
+        "WMatrixBridge.lean"
+      ],
+      "path": "WWeightBase.lean",
+      "sha256": "cde59bb885b1b8af40121f92a63308ceeb4b30132c56d59cd7116a0261c16203",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleSmall.lean"
+      ],
+      "path": "WCycleBounds.lean",
+      "sha256": "cbd972c660943ff98f8493a43ab9a8c47ac84bb8d6d465e28cad0cf9ae81a1b4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WIrr.lean",
+        "WLinearize.lean",
+        "WPencilTrace.lean",
+        "WSchurEnd.lean"
+      ],
+      "path": "WSeveral.lean",
+      "sha256": "6a933ba1d387a0a045a0619afe0f32f6a593ef9d37b76952d23fa8a9d0750556",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WIrr.lean",
+        "WLinearize.lean",
+        "WPencilTrace.lean",
+        "WSchurEnd.lean"
+      ],
+      "path": "WSharp.lean",
+      "sha256": "b323fc326ac09eabcada2412ea5d5c5403d712ede0fac05be1386a30d87215d8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WPencilTrace.lean",
+        "WStrongInterface.lean"
+      ],
+      "path": "WTestExtension.lean",
+      "sha256": "bee417380183bb052258beb68cb37c79ea1ac46e4068a747c49deeff50688203",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightBase.lean"
+      ],
+      "path": "WWeightLower.lean",
+      "sha256": "77f64dde4893c21a1f7a8872f9910a54ae123d916a99d5de2d94ecac186d78b9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightBase.lean"
+      ],
+      "path": "WWeightShift.lean",
+      "sha256": "a4232d01de45b7e29bc5484f8413ff9554874fbc8f2c1eed46b0063d5bbb5149",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleBounds.lean"
+      ],
+      "path": "WAttach.lean",
+      "sha256": "bc17947fa23596129db0dd7e9ec93eb6c85c52a5ab6691b0636bff23663402c4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleBounds.lean"
+      ],
+      "path": "WOptBase.lean",
+      "sha256": "5eb2861c9383fa4961877050ef378872a172821946d369957aa276f5b3114522",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleEndpoint.lean",
+        "WSharp.lean"
+      ],
+      "path": "WCycleSecant.lean",
+      "sha256": "b391bce21b70e894353f3e73b2f0901600be2f2a5387306a005b84dcfa54ed27",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleBounds.lean",
+        "WMatrixBridge.lean",
+        "WSharp.lean"
+      ],
+      "path": "WMain.lean",
+      "sha256": "97ae583a6b11ebcb26c765f7d840f96bfe0d358783aa53186e1fdb12f25faa72",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightShift.lean"
+      ],
+      "path": "WWeightTensor.lean",
+      "sha256": "6fffbe15739a1ca76e333558e6276cb5ed6838c8b29b6bfae5ae4322b73544d1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAttach.lean",
+        "WZeroSumBase.lean"
+      ],
+      "path": "WAttachFacts.lean",
+      "sha256": "93cbe085905bc00b53628858b0a26b8ab4cf93677114030a2a3a7919c2daa808",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAttach.lean"
+      ],
+      "path": "WWalkSplice.lean",
+      "sha256": "ee2ba74a280e9a009781127467e984d8f5dcbc26f1fac3d836fc75a64302a9ea",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptBase.lean"
+      ],
+      "path": "WOptGapDirichlet.lean",
+      "sha256": "04add36315a4139569cf03e57fc05ac1c4510304e1fbc8827ed1785f947395e6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptBase.lean"
+      ],
+      "path": "WOptGapModulus.lean",
+      "sha256": "13057c914e2dec697f4285c12026d45e6c80a84e4b2e403858783fc07b3bafeb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptBase.lean"
+      ],
+      "path": "WOptGapSquare.lean",
+      "sha256": "83bce0267fc2bce881c857b731a8c4c064ab2c9903adc7a3fb2e39bbf96a1609",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptBase.lean"
+      ],
+      "path": "WOptPath.lean",
+      "sha256": "72c51a4fb46d8f3a772083461a7b5c89ee7dc8cee51b14eeb799b5e10b54eb48",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptBase.lean",
+        "WZeroEstimate.lean"
+      ],
+      "path": "WZeroClass.lean",
+      "sha256": "f8f60a41a36b44b362ade91d2114d247953f250a97cfbf0db94e97113890d278",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightTensor.lean"
+      ],
+      "path": "WWeightUpper.lean",
+      "sha256": "2d3eda0dc961e3e5f1a7df023d731ed335181708e6d65ebc311550896049c7d9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAttachFacts.lean"
+      ],
+      "path": "WPrune.lean",
+      "sha256": "95f612c2eddffb7449a90e54e3dbd70bc9d85f3338cc36f5c77e5775af911cc6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWalkSplice.lean"
+      ],
+      "path": "WWalkReduce.lean",
+      "sha256": "f12e8c4e35147004ee496ad584b35a31013dec9e024bf792f7632169f0fafa32",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWalkSplice.lean"
+      ],
+      "path": "WWalkTrace.lean",
+      "sha256": "9cc048170e471d063a6b9c2c249f52be58d1450bdfb6002b3a9e44e24eb6d995",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapSquare.lean"
+      ],
+      "path": "WOptGapDensityBox.lean",
+      "sha256": "ad33cd86d2d7be38ba51128a05e045dba9e2dd1cf0a872d20ba79f5aa455ba31",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapSquare.lean"
+      ],
+      "path": "WOptGapRoot.lean",
+      "sha256": "92fcbfa0af4b82fa80f87a38e9954ef7a20d9a716bb409296f8ec089be2e1313",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapSquare.lean"
+      ],
+      "path": "WOptGapSizes.lean",
+      "sha256": "f5868be7bf762d1d07bd38009205690288fcf81e8fab151e0f846991a466ec49",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptPath.lean"
+      ],
+      "path": "WOptCost.lean",
+      "sha256": "dfe8824346c77e327dfc45dc4ff1f4ce3802ddafc14ea46866684db51b26d472",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightUpper.lean"
+      ],
+      "path": "WWeightBinary.lean",
+      "sha256": "b75de1ccb3f8dfceed964a5d24373a2d16563b541333e79702e88b628d0ca824",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightUpper.lean"
+      ],
+      "path": "WWeightShape.lean",
+      "sha256": "867b70f0e44f0610a587c3ff720181a62dc15ead371e352f1d883677ddb3cd30",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWalkReduce.lean",
+        "WWalkTrace.lean"
+      ],
+      "path": "WWalk.lean",
+      "sha256": "69fcfab2f143c36b41559ce6b0756c9e4e554ac8f3d1169302ec65fc591d5816",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapDensityBox.lean"
+      ],
+      "path": "WOptGapDensityCount.lean",
+      "sha256": "9008ecdc52e2f7f5d4bd937a51d97c4079bf68413afcfe8d2bf7fe49acdc7190",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapDirichlet.lean",
+        "WOptGapModulus.lean",
+        "WOptGapRoot.lean"
+      ],
+      "path": "WOptGapExclude.lean",
+      "sha256": "0f91a5e7ff28fb9c9f8de42d7fc61594276003b59361085e610dd47e41eaa754",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptCost.lean",
+        "WSharp.lean"
+      ],
+      "path": "WOptFormula.lean",
+      "sha256": "37343f6e839d5a9a87dfaf4a38b69059c7894d4ce12236ad8b1c4d911919bd24",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightBinary.lean",
+        "WWeightLower.lean"
+      ],
+      "path": "WWeightMinima.lean",
+      "sha256": "e18043b381d37eb64b39a349696a4bfcd25a5898a2e2fa7be43014ee9dfb120f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WAttachFacts.lean",
+        "WWalk.lean"
+      ],
+      "path": "WSwapCore.lean",
+      "sha256": "26e0f4ae6aae1f6fea97df24c6f949e834d9373d4142e1428738d7091476a37d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptGapDensityCount.lean"
+      ],
+      "path": "WOptGapDensityRate.lean",
+      "sha256": "fe047e7522d6a87429e36152a34749e6ffa630f9661d94831d0696cbeca805f7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptCost.lean",
+        "WOptGapExclude.lean",
+        "WOptGapSizes.lean"
+      ],
+      "path": "WOptGapWitness.lean",
+      "sha256": "b4c762f47375239385c8151611007460b55e2a2a16514f7b032edbf5db9d7d28",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WStrongInterface.lean",
+        "WWeightMinima.lean"
+      ],
+      "path": "WWeightStrong.lean",
+      "sha256": "dfb606f453b76464c8fa6073f42836cb1c66cf5704e2c61d947e074e2f680ac6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightMinima.lean"
+      ],
+      "path": "WWeightTheorem.lean",
+      "sha256": "b901144899d72f058b45693a77942dab8f1b692306c66b29ec888ef1b30bac57",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WSwapCore.lean"
+      ],
+      "path": "WSwap.lean",
+      "sha256": "5a6c517acda87d348c57d4f7b7eda19741464dabcd04dd8b700795202a463ea7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptFormula.lean",
+        "WOptGapDensityRate.lean"
+      ],
+      "path": "WOptGapDensity.lean",
+      "sha256": "4955f773aaf9c6381dff67af39859726b55ed82e07a0ec76fff682f7250b6003",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptFormula.lean",
+        "WOptGapWitness.lean"
+      ],
+      "path": "WOptGap.lean",
+      "sha256": "750d03a6cbb57dddaa1268bd15ab1458f20d266c2c5e843a1a6f944cb8d3bb1b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCommon.lean",
+        "WSeveral.lean",
+        "WTestExtension.lean",
+        "WWeightStrong.lean",
+        "WWeightTheorem.lean"
+      ],
+      "path": "WStrong.lean",
+      "sha256": "84dfff531abb4fb0cba0256d5230438ce60fb506cced9a531cf3a40dcea7c4e1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightTheorem.lean"
+      ],
+      "path": "WWeightDicke.lean",
+      "sha256": "37aab06b07c92bc47dba8fad5672b6f33bbd5e8a29de443f5439196db884ba17",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightTheorem.lean"
+      ],
+      "path": "WWeightFinite.lean",
+      "sha256": "99247fbad3904813efdfee10654bdcb6fe009b61f0608b6a7ec8b9dd0b242394",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WOptFormula.lean",
+        "WPrune.lean",
+        "WSwap.lean",
+        "WWalk.lean",
+        "WZeroClass.lean"
+      ],
+      "path": "WNonnegative.lean",
+      "sha256": "d3415c25e8528b0803c3142e767a61518da17110c7b52f34007b813a968a30b0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightDicke.lean"
+      ],
+      "path": "WWeightRestriction.lean",
+      "sha256": "c435c39759de6640b672296424b5a0cfd591c5b6086b1f60b9e2f73de43991c0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WNonnegative.lean",
+        "WOptGap.lean"
+      ],
+      "path": "WFluctuations.lean",
+      "sha256": "f6d188077b285f1f6098eb9947c78338180704d86b4208a22c8ddf9bc2732740",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WNonnegative.lean",
+        "WOptGapDensity.lean"
+      ],
+      "path": "WFrequency.lean",
+      "sha256": "f43f43e01a2eae8b66d4d3939ecfd3578cd41a1bc76661f9ad54c65614e751ea",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WWeightFinite.lean",
+        "WWeightRestriction.lean"
+      ],
+      "path": "WWeightGrowth.lean",
+      "sha256": "6f5924c7bc1676a74792096a1ab71f5756e1318a367e5085e7c8efb0c31e4644",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WCycleSecant.lean",
+        "WFluctuations.lean",
+        "WFrequency.lean",
+        "WMain.lean",
+        "WNonnegative.lean",
+        "WStrong.lean",
+        "WWeightGrowth.lean",
+        "WWeightShape.lean"
+      ],
+      "path": "Paper112.lean",
+      "sha256": "b2c55b0364d3871b3eac638c8164f34bd02d978a3804be209078398834312be5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Paper112.lean"
+      ],
+      "path": "Verify112.lean",
+      "sha256": "9cdf9b8a8f749e28440ec9834ebdb15388e7f45a7e44595b8bee7925c9734282",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "5a7151c62ff9a55727393d91ae9daa32a5d28cec",
+  "priorAxiomCount": 55,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 95,
+  "warningCount": 0
+}

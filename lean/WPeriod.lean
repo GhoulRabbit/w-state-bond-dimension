@@ -68,7 +68,7 @@ theorem balanced_product (n : ℕ) (hn : 0 < n)
   have hu' : (u : ℝ) ≤ s + L := by
     have hz : u ≤ ⌊s⌋₊ + L := by change p ≤ c + ⌊s⌋₊ + L at hp'; omega
     exact (show (u : ℝ) ≤ (⌊s⌋₊ : ℝ) + L by exact_mod_cast hz).trans
-      (add_le_add_right (Nat.floor_le hs) _)
+      (add_le_add_left (Nat.floor_le hs) _)
   have hL1 : (1 : ℝ) ≤ L := by
     exact_mod_cast (show 1 ≤ L from Nat.succ_pos _)
   obtain ⟨huc, hpr, hpt, hapos, hab, htotal⟩ :=
@@ -115,7 +115,7 @@ theorem eventually_balanced {ε : ℝ} (hε : 0 < ε) :
   have hr : (0 : ℝ) < n := by exact_mod_cast hn
   have h9' := mul_le_mul_of_nonneg_right h9 (Real.rpow_nonneg hr.le (1 / 4 : ℝ))
   rw [mul_comm ((n : ℝ) ^ ε), ← Real.rpow_add hr] at h9'
-  refine ⟨p,q,a,hp,hq,ha,he,hc,hpr,hpt,?_,htot.trans (add_le_add_left h9' _)⟩
+  refine ⟨p,q,a,hp,hq,ha,he,hc,hpr,hpt,?_,htot.trans (add_le_add_right h9' _)⟩
   exact hab.trans ((mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (by norm_num : (5 : ℝ) ≤ 9) (Nat.cast_nonneg _))
     (Real.rpow_nonneg hr.le _)).trans h9')
@@ -140,7 +140,7 @@ theorem WState.eventually_period {ε : ℝ} (hε : 0 < ε) :
     exact (Nat.coprime_add_mul_right_left a p q).mp hc
   have hlo : p + a ≤ n := by
     rw [he]
-    exact add_le_add_right (by simpa only [mul_one] using Nat.mul_le_mul_left p hq) a
+    exact add_le_add_left (by simpa only [mul_one] using Nat.mul_le_mul_left p hq) a
   have hsq : n < p ^ 2 := by
     have hh : (n : ℝ) < (p : ℝ) ^ 2 := by
       nlinarith only [hpr, Real.sqrt_nonneg (n : ℝ), Real.sq_sqrt (Nat.cast_nonneg n)]

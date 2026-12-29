@@ -25,7 +25,7 @@ theorem compressed (M : End ℂ V) (Q : V →ₗ[ℂ] E) (hm : ∀ x, p.incl (Q 
     p.embed ((Q.comp (M.comp p.incl)) * Y * p.l^k) =
       p.action (p.embed Y) k (A^m * M) := by
   ext v
-  simp only [embed_apply,action_apply,Module.End.mul_apply,LinearMap.comp_apply,hm]
+  simp only [embed_apply,action_apply,mul_apply_eq_comp,LinearMap.comp_apply,hm]
 
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ V]
 
@@ -35,7 +35,7 @@ theorem obstruction (he : p.space S s = p.space S (s+1))
   let Q := (p.g^s).comp R
   have hq (x : V) : p.incl (Q x) = (A^(s+w)) x := by
     change p.incl ((p.g^s) (R x)) = _
-    rw [← p.lift_pow,hr,pow_add,Module.End.mul_apply]
+    rw [← p.lift_pow,hr,pow_add,mul_apply_eq_comp]
   let X := Q.comp (M.comp p.incl)
   let J := (p.space S s).comap p.embed
   have hm := marked_pad_left hM (s+w)

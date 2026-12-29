@@ -25,7 +25,7 @@ theorem act_word (he : p.space S s = p.space S (s+1))
   | nil =>
     have h : p.action Y 0 1 = Y := by
       ext v
-      simp only [action_apply,pow_zero,Module.End.one_apply]
+      simp only [action_apply,pow_zero,one_apply_eq_self]
     exact h.symm ▸ hY
   | cons X L ih =>
     have ht := ih fun Z hz => hl Z (List.mem_cons_of_mem _ hz)
@@ -34,7 +34,7 @@ theorem act_word (he : p.space S s = p.space S (s+1))
         p.act X (p.action Y L.length L.prod) := by
       ext v
       rw [List.prod_cons,List.length_cons,action_apply,act_apply,action_apply,
-        Module.End.mul_apply,pow_succ,Module.End.mul_apply]
+        mul_apply_eq_comp,pow_succ,mul_apply_eq_comp]
     rwa [hh,he]
 
 theorem act_marked (he : p.space S s = p.space S (s+1))

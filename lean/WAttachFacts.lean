@@ -38,7 +38,7 @@ theorem Attach.covers (h : Attach R C) : Covers R C := by
 theorem Covers.attach (h : Covers R C) (hne : ∀ T ∈ C, T.Nonempty) :
     Attach R C := by
   induction m : C.card using Nat.strong_induction_on generalizing R C with
-  | h k ih =>
+  | ind k ih =>
     by_cases hc : C = 0
     · subst C; exact .nil R
     have he : ∃ T ∈ C, (R ∩ T).Nonempty := by
@@ -47,10 +47,10 @@ theorem Covers.attach (h : Covers R C) (hne : ∀ T ∈ C, T.Nonempty) :
         (Multiset.card_pos.mpr hc)
       have hs : Sealed C R := by
         intro S hS hh
-        exact (hf S hS hh).elim
+        exact (hh.ne_empty (hf S hS)).elim
       have hu := h R (Finset.Subset.refl _) hs T hT
       obtain ⟨a,ha⟩ := hne T hT
-      exact hf T hT ⟨a,Finset.mem_inter.mpr ⟨hu ha,ha⟩⟩
+      exact (show (R ∩ T).Nonempty from ⟨a,Finset.mem_inter.mpr ⟨hu ha,ha⟩⟩).ne_empty (hf T hT)
     obtain ⟨T,hT,ht⟩ := he
     obtain ⟨L,rfl⟩ := Multiset.exists_cons_of_mem hT
     refine .cons ht (ih L.card ?_ ?_ ?_ rfl)

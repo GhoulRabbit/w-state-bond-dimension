@@ -129,7 +129,7 @@ theorem several_escape (hs : S.Finite) (hM : M ∈ marked A S l) (h : Isolated A
       Z * (A + t • B) = (A + t • B) * Y → F Z = F Y) :
     ∃ B ∈ S, ∃ t : ℂ, IsUnit (A + t • B) ∧ escapes (A + t • B) (marked A S j) := by
   by_contra! hstay
-  letI := hs.fintype
+  let := hs.fintype
   let P (a : ↥S × Fin m) := orbitMark A a.1.val ha a.2.val
   let G := vacuumTest A M (m-j)
   have hk : j + (m-j) = m := by

@@ -60,7 +60,7 @@ theorem marked_right (h : M ∈ marked A S j) (hX : X = A ∨ X ∈ S) :
 theorem marked_pad (h : M ∈ marked A S j) (k : ℕ) :
     M * A^k ∈ marked A S (j+k) := by
   induction k with
-  | zero => simpa only [pow_zero,mul_one] using h
+  | zero => simpa only [pow_zero,mul_one,Nat.add_zero] using h
   | succ k ih =>
     rw [pow_succ,← mul_assoc]
     exact marked_right ih (Or.inl rfl)
@@ -68,7 +68,7 @@ theorem marked_pad (h : M ∈ marked A S j) (k : ℕ) :
 theorem marked_pad_left (h : M ∈ marked A S j) (k : ℕ) :
     A^k * M ∈ marked A S (j+k) := by
   induction k with
-  | zero => simpa only [pow_zero,one_mul] using h
+  | zero => simpa only [pow_zero,one_mul,Nat.add_zero] using h
   | succ k ih =>
     rw [pow_succ',mul_assoc]
     exact marked_left (Or.inl rfl) ih

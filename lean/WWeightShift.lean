@@ -1,5 +1,5 @@
 import WWeightBase
-import Mathlib.Data.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! Truncated addition and a weighted reset. For j=0 the reset
 vanishes. Both matrices vanish when j exceeds the target k. -/
@@ -26,15 +26,15 @@ theorem jump_mul (k s t : ℕ) :
   by_cases hi : i.val+s < k
   · let b : Fin k := ⟨i.val+s,hi⟩
     rw [Finset.sum_eq_single b]
-    · simp only [b,if_true,one_mul,Nat.add_assoc]
+    · simp only [b,ite_true,one_mul,Nat.add_assoc]
     · intro a _ hne
       have hh : i.val+s ≠ a.val := fun h => hne (Fin.ext h.symm)
-      rw [if_neg hh,zero_mul]
+      rw [ite_eq_right hh,zero_mul]
     exact fun h => (h (mem_univ _)).elim
   rw [Finset.sum_eq_zero]
-  · rw [if_neg (by omega : i.val+(s+t) ≠ j.val)]
+  · rw [ite_eq_right (by omega : i.val+(s+t) ≠ j.val)]
   intro a _
-  rw [if_neg (by omega : i.val+s ≠ a.val),zero_mul]
+  rw [ite_eq_right (by omega : i.val+s ≠ a.val),zero_mul]
 
 theorem reset_trace (hk : 0 < k) (j s : ℕ) :
     Matrix.trace ((reset k j : Mat k R) * jump k s) =
@@ -62,7 +62,7 @@ theorem reset_trace (hk : 0 < k) (j s : ℕ) :
     · by_cases he : j+s=k
       · have h0 : j = 0 := by omega
         simp [h0]
-      rw [if_neg he]
+      rw [ite_eq_right he]
     intro a _
     have he : a.val+1 ≠ j := by omega
     simp [he]
